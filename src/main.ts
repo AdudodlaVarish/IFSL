@@ -1,3 +1,5 @@
+import { cube } from './modules/linear-transformations/Cube.js'
+import { Transform, presets } from './modules/linear-transformations/Transform.js'
 import { vectors } from './engine/primitives/Vector.js'
 import { grid } from './engine/primitives/Grid.js'
 import { gestures } from './engine/input/Gestures.js'
@@ -15,6 +17,8 @@ const quality = new AdaptiveQuality()
 const overlay = new PerformanceOverlay()
 const camera = new OrbitCamera()
 let width = 1, height = 1
+const model = new Transform()
+let drawCube = cube(gl)
 let drawGrid = grid(gl)
 let drawVectors = vectors(gl)
 
@@ -31,7 +35,8 @@ const loop = new RenderLoop(dt => {
   }
   const moving = camera.update(dt, width, height)
   drawGrid(camera.matrix)
-  drawVectors(camera.matrix, width, height)
+  drawCube(camera.matrix, model.gpu)
+  drawVectors(camera.matrix, width, height, model.gpu)
   return moving
 })
 
@@ -45,8 +50,10 @@ function resize() {
 new ResizeObserver(resize).observe(view.canvas)
 view.canvas.addEventListener('webglcontextlost', event => event.preventDefault())
 view.canvas.addEventListener('webglcontextrestored', () => {
+  drawCube = cube(gl)
   drawGrid = grid(gl)
   drawVectors = vectors(gl)
   resize()
 })
 gestures(view.canvas, camera, loop.request)
+

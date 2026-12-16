@@ -1,12 +1,12 @@
 // Azimuth, elevation, logarithmic scale, horizontal and vertical screen offsets.
 export class OrbitCamera {
   readonly matrix = new Float32Array(16)
-  private target = new Float64Array([0.63, 0.53, 0, 0, 0])
+  private target = new Float64Array([2.28, 0.53, 0, 0, 0])
   private current = this.target.slice()
 
   reset() {
     this.target.fill(0)
-    this.target[0] = 0.63
+    this.target[0] = 2.28
     this.target[1] = 0.53
   }
 
@@ -36,7 +36,7 @@ export class OrbitCamera {
         moving = true
       }
     }
-    const scale = Math.min(width, height) * 0.54 * Math.exp(v[2])
+    const scale = Math.min(width, height) * 0.50 * Math.exp(v[2])
     const x = scale / width, y = scale / height
     const c = Math.cos(v[0]), s = Math.sin(v[0])
     const u = Math.cos(v[1]), t = Math.sin(v[1])
@@ -55,3 +55,4 @@ export class OrbitCamera {
     return moving
   }
 }
+
