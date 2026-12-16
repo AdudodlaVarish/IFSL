@@ -3,15 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>IFSL · Intuition First, Solve Later</title>
+  <title>Determinant · IFSL</title>
   <link rel="stylesheet" href="/src/styles/global.css">
 </head>
 <body>
-  <canvas aria-label="Interactive three-dimensional coordinate system"></canvas>
+  <canvas aria-label="Drag a vector tip to reshape the cube. Drag empty space to orbit."></canvas>
+  <header>
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke-width="3.2" stroke-linecap="round">
+      <path stroke="var(--cyan)" d="M15 17 3 24m0-5v5l5 1"/>
+      <path stroke="var(--coral)" d="M15 17 28 24m0-5v5l-5 1"/>
+      <path stroke="var(--gold)" d="M15 17V3m-4 4 4-4 4 4"/>
+    </svg>
+    <strong>IFSL</strong><span>Linear Algebra</span>
+  </header>
+  <nav>
+    <button id="reset" title="Reset camera and matrix" aria-label="Reset camera and matrix"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+    <button id="full" title="Fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  </nav>
+  <section id="summary">
+    <h1>Determinant</h1>
+    <div class="stats">
+      <div><span>det(A)</span><b id="det"></b></div>
+      <div><span>Volume</span><b id="vol"></b></div>
+    </div>
+    <small id="orientation"></small>
+  </section>
+  <aside id="controls">
+    <section id="editor" hidden>
+      <div class="row"><strong>Target matrix</strong><button id="close" aria-label="Close matrix">×</button></div>
+      <div id="cells"></div>
+      <div class="row"><span>Drag axis</span><div id="locks">
+        <button aria-pressed="true">Free</button><button>X</button><button>Y</button><button>Z</button>
+      </div></div>
+    </section>
+    <div id="hint">Drag a vector tip to reshape · Drag the grid to orbit</div>
+    <div class="dock">
+      <button id="toggle" aria-expanded="false" aria-controls="dockbody" aria-label="Toggle controls"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div id="dockbody">
+        <div class="row">
+          <label class="select">Preset<select id="presets" aria-label="Transformation preset"></select></label>
+          <button id="matrix" aria-expanded="false" aria-controls="editor"><svg viewBox="0 0 24 24"><path d="M7 4H4v16h3M17 4h3v16h-3M9 9h.5m5 0h.5M9 15h.5m5 0h.5"/></svg>Matrix</button>
+        </div>
+        <div class="row scrub"><label for="amount">Transform</label><input id="amount" type="range" min="0" max="100" value="100"><output for="amount" id="pct">100%</output></div>
+      </div>
+    </div>
+  </aside>
   <button id="fps" aria-label="Show frame timing" aria-pressed="false">FPS</button>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
-
-
-

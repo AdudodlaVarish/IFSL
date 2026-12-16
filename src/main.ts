@@ -1,3 +1,4 @@
+import { controls } from './modules/linear-transformations/Controls.js'
 import { Picking } from './engine/input/Picking.js'
 import { cube } from './modules/linear-transformations/Cube.js'
 import { Transform, presets } from './modules/linear-transformations/Transform.js'
@@ -57,6 +58,7 @@ view.canvas.addEventListener('webglcontextrestored', () => {
   resize()
 })
 const pick = new Picking()
+const changed = controls(model, presets, pick, loop.request, () => camera.reset())
 function hit(e: PointerEvent) {
   return pick.hit(e, camera.matrix, width, height, model.visible)
 }
@@ -73,7 +75,9 @@ gestures(view.canvas, camera, loop.request, {
     model.adopt()
     pick.move(e,model.target)
     model.scrub(1)
+    changed()
   },
   end() { view.canvas.style.cursor = '' },
   hover(e) { view.canvas.style.cursor = hit(e) < 0 ? 'grab' : 'pointer' }
 })
+
