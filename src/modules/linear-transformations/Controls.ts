@@ -68,10 +68,12 @@ export function controls(model: Transform, presets: Record<string, number[]>, pi
   const locks = el('locks').querySelectorAll('button')
   function lock(axis: number) {
     pick.axis = axis
+    el('matrix').lastChild!.textContent = axis < 0 ? 'Matrix' : 'Matrix · ' + 'XYZ'[axis]
     locks.forEach((b,i) => b.setAttribute('aria-pressed',String(i===axis+1)))
   }
   locks.forEach((b,i) => b.onclick = () => lock(i-1))
   function edit(open: boolean) {
+    if (open) sync()
     el('editor').hidden = !open
     el('hint').hidden = open
     el('matrix').setAttribute('aria-expanded',String(open))
@@ -95,4 +97,5 @@ export function controls(model: Transform, presets: Record<string, number[]>, pi
     else sync()
   }
 }
+
 
