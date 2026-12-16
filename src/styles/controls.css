@@ -1,0 +1,14 @@
+button {
+  position: fixed;
+  background: var(--controls);
+  border: 1px solid var(--grid);
+  border-radius: 14px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#fps {
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+}
+button:hover, button[aria-pressed=true] { color: var(--cyan); }
