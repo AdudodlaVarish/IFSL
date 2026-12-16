@@ -15,8 +15,8 @@ test('expand, adjust and return without replacing the surface', async ({page})=>
   await page.click('.explore')
   await page.click('a[href="#determinant"]')
   await expect(page.locator('#det')).toHaveText('1.00')
-  await page.click('#determinant a[href="#home"]')
-  await expect(page.locator('.brand')).toBeVisible()
+  await page.click('#determinant .brand')
+  await expect(page.locator('#home .brand')).toBeVisible()
 })
 
 test('phone swipes scroll and reduced motion starts paused',async ({browser,baseURL})=>{

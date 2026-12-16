@@ -4,7 +4,6 @@ body { --pad:clamp(16px,3vw,44px); --muted:#adbed4; font-family:Inter,"Segoe UI"
 header,nav,#summary,#controls,#fps { position:fixed }
 header,nav { top:max(var(--pad),env(safe-area-inset-top)); display:flex; align-items:center; height:44px; gap:10px }
 header,#summary { left:var(--pad); pointer-events:none }
-header strong { font-size:21px; letter-spacing:1px }
 header span { color:var(--muted); border-left:1px solid #42546a; padding-left:16px; margin-left:6px; font-size:14px }
 nav,#fps { right:var(--pad) }
 button,select,input { font:inherit; color:inherit; border:1px solid #314359; border-radius:12px; background:var(--controls) }

@@ -7,13 +7,24 @@
   <link rel="stylesheet" href="/src/styles/global.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wordmark" viewBox="0 0 180 46">
+      <path d="M22 2h136" stroke="var(--gold)" stroke-width="2"/>
+      <g font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">
+        <text x="90" y="26" font-size="23" textLength="178" lengthAdjust="spacingAndGlyphs" fill="var(--text)">INTUITION FIRST</text>
+        <text x="90" y="45" font-size="16" textLength="111" lengthAdjust="spacingAndGlyphs" fill="var(--cyan)">SOLVE LATER</text>
+      </g>
+    </symbol>
+    <symbol id="monogram" viewBox="0 0 60 30">
+      <path d="M5 2h50" stroke="var(--gold)" stroke-width="2"/>
+      <text x="30" y="28" font-family="Arial, sans-serif" font-weight="700" font-size="27" text-anchor="middle" fill="var(--text)">IF<tspan fill="var(--cyan)">SL</tspan></text>
+    </symbol>
+  </svg>
   <main id="home">
     <div class="mast">
-      <a class="brand" href="#home" aria-label="IFSL home"><svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke-width="3.1" stroke-linecap="round" aria-hidden="true">
-        <path stroke="var(--cyan)" d="M15 17 3 24m0-5v5l5 1"/>
-        <path stroke="var(--coral)" d="M15 17 28 24m0-5v5l-5 1"/>
-        <path stroke="var(--gold)" d="M15 17V3m-4 4 4-4 4 4"/>
-      </svg>IFSL</a>
+      <a class="brand" href="#home" aria-label="Intuition First, Solve Later home">
+        <svg aria-hidden="true"><use href="#wordmark"/><use href="#monogram"/></svg>
+      </a>
       <div class="links">
         <a href="#visualizations">Visualizations</a>
         <a href="#about">About</a>
@@ -89,12 +100,10 @@
   <div id="determinant" hidden>
   <canvas id="basis" aria-label="Drag a vector tip to reshape the cube. Drag empty space to orbit."></canvas>
   <header>
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke-width="3.2" stroke-linecap="round">
-      <path stroke="var(--cyan)" d="M15 17 3 24m0-5v5l5 1"/>
-      <path stroke="var(--coral)" d="M15 17 28 24m0-5v5l-5 1"/>
-      <path stroke="var(--gold)" d="M15 17V3m-4 4 4-4 4 4"/>
-    </svg>
-    <a href="#home" style="pointer-events:auto;color:inherit;text-decoration:none" aria-label="IFSL home"><strong>IFSL</strong></a><span>Linear Algebra</span>
+    <a class="brand" href="#home" aria-label="Intuition First, Solve Later home">
+      <svg aria-hidden="true"><use href="#wordmark"/><use href="#monogram"/></svg>
+    </a>
+    <span>Linear Algebra</span>
   </header>
   <nav>
     <button id="reset" title="Reset camera and matrix" aria-label="Reset camera and matrix"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>

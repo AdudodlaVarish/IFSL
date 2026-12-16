@@ -9,7 +9,9 @@ body:has(#home:not([hidden])) { overflow:auto; overflow-x:hidden }
 #home a:hover { color:var(--cyan) }
 .mast,.brand,.links,.links a,.explore,.caption,.back,.collection a { display:flex; align-items:center }
 .mast { height:100px; justify-content:space-between; border-bottom:1px solid var(--line) }
-.brand { gap:10px; font-size:24px; letter-spacing:.045em; font-weight:700 }
+.brand { min-height:44px; pointer-events:auto }
+.brand svg { width:166px; height:44px }
+.brand use[href="#monogram"] { display:none }
 .links { gap:36px; font-size:15px; font-weight:500 }
 .links a { min-height:44px }
 .links .social { color:var(--muted); justify-content:center; width:44px; margin-left:-12px }
@@ -61,8 +63,9 @@ body:has(#home:not([hidden]) #stage.open) { overflow:hidden }
 }
 @media(max-width:740px) {
   .mast { height:75px }
-  .brand { font-size:17px; gap:4px }
-  .brand svg { width:25px }
+  .brand svg { width:56px; height:28px }
+  .brand use[href="#wordmark"] { display:none }
+  .brand use[href="#monogram"] { display:inline }
   .links { gap:14px; font-size:13px }
   .links .social,.links .social+.social { margin-left:-10px; width:30px }
   .links .social svg { width:18px }
