@@ -89,4 +89,3 @@ body:has(#home:not([hidden]) #stage.open) { overflow:hidden }
 @media(prefers-reduced-motion:reduce) {
   #home * { transition:none !important }
 }
-

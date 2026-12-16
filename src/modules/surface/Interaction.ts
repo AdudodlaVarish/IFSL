@@ -14,7 +14,10 @@ export function startSurface() {
   let yaw = .56, pitch = .43, scale = 1, phase = 0
   let azimuth = yaw, elevation = pitch, zoom = scale
   let active = false, open = false, playing = !reduce.matches
-  let amplitude = 1.55, elapsed = 0
+  let amplitude = 1.55, elapsed = 0, offset = 0
+  function waveHeight() {
+    return 1.55 + .38*Math.sin(phase)
+  }
   const loop = new RenderLoop(ms => {
     if (!active || view.gl.isContextLost() || document.hidden) return false
     const dt = Math.min(ms || 16,50)
@@ -24,7 +27,8 @@ export function startSurface() {
     scale += (zoom-scale)*ease
     if (playing) {
       phase += dt*.00064
-      amplitude = 1.55 + .38*Math.sin(phase)
+      offset *= Math.exp(-dt/420)
+      amplitude = Math.min(2, waveHeight() + offset)
       elapsed += dt
       if (open && elapsed > 100) sync()
     }
@@ -37,6 +41,7 @@ export function startSurface() {
     value.value = slider.valueAsNumber.toFixed(2)
   }
   function motion(on: boolean) {
+    offset = amplitude - waveHeight()
     playing = on
     play.setAttribute('aria-label',on ? 'Pause motion' : 'Play motion')
     play.querySelector('path')!.setAttribute('d',on ? 'M9 6v12m6-12v12' : 'M7 5l11 7-11 7Z')
@@ -119,5 +124,3 @@ export function startSurface() {
     resize()
   }
 }
-
-

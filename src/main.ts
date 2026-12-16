@@ -1,3 +1,4 @@
+import { startSurface } from './modules/surface/Interaction.js'
 import { controls } from './modules/linear-transformations/Controls.js'
 import { Picking } from './engine/input/Picking.js'
 import { cube } from './modules/linear-transformations/Cube.js'
@@ -84,8 +85,6 @@ function startDeterminant() {
   })
 }
 
-import { startSurface } from './modules/surface/Interaction.js'
-
 const home = document.getElementById('home')!
 const determinant = document.getElementById('determinant')!
 const stage = document.getElementById('stage')!
@@ -102,6 +101,9 @@ function route() {
   home.hidden = lab
   determinant.hidden = !lab
   stage.classList.toggle('open',expanded)
+  home.querySelectorAll<HTMLElement>('.intro,.mast,#visualizations,#about').forEach(el => {
+    el.inert = expanded
+  })
   document.title = lab ? 'Determinant | IFSL' : expanded ? 'Sine surface | IFSL' : 'Intuition First, Solve Later'
   if (lab) {
     if (!ready) startDeterminant()
@@ -126,4 +128,3 @@ window.addEventListener('keydown',e=>{
   if (e.key==='Escape' && (location.hash==='#surface'||location.hash==='#determinant')) location.hash='home'
 })
 route()
-

@@ -85,4 +85,3 @@ export function surface(gl: WebGL2RenderingContext) {
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)
   }
 }
-
