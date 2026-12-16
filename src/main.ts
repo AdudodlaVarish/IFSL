@@ -1,3 +1,4 @@
+import { grid } from './engine/primitives/Grid.js'
 import { gestures } from './engine/input/Gestures.js'
 import { OrbitCamera } from './engine/camera/OrbitCamera.js'
 import { Metrics } from './engine/performance/Metrics.js'
@@ -11,10 +12,13 @@ const metrics = new Metrics()
 const overlay = new PerformanceOverlay()
 const camera = new OrbitCamera()
 let width = 1, height = 1
+const drawGrid = grid(gl)
 const loop = new RenderLoop(dt => {
   if (metrics.record(dt)) overlay.show(metrics)
   gl.clear(gl.COLOR_BUFFER_BIT)
-  return camera.update(dt, width, height)
+  const moving = camera.update(dt, width, height)
+  drawGrid(camera.matrix)
+  return moving
 })
 new ResizeObserver(() => {
   width = Math.max(1, view.canvas.clientWidth)
@@ -26,3 +30,4 @@ new ResizeObserver(() => {
 
 
 gestures(view.canvas, camera, loop.request)
+
