@@ -75,7 +75,7 @@ export function surface(gl: WebGL2RenderingContext) {
   const fit = gl.getUniformLocation(shader,'fit')
   return (yaw:number,pitch:number,a:number,zoom:number) => {
     const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight
-    const scale = Math.min(w/9.45,h/7.1)*zoom
+    const scale = Math.min(w/9.45,h/7.55)*zoom
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     gl.enable(gl.DEPTH_TEST)
     gl.useProgram(shader)
@@ -85,3 +85,4 @@ export function surface(gl: WebGL2RenderingContext) {
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)
   }
 }
+

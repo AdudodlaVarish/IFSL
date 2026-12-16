@@ -3,18 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Determinant · IFSL</title>
+  <title>Intuition First, Solve Later</title>
   <link rel="stylesheet" href="/src/styles/global.css">
 </head>
 <body>
-  <canvas aria-label="Drag a vector tip to reshape the cube. Drag empty space to orbit."></canvas>
+  <main id="home">
+    <div class="mast">
+      <a class="brand" href="#home" aria-label="IFSL home"><svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke-width="3.1" stroke-linecap="round" aria-hidden="true">
+        <path stroke="var(--cyan)" d="M15 17 3 24m0-5v5l5 1"/>
+        <path stroke="var(--coral)" d="M15 17 28 24m0-5v5l-5 1"/>
+        <path stroke="var(--gold)" d="M15 17V3m-4 4 4-4 4 4"/>
+      </svg>IFSL</a>
+      <div class="links">
+        <a href="#visualizations">Visualizations</a>
+        <a href="#about">About</a>
+        <a href="https://www.youtube.com/@IntutionFirstSL" aria-label="YouTube" class="social">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path fill-rule="evenodd" d="M1 12C1 4 1 4 12 4s11 0 11 8 0 8-11 8S1 20 1 12Zm9-4v8l6-4z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/intuitionfirstsolvelater/" aria-label="Instagram" class="social">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".5"/></svg>
+        </a>
+      </div>
+    </div>
+    <section class="hero">
+      <div class="intro">
+        <h1>Intuition First.<br><em>Solve Later.</em></h1>
+        <p>See the mathematics behind the equations.</p>
+        <a class="explore" href="#visualizations">Explore visualizations <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div id="stage">
+        <a class="back" href="#home"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Home</a>
+        <canvas id="wave" tabindex="0" aria-label="Sine surface. Drag or use the arrow keys to rotate."></canvas>
+        <div class="caption">
+          <span class="formula">z = <i>a</i> sin(x) cos(y)</span>
+          <button id="play" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg></button>
+          <a href="#surface" id="expand" aria-label="Expand surface"><svg viewBox="0 0 24 24"><path d="M5 11V5h6m2 14h6v-6M5 5l5 5m4 4 5 5"/></svg></a>
+          <button id="restore" aria-label="Reset surface"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+        </div>
+        <div class="detail">
+          <h2>Sine surface</h2>
+          <p>The gold curve follows <em>y = 0</em>.</p>
+          <label for="amplitude">Amplitude <output id="aValue"></output></label>
+          <input type="range" id="amplitude" min="-2" max="2" value="1.5" step="0.01">
+        </div>
+      </div>
+    </section>
+    <section id="visualizations">
+      <h2>Visualizations</h2>
+      <div class="collection">
+        <a href="#determinant">
+          <svg class="preview" viewBox="0 0 140 124" fill="none" stroke="var(--cyan)" stroke-linejoin="round">
+            <path d="M68 9 121 36 72 64 19 37Z" fill="#5cd6f242"/>
+            <path d="M19 37v50l53 28V64Z" fill="#5cd6f21a"/>
+            <path d="M121 36v50l-49 29V64Z" fill="#5cd6f230"/>
+            <g stroke-width="3"><path stroke="var(--gold)" d="M68 60V9m-4 7 4-7 4 7"/><path d="M68 60 19 87l5-8m-5 8 10 1"/><path stroke="var(--coral)" d="m68 60 53 26-5-8m5 8-10 1"/></g>
+          </svg>
+          <div><small>Linear Algebra</small><h3>Determinant</h3></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="#surface">
+          <svg class="preview" viewBox="0 0 140 124" fill="none" stroke="var(--coral)" stroke-width="1.6">
+            <path transform="translate(0 0)" stroke="var(--cyan)" d="M4 39 Q31 86.9641701888935 58 39 T112 39"/>
+            <path transform="translate(2 4)" stroke="var(--cyan)" d="M4 39 Q31 68.7859201713916 58 39 T112 39"/>
+            <path transform="translate(4 8)" stroke="var(--cyan)" d="M4 39 Q31 45.4302183821524 58 39 T112 39"/>
+            <path transform="translate(6 12)" stroke="var(--cyan)" d="M4 39 Q31 20.95680240568093 58 39 T112 39"/>
+            <path transform="translate(8 16)" stroke="var(--cyan)" d="M4 39 Q31 -0.3803067246371796 58 39 T112 39"/>
+            <path transform="translate(10 20)" stroke="var(--cyan)" d="M4 39 Q31 -14.872247478426189 58 39 T112 39"/>
+            <path transform="translate(12 24)" stroke="var(--gold)" d="M4 39 Q31 -20 58 39 T112 39"/>
+            <path transform="translate(14 28)" stroke="var(--coral)" d="M4 39 Q31 -14.872247478426189 58 39 T112 39"/>
+            <path transform="translate(16 32)" stroke="var(--coral)" d="M4 39 Q31 -0.3803067246371796 58 39 T112 39"/>
+            <path transform="translate(18 36)" stroke="var(--coral)" d="M4 39 Q31 20.95680240568093 58 39 T112 39"/>
+            <path transform="translate(20 40)" stroke="var(--coral)" d="M4 39 Q31 45.4302183821524 58 39 T112 39"/>
+            <path transform="translate(22 44)" stroke="var(--coral)" d="M4 39 Q31 68.7859201713916 58 39 T112 39"/>
+            <path transform="translate(24 48)" stroke="var(--coral)" d="M4 39 Q31 86.9641701888935 58 39 T112 39"/>
+          </svg>
+          <div><small>Calculus III</small><h3>Sine surface</h3></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+    <section id="about">
+      <h2>About IFSL</h2>
+      <p>Intuition First, Solve Later is a collection of interactive experiments in linear algebra and multivariable calculus. Drag a vector, flatten a cube, or turn a surface until the equation makes sense.</p>
+      <a href="#home">Back to top ↑</a>
+    </section>
+  </main>
+  <div id="determinant" hidden>
+  <canvas id="basis" aria-label="Drag a vector tip to reshape the cube. Drag empty space to orbit."></canvas>
   <header>
     <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke-width="3.2" stroke-linecap="round">
       <path stroke="var(--cyan)" d="M15 17 3 24m0-5v5l5 1"/>
       <path stroke="var(--coral)" d="M15 17 28 24m0-5v5l-5 1"/>
       <path stroke="var(--gold)" d="M15 17V3m-4 4 4-4 4 4"/>
     </svg>
-    <strong>IFSL</strong><span>Linear Algebra</span>
+    <a href="#home" style="pointer-events:auto;color:inherit;text-decoration:none" aria-label="IFSL home"><strong>IFSL</strong></a><span>Linear Algebra</span>
   </header>
   <nav>
     <button id="reset" title="Reset camera and matrix" aria-label="Reset camera and matrix"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
@@ -49,6 +129,7 @@
     </div>
   </aside>
   <button id="fps" aria-label="Show frame timing" aria-pressed="false">FPS</button>
+  </div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
