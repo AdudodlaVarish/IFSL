@@ -6,6 +6,7 @@ export function vectors(gl: WebGL2RenderingContext) {
     uniform mat4 camera;
     uniform mat3 basis;
     uniform vec2 size;
+    out vec2 screen;
     out vec2 local;
     flat out float extent;
     flat out vec3 tint;
@@ -26,9 +27,11 @@ export function vectors(gl: WebGL2RenderingContext) {
       local = vec2((gl_VertexID & 1) == 0 ? -2. : extent + 2.,
                    (gl_VertexID & 2) == 0 ? -10. : 10.);
       vec2 pt = start + mat2(dir,vec2(-dir.y,dir.x))*local;
-      gl_Position = vec4(pt*2./size,0.,1.);
+      screen = pt*2./size;
+      gl_Position = vec4(screen,0.,1.);
       tint = (i == 0 ? vec3(92,214,242) : i == 1 ? vec3(255,120,145) : vec3(255,209,102))/255.;
     }`, `
+    in vec2 screen;
     in vec2 local;
     flat in float extent;
     flat in vec3 tint;
@@ -37,7 +40,7 @@ export function vectors(gl: WebGL2RenderingContext) {
     void main() {
       float y = abs(local.y);
       if (axis == 1) {
-        color = vec4(vec3(220,230,242)/255., .65*(1.-smoothstep(.1,1.,y)));
+        color = vec4(vec3(220,230,242)/255., .52*(1.-smoothstep(.1,1.,y))*(1.-smoothstep(.45,1.15,length(screen))));
         return;
       }
       float tip = min(20.,extent*.38);
@@ -62,3 +65,4 @@ export function vectors(gl: WebGL2RenderingContext) {
     gl.disable(gl.BLEND)
   }
 }
+

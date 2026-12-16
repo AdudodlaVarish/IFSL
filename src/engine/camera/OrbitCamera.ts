@@ -38,7 +38,7 @@ export class OrbitCamera {
         moving = true
       }
     }
-    const scale = Math.min(width, height) * 0.50 * Math.exp(v[2])
+    const scale = Math.min(width * (width < height ? 0.74 : 0.50), height * 0.50) * Math.exp(v[2])
     const x = scale / width, y = scale / height
     const c = Math.cos(v[0]), s = Math.sin(v[0])
     const u = Math.cos(v[1]), t = Math.sin(v[1])
@@ -57,5 +57,6 @@ export class OrbitCamera {
     return moving
   }
 }
+
 
 
