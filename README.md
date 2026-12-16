@@ -1,4 +1,18 @@
-# IFSL · Determinant playground
+# IFSL · Intuition First, Solve Later
+
+The homepage opens with a live surface. Drag to rotate it, pause its motion, or expand the view to change amplitude. Press Escape to return home.
+
+## Direct links for class
+
+Append `#surface` or `#determinant` to the site URL to open an experiment directly. Both work without reloading the page.
+
+### Sine surface
+
+On the graph of $z=a\sin(x)\cos(y)$, the gold section at $y=0$ traces $z=a\sin(x)$. Try setting the amplitude to zero, then reversing its sign. What happens to each peak and valley?
+
+The vertex shader evaluates the surface and its normals on a fixed mesh. The fragment shader draws the grid and cross-section. Autonomous motion pauses offscreen and starts disabled for reduced-motion preferences.
+
+### Determinant playground
 
 Explore how a linear map changes the volume and orientation of a unit cube. The cyan, coral, and gold arrows are the three columns of the matrix.
 
@@ -50,4 +64,3 @@ npm run build
 | Initial JavaScript | Under 100 KB compressed |
 
 These are targets. Physical device and cold-load validation are pending. For reproducible measurements, record the browser, device, display mode, network profile, and cache state. Test sustained orbit, pinch, and repeated drags separately.
-
