@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --background: #0B1320;
+  --cyan: #5CD6F2;
+  --gold: #FFD166;
+  --coral: #FF7891;
+  --axes: #DCE6F2;
+  --grid: #253447;
+  --text: #F5F7FA;
+  --controls: #111D2D;
+  font: 15px Inter, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
