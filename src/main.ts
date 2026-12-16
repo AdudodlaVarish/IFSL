@@ -36,10 +36,11 @@ const loop = new RenderLoop(dt => {
     }
   }
   const moving = camera.update(dt, width, height)
+  const scrubbing = ui.tick(dt)
   drawGrid(camera.matrix)
   drawCube(camera.matrix, model.gpu)
   drawVectors(camera.matrix, width, height, model.gpu)
-  return moving
+  return moving || scrubbing
 })
 
 function resize() {
@@ -58,7 +59,7 @@ view.canvas.addEventListener('webglcontextrestored', () => {
   resize()
 })
 const pick = new Picking()
-const changed = controls(model, presets, pick, loop.request, () => camera.reset())
+const ui = controls(model, presets, pick, loop.request, () => camera.reset())
 function hit(e: PointerEvent) {
   return pick.hit(e, camera.matrix, width, height, model.visible)
 }
@@ -75,7 +76,7 @@ gestures(view.canvas, camera, loop.request, {
     model.adopt()
     pick.move(e,model.target)
     model.scrub(1)
-    changed()
+    ui.changed()
   },
   end() { view.canvas.style.cursor = '' },
   hover(e) { view.canvas.style.cursor = hit(e) < 0 ? 'grab' : 'pointer' }
