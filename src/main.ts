@@ -3,6 +3,7 @@ import { grid } from './engine/primitives/Grid.js'
 import { gestures } from './engine/input/Gestures.js'
 import { OrbitCamera } from './engine/camera/OrbitCamera.js'
 import { Metrics } from './engine/performance/Metrics.js'
+import { AdaptiveQuality } from './engine/performance/AdaptiveQuality.js'
 import { PerformanceOverlay } from './ui/PerformanceOverlay.js'
 import { Viewport } from './engine/core/Viewport.js'
 import { RenderLoop } from './engine/core/RenderLoop.js'
@@ -10,28 +11,42 @@ import { RenderLoop } from './engine/core/RenderLoop.js'
 const view = new Viewport(document.querySelector('canvas')!)
 const gl = view.gl
 const metrics = new Metrics()
+const quality = new AdaptiveQuality()
 const overlay = new PerformanceOverlay()
 const camera = new OrbitCamera()
 let width = 1, height = 1
-const drawGrid = grid(gl)
-const drawVectors = vectors(gl)
+let drawGrid = grid(gl)
+let drawVectors = vectors(gl)
+
 const loop = new RenderLoop(dt => {
-  if (metrics.record(dt)) overlay.show(metrics)
-  gl.clear(gl.COLOR_BUFFER_BIT)
+  if (gl.isContextLost()) return false
+  if (metrics.record(dt)) {
+    overlay.show(metrics)
+    const cap = quality.sample(metrics.ms, view.cap)
+    if (cap !== view.cap) {
+      const old = view.cap
+      view.cap = cap
+      if (devicePixelRatio > Math.min(old, cap)) view.resize()
+    }
+  }
   const moving = camera.update(dt, width, height)
   drawGrid(camera.matrix)
   drawVectors(camera.matrix, width, height)
   return moving
 })
-new ResizeObserver(() => {
+
+function resize() {
   width = Math.max(1, view.canvas.clientWidth)
   height = Math.max(1, view.canvas.clientHeight)
   view.resize()
   loop.request()
-}).observe(view.canvas)
+}
 
-
-
+new ResizeObserver(resize).observe(view.canvas)
+view.canvas.addEventListener('webglcontextlost', event => event.preventDefault())
+view.canvas.addEventListener('webglcontextrestored', () => {
+  drawGrid = grid(gl)
+  drawVectors = vectors(gl)
+  resize()
+})
 gestures(view.canvas, camera, loop.request)
-
-
