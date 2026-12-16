@@ -4,6 +4,8 @@ export class OrbitCamera {
   private target = new Float64Array([2.28, 0.53, 0, 0, 0])
   private current = this.target.slice()
 
+  stop() { this.target.set(this.current) }
+
   reset() {
     this.target.fill(0)
     this.target[0] = 2.28
@@ -55,4 +57,5 @@ export class OrbitCamera {
     return moving
   }
 }
+
 

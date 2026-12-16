@@ -1,3 +1,4 @@
+import { Picking } from './engine/input/Picking.js'
 import { cube } from './modules/linear-transformations/Cube.js'
 import { Transform, presets } from './modules/linear-transformations/Transform.js'
 import { vectors } from './engine/primitives/Vector.js'
@@ -55,5 +56,24 @@ view.canvas.addEventListener('webglcontextrestored', () => {
   drawVectors = vectors(gl)
   resize()
 })
-gestures(view.canvas, camera, loop.request)
-
+const pick = new Picking()
+function hit(e: PointerEvent) {
+  return pick.hit(e, camera.matrix, width, height, model.visible)
+}
+gestures(view.canvas, camera, loop.request, {
+  begin(e) {
+    const i = hit(e)
+    if (i < 0) return false
+    camera.stop()
+    pick.begin(e,i,model.visible)
+    view.canvas.style.cursor = 'grabbing'
+    return true
+  },
+  move(e) {
+    model.adopt()
+    pick.move(e,model.target)
+    model.scrub(1)
+  },
+  end() { view.canvas.style.cursor = '' },
+  hover(e) { view.canvas.style.cursor = hit(e) < 0 ? 'grab' : 'pointer' }
+})
