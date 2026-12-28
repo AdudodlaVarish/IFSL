@@ -1,17 +1,17 @@
 * { box-sizing:border-box }
 [hidden] { display:none !important }
 body { --pad:clamp(16px,3vw,44px); --muted:#adbed4; font-family:Inter,"Segoe UI",sans-serif }
-header,nav,#summary,#controls,#fps { position:fixed }
-header,nav { top:max(var(--pad),env(safe-area-inset-top)); display:flex; align-items:center; height:44px; gap:10px }
-header,#summary { left:var(--pad); pointer-events:none }
-header span { color:var(--muted); border-left:1px solid #42546a; padding-left:16px; margin-left:6px; font-size:14px }
-nav,#fps { right:var(--pad) }
+#determinant-3d :is(header,nav),#summary,#controls,#fps { position:fixed }
+#determinant-3d :is(header,nav) { top:max(var(--pad),env(safe-area-inset-top)); display:flex; align-items:center; height:44px; gap:10px }
+#determinant-3d header,#summary { left:var(--pad); pointer-events:none }
+#determinant-3d header span { color:var(--muted); border-left:1px solid #42546a; padding-left:16px; margin-left:6px; font-size:14px }
+#determinant-3d nav,#fps { right:var(--pad) }
 button,select,input { font:inherit; color:inherit; border:1px solid #314359; border-radius:12px; background:var(--controls) }
 button,select { cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px }
 button svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
 button:hover,button[aria-pressed=true],#matrix[aria-expanded=true] { color:var(--cyan); border-color:#426c80 }
 #summary { top:calc(var(--pad) + 74px); text-shadow:0 2px 6px var(--background) }
-h1 { font-size:clamp(26px,3vw,44px); letter-spacing:-.04em; margin:0 0 22px; font-weight:600 }
+#summary h1 { font-size:clamp(26px,3vw,44px); letter-spacing:-.04em; margin:0 0 22px; font-weight:600 }
 .stats { display:flex; margin-bottom:10px }
 .stats div { display:grid; gap:3px; padding-right:22px }
 .stats div+div { border-left:1px solid #364960; padding-left:22px }
@@ -46,12 +46,12 @@ h1 { font-size:clamp(26px,3vw,44px); letter-spacing:-.04em; margin:0 0 22px; fon
 @media(max-width:980px) {
   #fps { top:max(var(--pad),env(safe-area-inset-top)); right:calc(var(--pad) + 108px); bottom:auto }
   #fps[aria-pressed=true] { top:auto; bottom:2px; font-size:10px; min-height:20px }
-  header span { display:none }
+  #determinant-3d header span { display:none }
   #controls { bottom:max(24px,env(safe-area-inset-bottom)) }
 }
 @media(max-width:740px), (max-height:600px) {
   #summary { top:calc(max(var(--pad),env(safe-area-inset-top)) + 56px) }
-  h1 { font-size:23px; margin:0 0 8px }
+  #summary h1 { font-size:23px; margin:0 0 8px }
   .stats { margin-bottom:4px }
   .stats div { display:flex; align-items:baseline; gap:7px; padding-right:12px }
   .stats div+div { padding-left:12px }

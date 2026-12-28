@@ -12,6 +12,7 @@ import { AdaptiveQuality } from './engine/performance/AdaptiveQuality.js'
 import { PerformanceOverlay } from './ui/PerformanceOverlay.js'
 import { Viewport } from './engine/core/Viewport.js'
 import { RenderLoop } from './engine/core/RenderLoop.js'
+import { startPlayground } from './modules/linear-transformations/Playground.js'
 
 function startDeterminant() {
   const view = new Viewport(document.querySelector<HTMLCanvasElement>('#basis')!)
@@ -86,25 +87,35 @@ function startDeterminant() {
 }
 
 const home = document.getElementById('home')!
-const determinant = document.getElementById('determinant')!
+const playground = document.getElementById('determinant')!
+const determinant = document.getElementById('determinant-3d')!
 const stage = document.getElementById('stage')!
 const wave = document.getElementById('wave')!
 let ready = false
+let playgroundReady = false
 let showSurface: ReturnType<typeof startSurface> | undefined
 function route() {
   const section = location.hash.slice(1)
-  const lab = section === 'determinant'
+  const flat = section === 'determinant'
+  const lab = section === 'determinant-3d'
   const expanded = section === 'surface'
-  const animate = home.hidden === false && !!showSurface && !lab &&
+  const animate = home.hidden === false && !!showSurface && !lab && !flat &&
     stage.classList.contains('open') !== expanded && !matchMedia('(prefers-reduced-motion: reduce)').matches
   const before = wave.getBoundingClientRect()
-  home.hidden = lab
+  home.hidden = lab || flat
+  playground.hidden = !flat
   determinant.hidden = !lab
   stage.classList.toggle('open',expanded)
   home.querySelectorAll<HTMLElement>('.intro,.mast,#visualizations,#about').forEach(el => {
     el.inert = expanded
   })
-  document.title = lab ? 'Determinant | IFSL' : expanded ? 'Sine surface | IFSL' : 'Intuition First, Solve Later'
+  document.title = flat ? 'Determinant | IFSL' : lab ? '3D determinant | IFSL' :
+    expanded ? 'Sine surface | IFSL' : 'Intuition First, Solve Later'
+  if (flat) {
+    if (!playgroundReady) startPlayground(playground)
+    playgroundReady = true
+    return
+  }
   if (lab) {
     if (!ready) startDeterminant()
     ready = true
@@ -125,6 +136,6 @@ function route() {
 }
 window.addEventListener('hashchange',route)
 window.addEventListener('keydown',e=>{
-  if (e.key==='Escape' && (location.hash==='#surface'||location.hash==='#determinant')) location.hash='home'
+  if (e.key==='Escape' && ['#surface', '#determinant', '#determinant-3d'].includes(location.hash)) location.hash='home'
 })
 route()

@@ -14,6 +14,14 @@ The vertex shader evaluates the surface and its normals on a fixed mesh. The fra
 
 ### Determinant playground
 
+Drag the colored dots on the grid to reshape the unit square. The readouts show the signed determinant and the unsigned area. The striped corner marks the same corner as the shape moves. Focus a dot and use the arrow keys to move it, or choose **Reset** to restore the current beat’s starting shape.
+
+The walkthrough animates a flip, shear, signed perpendicular height, and the formula `ad − bc` on the same grid. In the formula step, the coral vector slides into an equal-area rectangle as the equations appear. The walkthrough stops at the final challenge. Pause or grab a dot to explore the current example, then choose **Play** to continue. **Free play** unlocks both dots, and **Lesson** returns to the current example. The **−** and **+** buttons and the mouse wheel zoom the grid. The walkthrough starts paused when reduced motion is enabled.
+
+### 3D determinant playground
+
+Open `#determinant-3d` to return to the cube experiment.
+
 Explore how a linear map changes the volume and orientation of a unit cube. The cyan, coral, and gold arrows are the three columns of the matrix.
 
 ## Try it in class
@@ -37,7 +45,7 @@ If two tips overlap, orbit first or edit the corresponding column directly.
 
 ## Development
 
-Use Node.js 24 and npm. The browser needs WebGL 2. The Playwright configuration uses installed Chrome.
+Use Node.js 24 and npm. The sine surface and cube need WebGL 2. The Playwright configuration uses installed Chrome.
 
 ```sh
 npm install
@@ -49,6 +57,7 @@ npm run build
 
 ## Rendering
 
+- The 2D determinant playground draws in SVG. The walkthrough updates the points and equations on animation frames while the grid is visible. While paused, the renderer wakes for pointer, keyboard, and layout updates.
 - TypeScript owns the column-major matrix, orthographic camera and pointer state. Picking projects three tips into CSS pixels and maps displacement back onto the view plane or a selected axis.
 - WebGL 2 draws the fading grid, instanced cube faces, and instanced arrows and axes in three draw calls. The dashed outline marks the reference cube.
 - The frame scheduler sleeps when motion settles. Slider motion updates GPU data independently of the numeric readouts. Sustained slow frames lower the pixel ratio cap from 2 to 1.5 and then 1.

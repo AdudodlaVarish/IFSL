@@ -14,7 +14,7 @@ test('expand, adjust and return without replacing the surface', async ({page})=>
   expect(await original!.evaluate(canvas=>canvas===document.querySelector('#wave'))).toBe(true)
   await page.click('.explore')
   await page.click('a[href="#determinant"]')
-  await expect(page.locator('#det')).toHaveText('1.00')
+  await expect(page.locator('#det-value')).toHaveText('1.00')
   await page.click('#determinant .brand')
   await expect(page.locator('#home .brand')).toBeVisible()
 })

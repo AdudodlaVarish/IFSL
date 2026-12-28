@@ -63,11 +63,15 @@
       <h2>Visualizations</h2>
       <div class="collection">
         <a href="#determinant">
-          <svg class="preview" viewBox="0 0 140 124" fill="none" stroke="var(--cyan)" stroke-linejoin="round">
-            <path d="M68 9 121 36 72 64 19 37Z" fill="#5cd6f242"/>
-            <path d="M19 37v50l53 28V64Z" fill="#5cd6f21a"/>
-            <path d="M121 36v50l-49 29V64Z" fill="#5cd6f230"/>
-            <g stroke-width="3"><path stroke="var(--gold)" d="M68 60V9m-4 7 4-7 4 7"/><path d="M68 60 19 87l5-8m-5 8 10 1"/><path stroke="var(--coral)" d="m68 60 53 26-5-8m5 8-10 1"/></g>
+          <svg class="preview" viewBox="0 0 140 124" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="132" height="116" rx="14" fill="var(--background)" stroke="var(--grid)"/>
+            <path d="M16 31h108M16 52h108M16 73h108M16 94h108M28 15v94M49 15v94M70 15v94M91 15v94M112 15v94" stroke="var(--grid)"/>
+            <path d="M28 94 48 41h64L92 94Z" fill="var(--gold)" stroke="var(--background)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="m91 41 16 14 5-14Z" fill="var(--text)" stroke="var(--background)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="m99 48 6-7m0 12 5-6" stroke="var(--background)" stroke-width="2"/>
+            <circle cx="48" cy="41" r="9" fill="var(--coral)" stroke="var(--background)" stroke-width="3"/>
+            <circle cx="92" cy="94" r="9" fill="var(--cyan)" stroke="var(--background)" stroke-width="3"/>
+            <circle cx="28" cy="94" r="4" fill="var(--text)" stroke="var(--background)" stroke-width="2"/>
           </svg>
           <div><small>Linear Algebra</small><h3>Determinant</h3></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
         </a>
@@ -93,11 +97,188 @@
     </section>
     <section id="about">
       <h2>About IFSL</h2>
-      <p>Intuition First, Solve Later is a collection of interactive experiments in linear algebra and multivariable calculus. Drag a vector, flatten a cube, or turn a surface until the equation makes sense.</p>
+      <p>Intuition First, Solve Later is a collection of interactive experiments in linear algebra and multivariable calculus. Drag a vector, flip a square, or turn a surface until the equation makes sense.</p>
       <a href="#home">Back to top ↑</a>
     </section>
   </main>
-  <div id="determinant" hidden>
+  <main id="determinant" aria-label="Determinant" data-scene="flip" hidden>
+    <div class="det-mast-wrap">
+      <header class="det-mast">
+        <a class="brand det-home" href="#home" aria-label="Intuition First, Solve Later home">
+          <svg viewBox="0 0 60 30" aria-hidden="true"><use href="#monogram"/></svg>
+        </a>
+        <span>Linear algebra</span>
+      </header>
+    </div>
+    <div class="det-workspace">
+      <div class="det-tools">
+        <button class="det-mode" type="button">Free play</button>
+        <button class="det-reset" type="button" aria-label="Reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+      <section class="det-lesson-prompt" aria-labelledby="det-beat">
+        <div class="det-progress">
+          <span class="det-progress-count">1 of 5</span>
+          <progress class="det-timeline" value="0" max="4" aria-hidden="true"></progress>
+        </div>
+        <h2 id="det-beat" tabindex="-1" aria-live="polite">Flatten it. Flip it.</h2>
+        <p id="det-prompt">Follow coral through the horizontal axis.</p>
+      </section>
+      <div class="det-playfield" aria-hidden="true"></div>
+      <div class="det-zoom" role="group" aria-label="Grid zoom">
+        <button type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" aria-label="Zoom in" title="Zoom in">+</button>
+      </div>
+      <div class="det-board">
+        <span class="det-sr-only" id="det-keys">Use the arrow keys to move a dot. Hold Shift for larger steps.</span>
+        <svg class="det-plot" role="group" aria-label="Coordinate grid with two draggable dots">
+          <defs>
+            <pattern id="det-grid" patternUnits="userSpaceOnUse"><path class="det-grid-lines" fill="none"/></pattern>
+            <pattern id="det-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+              <rect width="9" height="9" class="det-stripe-paper"/>
+              <path d="M0 0V9" class="det-stripe-ink"/>
+            </pattern>
+            <marker id="det-guide-tip" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+              <path class="det-guide-tip" d="M0 0 8 4 0 8Z"/>
+            </marker>
+            <marker id="det-turn-tip" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path class="det-guide-tip" d="M0 0 8 4 0 8Z"/>
+            </marker>
+          </defs>
+          <g aria-hidden="true">
+            <rect width="100%" height="100%" fill="url(#det-grid)"/>
+            <path class="det-axes" fill="none"/>
+            <text class="det-axis-label det-axis-x" text-anchor="end">x</text>
+            <text class="det-axis-label det-axis-y">y</text>
+            <rect class="det-reference"/>
+            <polygon class="det-shape"/>
+            <polygon class="det-corner" fill="url(#det-stripes)"/>
+            <g class="det-guides" fill="none">
+              <polygon class="det-proof-rectangle"/>
+              <path class="det-guide-track"/>
+              <path class="det-guide-base"/>
+              <path class="det-guide-height"/>
+              <path class="det-guide-right"/>
+              <path class="det-guide-normal" marker-end="url(#det-guide-tip)"/>
+              <path class="det-guide-turn" marker-end="url(#det-turn-tip)"/>
+              <path class="det-guide-projection" marker-end="url(#det-turn-tip)"/>
+              <path class="det-proof-length-marks"/>
+              <circle class="det-proof-foot" r="4.5"/>
+              <text class="det-guide-label det-height-label">h</text>
+              <text class="det-guide-label det-normal-label">n</text>
+              <text class="det-guide-label det-proof-base-label" text-anchor="middle" dominant-baseline="central">‖u‖</text>
+            </g>
+            <path class="det-arrow det-cyan"/>
+            <path class="det-arrow det-coral"/>
+            <circle class="det-origin" r="4.5"/>
+          </g>
+          <g class="det-handle det-cyan" tabindex="0" role="group" aria-label="Cyan dot" aria-describedby="det-keys">
+            <circle class="det-hit" r="24"/>
+            <circle class="det-focus" r="22"/>
+            <g class="det-knob" aria-hidden="true">
+              <circle r="17"/>
+              <path d="M-4 0h8M0-4v8"/>
+              <path class="det-lock" d="M-3 -1v-2a3 3 0 0 1 6 0v2M-5 -1h10v6h-10Z"/>
+            </g>
+          </g>
+          <g class="det-handle det-coral" tabindex="0" role="group" aria-label="Coral dot" aria-describedby="det-keys">
+            <circle class="det-hit" r="24"/>
+            <circle class="det-focus" r="22"/>
+            <g class="det-knob" aria-hidden="true">
+              <circle r="17"/>
+              <path d="M-4 0h8M0-4v8"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="det-results">
+        <dl class="det-readouts">
+          <div class="det-value det-value-signed">
+            <dt>Determinant</dt>
+            <dd id="det-value">1.00</dd>
+          </div>
+          <div class="det-value det-value-area">
+            <dt>Area</dt>
+            <dd><span id="det-area">1.00</span><span class="det-units">square units</span></dd>
+          </div>
+        </dl>
+        <div class="det-orientation" id="det-orientation" role="status">Orientation preserved</div>
+      </div>
+      <div class="det-lesson-math" role="region" aria-label="Equations and explanation" tabindex="0">
+        <div data-math="flip">
+          <p class="det-equation" data-reveal="1"><math><mi>det</mi><mo>=</mo><mtext>signed area</mtext></math></p>
+          <p class="det-equation" data-reveal="2"><math><mtext>area</mtext><mo>=</mo><mrow><mo fence="true">|</mo><mi>det</mi><mo fence="true">|</mo></mrow></math></p>
+          <p id="det-flip-note">Area measures size. The determinant also tracks which way the arrows turn.</p>
+        </div>
+        <div data-math="shear" hidden>
+          <p class="det-equation" data-reveal="1"><math class="det-text-coral"><mi>v</mi><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math></p>
+          <p class="det-equation" data-reveal="2"><math><mi>det</mi><mo>=</mo><mn>1</mn><mo>×</mo><mi class="det-text-coral">y</mi><mrow id="det-shear-value"><mo>=</mo><mn>1</mn></mrow></math></p>
+          <p>Moving sideways changes x. Now move coral up or down to change the signed height y.</p>
+        </div>
+        <div data-math="height" hidden>
+          <p class="det-equation" data-reveal="2"><math><mi>det</mi><mspace width="0.167em"></mspace><mi>A</mi><mo>=</mo><mrow id="det-height-equation"><mrow><mo fence="true" lspace="0" rspace="0">‖</mo><mi class="det-text-cyan">u</mi><mo fence="true" lspace="0" rspace="0">‖</mo></mrow><mo>×</mo><mi class="det-text-gold">h</mi></mrow><mn id="det-zero-equation" hidden>0</mn></math></p>
+          <p id="det-height-note">The cyan arrow u gives the base length. The dashed segment h measures perpendicular height, with a sign for the side of the base.</p>
+        </div>
+        <div data-math="formula" hidden>
+          <div data-proof-cue="turn">
+            <p class="det-equation"><math class="det-text-cyan"><mi>u</mi><mover><mo>⟶</mo><mrow><mn>90</mn><mo>°</mo></mrow></mover><mi>n</mi></math></p>
+            <p>The copy turns counterclockwise and keeps its length.</p>
+          </div>
+          <div data-proof-cue="slide">
+            <p class="det-equation"><math><mi class="det-text-coral">v</mi><mo>·</mo><mi class="det-text-cyan">n</mi><mo>=</mo><mrow class="det-text-cyan"><mo fence="true" lspace="0" rspace="0">‖</mo><mi>u</mi><mo fence="true" lspace="0" rspace="0">‖</mo></mrow><mo>×</mo><mi class="det-text-gold">h</mi></math></p>
+            <p>The coral dot slides parallel to the base. Watch the gold height stay fixed.</p>
+          </div>
+          <div data-proof-cue="rectangle">
+            <p class="det-equation"><math><mtext>area</mtext><mo>=</mo><mrow class="det-text-cyan"><mo fence="true" lspace="0" rspace="0">‖</mo><mi>u</mi><mo fence="true" lspace="0" rspace="0">‖</mo></mrow><mo>×</mo><mrow class="det-text-gold"><mo fence="true">|</mo><mi>h</mi><mo fence="true">|</mo></mrow></math></p>
+            <p>Same base and height, same area. The tile forms a rectangle.</p>
+          </div>
+          <div data-proof-cue="algebra">
+            <p class="det-equation"><math><mi>det</mi><mspace width="0.167em"></mspace><mi>A</mi><mo>=</mo><mi class="det-text-coral">v</mi><mo>·</mo><mi class="det-text-cyan">n</mi><mo>=</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></math></p>
+            <div class="det-algebra-steps">
+              <p class="det-equation"><math class="det-text-cyan"><mi>n</mi><mo>=</mo><mrow><mo>(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>c</mi><mo>,</mo><mi>a</mi><mo>)</mo></mrow></math></p>
+              <p class="det-equation"><math><mi class="det-text-coral">v</mi><mo>·</mo><mi class="det-text-cyan">n</mi><mo>=</mo><mi class="det-text-coral">b</mi><mrow class="det-text-cyan"><mo>(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>c</mi><mo>)</mo></mrow><mo>+</mo><mi class="det-text-coral">d</mi><mi class="det-text-cyan">a</mi></math></p>
+            </div>
+            <p id="det-area-proof" hidden>The quarter-turn keeps the cyan length. Its dot product with coral multiplies that length by the signed gold height.</p>
+            <p id="det-zero-proof" hidden>The cyan base has zero length, so both the area and the dot product are zero.</p>
+          </div>
+        </div>
+        <div data-math="challenge" hidden>
+          <p class="det-equation"><math><mtext>Target</mtext><mspace width="0.35em"></mspace><mi>det</mi><mspace width="0.167em"></mspace><mi>A</mi><mo>=</mo><mn class="det-text-gold">1</mn></math></p>
+          <div class="det-challenge-actions">
+            <button type="button" class="det-guide-button" aria-pressed="false">Show guide</button>
+            <p class="det-challenge-status" role="status"></p>
+          </div>
+        </div>
+        <div class="det-lesson-matrix" data-reveal="1" hidden>
+          <math display="block">
+            <mi>A</mi><mo>=</mo>
+            <mrow><mo class="det-matrix-bracket" stretchy="true" minsize="2.7em">[</mo><mtable>
+              <mtr><mtd class="det-text-cyan"><mi>a</mi></mtd><mtd class="det-text-coral"><mi>b</mi></mtd></mtr>
+              <mtr><mtd class="det-text-cyan"><mi>c</mi></mtd><mtd class="det-text-coral"><mi>d</mi></mtd></mtr>
+            </mtable><mo class="det-matrix-bracket" stretchy="true" minsize="2.7em">]</mo></mrow>
+            <mo id="det-matrix-relation">=</mo>
+            <mrow><mo class="det-matrix-bracket" stretchy="true" minsize="2.7em">[</mo><mtable class="det-live-matrix">
+              <mtr><mtd class="det-text-cyan"><mn>1</mn></mtd><mtd class="det-text-coral"><mn>0.5</mn></mtd></mtr>
+              <mtr><mtd class="det-text-cyan"><mn>0.5</mn></mtd><mtd class="det-text-coral"><mn>1</mn></mtd></mtr>
+            </mtable><mo class="det-matrix-bracket" stretchy="true" minsize="2.7em">]</mo></mrow>
+          </math>
+        </div>
+      </div>
+      <nav class="det-lesson-nav" aria-label="Determinant lesson">
+        <button class="det-prev" type="button" disabled>Back</button>
+        <button class="det-playback" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg>
+          <span>Play</span>
+        </button>
+        <button class="det-next" type="button"><span>Next</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </button>
+      </nav>
+    </div>
+  </main>
+  <div id="determinant-3d" hidden>
   <canvas id="basis" aria-label="Drag a vector tip to reshape the cube. Drag empty space to orbit."></canvas>
   <header>
     <a class="brand" href="#home" aria-label="Intuition First, Solve Later home">

@@ -4,7 +4,7 @@ test('render and orbit at phone width', async ({ page }) => {
   const errors: Error[] = []
   page.on('pageerror', error => errors.push(error))
   await page.setViewportSize({ width: 390, height: 740 })
-  await page.goto('/#determinant')
+  await page.goto('/#determinant-3d')
   const canvas = page.locator('#basis')
   await expect(canvas).toBeVisible()
   await page.locator('#fps').click()

@@ -1,0 +1,306 @@
+#determinant {
+  --ink: #060d19;
+  --line: color-mix(in srgb, var(--axes) 22%, var(--controls));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+}
+
+.det-mast-wrap { padding-inline: clamp(16px, 5vw, 64px); }
+.det-mast {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 72px;
+  max-width: 1280px;
+  margin-inline: auto;
+  border-bottom: 1px solid var(--grid);
+  color: var(--muted);
+  font-weight: 700;
+}
+.det-home {
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--controls);
+}
+.det-home svg { width: 46px; height: 25px; }
+.det-home use[href="#monogram"] { display: inline; }
+.det-home:focus-visible, #determinant button:focus-visible { outline: 2px dashed var(--gold); outline-offset: 4px; }
+.det-tools {
+  grid-area: prompt;
+  z-index: 1;
+  display: flex;
+  align-self: start;
+  justify-self: end;
+  gap: 6px;
+  margin: 6px 8px 0 0;
+}
+#determinant :is(.det-reset, .det-mode, .det-prev, .det-next, .det-playback, .det-guide-button) {
+  gap: 8px;
+  padding: 0 13px;
+  color: var(--text);
+  background: var(--controls);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 2px 3px 0 var(--ink);
+  font-weight: 700;
+}
+#determinant button:not(:disabled):hover { color: var(--gold); border-color: var(--gold); }
+#determinant button:not(:disabled):active { box-shadow: none; transform: translate(2px, 3px); }
+#determinant button svg { width: 18px; height: 18px; stroke-width: 2; }
+
+.det-workspace {
+  --inset: clamp(12px, 2vw, 28px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(294px, 34vw, 465px);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "field prompt" "field readouts" "field math" "field nav";
+  gap: 8px 20px;
+  padding: var(--inset) var(--inset) max(var(--inset), env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.det-board {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.det-playfield { grid-area: field; min-width: 0; min-height: 0; pointer-events: none; }
+.det-zoom { grid-area: field; display: flex; justify-self: start; align-self: end; gap: 5px; }
+#determinant .det-zoom button {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--controls);
+  font-size: 20px;
+  line-height: 1;
+}
+#determinant .det-zoom button:disabled { opacity: .55; cursor: default; }
+.det-plot { display: block; width: 100%; height: 100%; }
+.det-lesson-prompt {
+  grid-area: prompt;
+  padding: 6px 11px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--controls);
+}
+.det-lesson-prompt h2 { margin: 4px 0; font-size: clamp(21px, 2vw, 27px); letter-spacing: -.04em; line-height: 1.08; }
+.det-lesson-prompt h2:focus { outline: none; }
+.det-lesson-prompt p, .det-lesson-math p { margin: 0; color: var(--muted); line-height: 1.43; }
+.det-progress { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.det-progress-count { color: var(--cyan); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.det-timeline {
+  appearance: none;
+  width: clamp(46px, 5vw, 74px);
+  height: 4px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--grid);
+  accent-color: var(--cyan);
+}
+.det-timeline::-webkit-progress-bar { background: var(--grid); }
+.det-timeline::-webkit-progress-value { background: var(--cyan); border-radius: inherit; }
+.det-timeline::-moz-progress-bar { background: var(--cyan); border-radius: inherit; }
+.det-results { grid-area: readouts; }
+.det-lesson-math {
+  grid-area: math;
+  align-self: start;
+  min-width: 0;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--controls);
+}
+.det-lesson-math:focus-visible { outline: 2px dashed var(--gold); outline-offset: -4px; }
+.det-lesson-math .det-equation {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(19px, 2.15vw, 28px);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.det-lesson-math math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+.det-lesson-math .det-equation + p:not(.det-equation), .det-algebra-steps + p { margin-top: 8px; }
+.det-algebra-steps { display: flex; gap: 4px 18px; flex-wrap: wrap; }
+.det-algebra-steps .det-equation { font-size: clamp(16px, 1.65vw, 22px); }
+.det-lesson-matrix { margin-top: 10px; border-top: 1px solid var(--grid); }
+.det-lesson-matrix math { margin: 9px 0 0; font-size: clamp(17px, 1.85vw, 24px); }
+[data-equations="0"] [data-reveal], [data-equations="1"] [data-reveal="2"],
+[data-scene="formula"]:not([data-proof-phase="algebra"]) .det-lesson-matrix { display: none; }
+[data-proof-cue] { display: none; }
+[data-proof-phase="turn"] [data-proof-cue="turn"],
+[data-proof-phase="slide"] [data-proof-cue="slide"],
+[data-proof-phase="rectangle"] [data-proof-cue="rectangle"],
+[data-proof-phase="algebra"] [data-proof-cue="algebra"] { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-proof-cue], [data-reveal] { animation: det-equation-in 180ms ease-out both; }
+  @keyframes det-equation-in { from { opacity: .6; transform: translateY(3px); } }
+}
+.det-matrix-bracket { color: var(--axes); }
+.det-text-cyan { color: var(--cyan); }
+.det-text-coral { color: var(--coral); }
+.det-text-gold { color: var(--gold); }
+.det-challenge-actions { display: grid; gap: 7px; justify-items: start; margin-top: 8px; }
+.det-challenge-status:empty { display: none; }
+#determinant .det-guide-button[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); }
+.det-lesson-nav { grid-area: nav; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; }
+#determinant .det-prev { justify-self: start; }
+#determinant .det-next { justify-self: end; }
+#determinant .det-prev:disabled { color: var(--muted); opacity: .55; cursor: default; }
+#determinant .det-playback { min-width: 94px; background: var(--gold); border-color: var(--gold); color: var(--ink); }
+#determinant .det-playback:not(:disabled):hover { background: #ffe29d; border-color: #ffe29d; color: var(--ink); }
+
+[data-scene="explore"] .det-workspace {
+  grid-template-columns: minmax(0, 1fr) clamp(168px, 19vw, 242px);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: "field tools" "field readouts" "field .";
+}
+[data-scene="explore"] .det-tools { grid-area: tools; margin: 0; }
+[data-scene="explore"] :is(.det-lesson-prompt, .det-lesson-math, .det-lesson-nav) { display: none; }
+
+.det-grid-lines { stroke: var(--grid); stroke-width: 1; }
+.det-axes { stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.det-axis-label { fill: var(--axes); font: italic 700 16px "Trebuchet MS", sans-serif; }
+.det-reference { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.det-shape { fill: var(--gold); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }
+[data-orientation="reversed"] .det-shape { fill: var(--coral); }
+.det-corner { stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; }
+.det-stripe-paper { fill: var(--text); }
+.det-stripe-ink { stroke: var(--ink); stroke-width: 5; }
+.det-guides > * { display: none; }
+:is([data-scene="shear"], [data-scene="height"], [data-scene="formula"]) :is(.det-guide-height, .det-guide-right, .det-height-label:not([data-short])),
+[data-scene="shear"] .det-guide-track, [data-scene="height"] .det-guide-base,
+[data-scene="formula"] :is(.det-guide-normal, .det-guide-turn, .det-guide-projection, .det-normal-label, .det-proof-length-marks),
+[data-scene="formula"] :is(.det-proof-rectangle, .det-proof-foot):not([data-flat]),
+[data-scene="formula"] .det-proof-base-label:not([data-short]),
+[data-scene="challenge"][data-guide] .det-guide-track { display: inline; }
+[data-normal-turn] .det-guides > :not(.det-guide-normal, .det-guide-turn) { display: none; }
+[data-normal-turn] .det-guide-normal { stroke-width: 3; stroke-dasharray: none; }
+.det-guides[data-zero-base] { display: none; }
+.det-guide-track { stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 5 6; opacity: .78; }
+.det-guide-base { stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 5 6; opacity: .68; }
+.det-guide-height, .det-guide-right { stroke: var(--text); stroke-width: 2; filter: drop-shadow(0 0 1px var(--ink)); }
+.det-guide-height { stroke-dasharray: 4 3; }
+.det-guide-normal, .det-guide-turn { stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 5 3; }
+.det-guide-tip { fill: var(--cyan); }
+.det-guide-projection { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.det-guide-label { fill: var(--text); stroke: var(--ink); stroke-width: 3; paint-order: stroke; font: italic 700 17px Georgia, serif; }
+.det-normal-label, .det-proof-base-label { fill: var(--cyan); }
+.det-proof-rectangle { fill: color-mix(in srgb, var(--cyan) 10%, transparent); stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 5 4; }
+.det-proof-length-marks { stroke: var(--text); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 1px var(--ink)); }
+[data-scene="formula"] .det-guide-height { stroke: var(--gold); stroke-width: 3; stroke-dasharray: none; stroke-linecap: round; }
+[data-scene="formula"] .det-height-label, .det-proof-foot { fill: var(--gold); }
+.det-proof-foot { stroke: var(--ink); stroke-width: 1.5; }
+.det-cyan { --accent: var(--cyan); }
+.det-coral { --accent: var(--coral); }
+.det-arrow { fill: var(--accent); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.det-origin { fill: var(--text); stroke: var(--ink); stroke-width: 1.8; }
+.det-handle { cursor: grab; touch-action: none; outline: none; }
+.det-handle[data-dragging] { cursor: grabbing; }
+.det-hit { fill: transparent; }
+.det-focus { fill: none; stroke: var(--text); stroke-width: 2; stroke-dasharray: 3 3; visibility: hidden; }
+.det-handle:focus-visible .det-focus { visibility: visible; }
+.det-knob { pointer-events: none; }
+.det-knob circle { fill: var(--accent); stroke: var(--ink); stroke-width: 2.6; }
+.det-knob path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.det-knob .det-lock, .det-handle[aria-disabled="true"] .det-knob path:not(.det-lock) { display: none; }
+.det-handle[aria-disabled="true"] { cursor: default; }
+.det-handle[aria-disabled="true"] .det-knob .det-lock { display: inline; }
+.det-handle[data-dragging] .det-knob { transform: scale(.9); }
+
+.det-readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.det-value {
+  --accent: var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 2px solid color-mix(in srgb, var(--accent) 38%, var(--controls));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--controls));
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.det-value-area { --accent: var(--cyan); }
+[data-orientation="reversed"] .det-value-signed { --accent: var(--coral); }
+[data-orientation="collapsed"] .det-value-signed { --accent: var(--axes); }
+.det-value dt { font-size: 13px; font-weight: 700; }
+.det-value dd {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(23px, 2.6vw, 30px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+.det-units { display: none; margin-top: 5px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: 0; }
+.det-orientation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--controls);
+  font-size: 13px;
+  font-weight: 700;
+}
+.det-orientation::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; }
+[data-orientation="reversed"] .det-orientation::before { background: var(--coral); }
+[data-orientation="collapsed"] .det-orientation::before { background: transparent; border: 1.5px solid var(--muted); }
+.det-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 801px) {
+  [data-scene="explore"] .det-readouts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  [data-scene="explore"] .det-value { display: block; min-height: 125px; padding: 15px 17px; }
+  [data-scene="explore"] .det-value dt { font-size: 15px; }
+  [data-scene="explore"] .det-value dd { margin-top: 4px; font-size: clamp(32px, 4.1vw, 52px); }
+  [data-scene="explore"] .det-units { display: block; }
+}
+
+@media (max-width: 800px) {
+  .det-mast { min-height: 55px; }
+  #determinant :is(.det-reset, .det-mode) { gap: 5px; padding-inline: 8px; }
+}
+
+@media (max-width: 800px) and (orientation: portrait) {
+  .det-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 104px minmax(0, 1fr) auto clamp(104px, 19dvh, 165px) auto;
+    grid-template-areas: "prompt" "field" "readouts" "math" "nav";
+    gap: 7px;
+  }
+  [data-scene="explore"] .det-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "tools" "field" "readouts";
+  }
+  .det-lesson-prompt { padding: 6px 10px; }
+  .det-lesson-prompt h2 { margin-bottom: 4px; font-size: clamp(19px, 5.7vw, 23px); }
+  .det-lesson-prompt p { font-size: 14px; }
+  .det-lesson-math { padding: 9px 11px; font-size: 14px; }
+}
+
+@media (max-height: 510px) and (orientation: landscape) {
+  #determinant:not([data-scene="explore"]) .det-workspace {
+    grid-template-columns: minmax(0, 1fr) clamp(286px, 42vw, 410px);
+    gap: 6px 14px;
+  }
+  .det-lesson-prompt { padding: 6px 8px; }
+  .det-lesson-prompt h2 { font-size: 20px; margin-bottom: 4px; }
+  .det-lesson-prompt p { font-size: 13px; }
+  .det-lesson-math { padding: 9px 11px; }
+}

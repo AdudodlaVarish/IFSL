@@ -4,7 +4,7 @@ test.use({ viewport: { width: 1280, height: 800 } })
 
 for (const percent of [0,50]) {
   test('drag adopts the visible cube at '+percent+'%', async ({ page }) => {
-    await page.goto('/#determinant')
+    await page.goto('/#determinant-3d')
     await page.selectOption('#presets','Stretch')
     const slider = page.locator('#amount')
     await slider.fill(String(percent))
@@ -34,7 +34,7 @@ for (const percent of [0,50]) {
 }
 
 test('orientation flips through zero and volume stays positive', async ({page}) => {
-  await page.goto('/#determinant')
+  await page.goto('/#determinant-3d')
   await page.selectOption('#presets','Reflection')
   await expect(page.locator('#det')).toHaveText('-1.00')
   await expect(page.locator('#vol')).toHaveText('1.00')
@@ -50,7 +50,7 @@ test('orientation flips through zero and volume stays positive', async ({page}) 
 
 test('touch drag respects a Z lock on a phone', async ({browser,baseURL}) => {
   const page = await browser.newPage({baseURL,viewport:{width:390,height:740},hasTouch:true,isMobile:true})
-  await page.goto('/#determinant')
+  await page.goto('/#determinant-3d')
   await page.click('#matrix')
   await page.getByRole('button',{name:'Z',exact:true}).click()
   await page.click('#close')
