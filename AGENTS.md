@@ -1,3 +1,3 @@
 # Repository workflow
 
-Create a separate Git commit for each user prompt that changes the repository. Keep each commit scoped to the changes made for that prompt.
+For each user prompt that changes the repository, push the current branch once after the work is complete. Include all commits for that prompt in the same push.
