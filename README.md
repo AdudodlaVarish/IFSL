@@ -1,10 +1,10 @@
 # IFSL · Intuition First, Solve Later
 
-The homepage opens with a live surface. Drag to rotate it, pause its motion, or expand the view to change amplitude. Press Escape to return home.
+The homepage previews how a determinant changes when a square flips. Drag the lesson scrollbar or scroll sideways with a trackpad to browse the 2D and 3D determinant lessons.
 
 ## Direct links for class
 
-Append `#surface` or `#determinant` to the site URL to open an experiment directly. Both work without reloading the page.
+Append `#determinant`, `#determinant-3d`, or `#surface` to the site URL to open an experiment directly. Press Escape to return home.
 
 ### Sine surface
 
