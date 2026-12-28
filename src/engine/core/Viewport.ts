@@ -1,14 +1,15 @@
 export class Viewport {
   readonly gl: WebGL2RenderingContext
   cap = 2
-  constructor(readonly canvas: HTMLCanvasElement) {
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false })
+  constructor(readonly canvas: HTMLCanvasElement, transparent = false) {
+    const gl = canvas.getContext('webgl2', { alpha: transparent, antialias: false })
     if (!gl) {
       canvas.replaceWith('IFSL requires WebGL 2. Check browser graphics acceleration.')
       throw Error('Missing WebGL 2')
     }
     this.gl = gl
-    gl.clearColor(11/255, 19/255, 32/255, 1)
+    if (transparent) gl.clearColor(0, 0, 0, 0)
+    else gl.clearColor(11/255, 19/255, 32/255, 1)
   }
 
   resize() {

@@ -8,6 +8,10 @@
   --grid: #253447;
   --text: #F5F7FA;
   --controls: #111D2D;
+  --ink: #060D19;
+  --panel-line: color-mix(in srgb, var(--axes) 22%, var(--controls));
+  --lesson-font: "Trebuchet MS", system-ui, sans-serif;
+  --math-font: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
   font: 15px Inter, sans-serif;
   color: var(--text);
   background: var(--background);

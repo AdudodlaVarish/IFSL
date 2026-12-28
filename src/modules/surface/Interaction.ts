@@ -7,7 +7,7 @@ export function startSurface() {
   const play = document.querySelector<HTMLButtonElement>('#play')!
   const slider = document.querySelector<HTMLInputElement>('#amplitude')!
   const value = document.querySelector<HTMLOutputElement>('#aValue')!
-  const view = new Viewport(canvas)
+  const view = new Viewport(canvas, true)
   view.cap = 1.5
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   let draw = surface(view.gl)

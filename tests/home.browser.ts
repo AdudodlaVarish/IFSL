@@ -43,3 +43,43 @@ test('open the surface directly and orbit with the keyboard',async ({page})=>{
   await wave.press('ArrowRight')
   await expect.poll(async()=>before.equals(await wave.screenshot())).toBe(false)
 })
+
+test('lesson arrows slide between options and Tab reaches the current link', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'})
+  await page.goto('/#visualizations')
+  const previous = page.getByRole('button', {name: 'Previous lesson'})
+  const next = page.getByRole('button', {name: 'Next lesson'})
+  const options = page.locator('#lesson-options')
+  const position = page.locator('.lesson-position')
+  await expect(position).toHaveText('1 of 2')
+  await expect(previous).toBeDisabled()
+  await next.press('Enter')
+  await expect(position).toHaveText('2 of 2')
+  await expect(next).toBeDisabled()
+  await expect.poll(() => options.evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
+  await page.keyboard.press('Tab')
+  await expect(options.locator('a[href="#surface"]')).toBeFocused()
+
+  await previous.click()
+  await expect(position).toHaveText('1 of 2')
+  await expect.poll(() => options.evaluate(el => el.scrollLeft)).toBe(0)
+})
+
+test('a phone swipe reveals the next lesson without opening it', async ({browser, baseURL}) => {
+  const page = await browser.newPage({baseURL, viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true})
+  await page.goto('/#visualizations')
+  const options = page.locator('#lesson-options')
+  const box = (await options.boundingBox())!
+  const y = box.y + box.height / 2
+  const session = await page.context().newCDPSession(page)
+  await session.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: box.x + box.width - 24, y}]})
+  for (const fraction of [.75, .6, .45, .3, .15, .07]) {
+    await session.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: box.x + box.width * fraction, y}]})
+  }
+  await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []})
+  await expect(page.locator('.lesson-position')).toHaveText('2 of 2')
+  await expect(page).toHaveURL(/#visualizations$/)
+  await options.locator('a[href="#surface"]').click()
+  await expect(page.locator('#amplitude')).toBeVisible()
+  await page.close()
+})

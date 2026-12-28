@@ -21,32 +21,31 @@
     </symbol>
   </svg>
   <main id="home">
-    <div class="mast">
-      <a class="brand" href="#home" aria-label="Intuition First, Solve Later home">
-        <svg aria-hidden="true"><use href="#wordmark"/><use href="#monogram"/></svg>
+    <header class="mast">
+      <a class="brand home-brand" href="#home" aria-label="Intuition First, Solve Later home">
+        <svg viewBox="0 0 60 30" aria-hidden="true"><use href="#monogram"/></svg>
       </a>
-      <div class="links">
-        <a href="#visualizations">Visualizations</a>
+      <nav class="links" aria-label="Main navigation">
+        <a href="#visualizations">Lessons</a>
         <a href="#about">About</a>
-        <a href="https://www.youtube.com/@IntutionFirstSL" aria-label="YouTube" class="social">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path fill-rule="evenodd" d="M1 12C1 4 1 4 12 4s11 0 11 8 0 8-11 8S1 20 1 12Zm9-4v8l6-4z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/intuitionfirstsolvelater/" aria-label="Instagram" class="social">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".5"/></svg>
-        </a>
-      </div>
-    </div>
-    <section class="hero">
+      </nav>
+    </header>
+    <section class="hero" aria-labelledby="home-title">
       <div class="intro">
-        <h1>Intuition First.<br><em>Solve Later.</em></h1>
-        <p>See the mathematics behind the equations.</p>
-        <a class="explore" href="#visualizations">Explore visualizations <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <h1 id="home-title">Intuition First.<br>Solve Later.</h1>
+        <p>Interactive experiments in linear algebra and multivariable calculus.</p>
+        <a class="explore" href="#visualizations">Browse lessons <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
       </div>
       <div id="stage">
         <a class="back" href="#home"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Home</a>
+        <div class="stage-heading"><span>Sine surface</span><span>Drag to rotate</span></div>
         <canvas id="wave" tabindex="0" aria-label="Sine surface. Drag or use the arrow keys to rotate."></canvas>
         <div class="caption">
-          <span class="formula">z = <i>a</i> sin(x) cos(y)</span>
+          <math class="formula">
+            <mi>z</mi><mo>=</mo><mi class="coefficient">a</mi><mspace width="0.17em"></mspace>
+            <mi>sin</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace>
+            <mi>cos</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo>
+          </math>
           <button id="play" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg></button>
           <a href="#surface" id="expand" aria-label="Expand surface"><svg viewBox="0 0 24 24"><path d="M5 11V5h6m2 14h6v-6M5 5l5 5m4 4 5 5"/></svg></a>
           <button id="restore" aria-label="Reset surface"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
@@ -59,10 +58,27 @@
         </div>
       </div>
     </section>
-    <section id="visualizations">
-      <h2>Visualizations</h2>
-      <div class="collection">
-        <a href="#determinant">
+    <section id="visualizations" aria-labelledby="lessons-title">
+      <div class="lessons-heading">
+        <h2 id="lessons-title">Lessons</h2>
+        <div class="lesson-controls" role="group" aria-label="Browse lessons" hidden>
+          <span class="lesson-position" role="status"></span>
+          <button type="button" aria-label="Previous lesson" aria-controls="lesson-options">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>
+          </button>
+          <button type="button" aria-label="Next lesson" aria-controls="lesson-options">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="collection" id="lesson-options" role="list">
+        <li><a href="#determinant">
+          <div class="experiment">
+            <small>Linear algebra</small>
+            <h3>Determinant</h3>
+            <p>Drag two vectors to see how a matrix changes area and orientation.</p>
+            <span class="open-lesson">Open walkthrough <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+          </div>
           <svg class="preview" viewBox="0 0 140 124" fill="none" aria-hidden="true">
             <rect x="4" y="4" width="132" height="116" rx="14" fill="var(--background)" stroke="var(--grid)"/>
             <path d="M16 31h108M16 52h108M16 73h108M16 94h108M28 15v94M49 15v94M70 15v94M91 15v94M112 15v94" stroke="var(--grid)"/>
@@ -73,10 +89,15 @@
             <circle cx="92" cy="94" r="9" fill="var(--cyan)" stroke="var(--background)" stroke-width="3"/>
             <circle cx="28" cy="94" r="4" fill="var(--text)" stroke="var(--background)" stroke-width="2"/>
           </svg>
-          <div><small>Linear Algebra</small><h3>Determinant</h3></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="#surface">
-          <svg class="preview" viewBox="0 0 140 124" fill="none" stroke="var(--coral)" stroke-width="1.6">
+        </a></li>
+        <li><a href="#surface">
+          <div class="experiment">
+            <small>Multivariable calculus</small>
+            <h3>Sine surface</h3>
+            <p>Change the amplitude and follow a cross-section through the surface.</p>
+            <span class="open-lesson">Open experiment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+          </div>
+          <svg class="preview" viewBox="0 0 140 124" fill="none" stroke="var(--coral)" stroke-width="2" aria-hidden="true">
             <path transform="translate(0 0)" stroke="var(--cyan)" d="M4 39 Q31 86.9641701888935 58 39 T112 39"/>
             <path transform="translate(2 4)" stroke="var(--cyan)" d="M4 39 Q31 68.7859201713916 58 39 T112 39"/>
             <path transform="translate(4 8)" stroke="var(--cyan)" d="M4 39 Q31 45.4302183821524 58 39 T112 39"/>
@@ -91,14 +112,17 @@
             <path transform="translate(22 44)" stroke="var(--coral)" d="M4 39 Q31 68.7859201713916 58 39 T112 39"/>
             <path transform="translate(24 48)" stroke="var(--coral)" d="M4 39 Q31 86.9641701888935 58 39 T112 39"/>
           </svg>
-          <div><small>Calculus III</small><h3>Sine surface</h3></div><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-        </a>
-      </div>
+        </a></li>
+      </ul>
     </section>
     <section id="about">
       <h2>About IFSL</h2>
-      <p>Intuition First, Solve Later is a collection of interactive experiments in linear algebra and multivariable calculus. Drag a vector, flip a square, or turn a surface until the equation makes sense.</p>
-      <a href="#home">Back to top ↑</a>
+      <p>Drag a vector, flip a square, or turn a surface to see how an equation changes the shape it describes.</p>
+      <div class="about-links">
+        <a href="https://www.youtube.com/@IntutionFirstSL">YouTube</a>
+        <a href="https://www.instagram.com/intuitionfirstsolvelater/">Instagram</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
     </section>
   </main>
   <main id="determinant" aria-label="Determinant" data-scene="flip" hidden>

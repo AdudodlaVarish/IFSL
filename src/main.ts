@@ -10,6 +10,7 @@ import { OrbitCamera } from './engine/camera/OrbitCamera.js'
 import { Metrics } from './engine/performance/Metrics.js'
 import { AdaptiveQuality } from './engine/performance/AdaptiveQuality.js'
 import { PerformanceOverlay } from './ui/PerformanceOverlay.js'
+import { startLessonCarousel } from './ui/LessonCarousel.js'
 import { Viewport } from './engine/core/Viewport.js'
 import { RenderLoop } from './engine/core/RenderLoop.js'
 import { startPlayground } from './modules/linear-transformations/Playground.js'
@@ -138,4 +139,5 @@ window.addEventListener('hashchange',route)
 window.addEventListener('keydown',e=>{
   if (e.key==='Escape' && ['#surface', '#determinant', '#determinant-3d'].includes(location.hash)) location.hash='home'
 })
+startLessonCarousel(document.getElementById('visualizations')!)
 route()

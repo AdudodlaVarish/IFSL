@@ -1,12 +1,11 @@
 #determinant {
-  --ink: #060d19;
-  --line: color-mix(in srgb, var(--axes) 22%, var(--controls));
+  --line: var(--panel-line);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
   background: var(--background);
   color: var(--text);
-  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-family: var(--lesson-font);
 }
 
 .det-mast-wrap { padding-inline: clamp(16px, 5vw, 64px); }
@@ -130,7 +129,7 @@
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
-.det-lesson-math math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+.det-lesson-math math { font-family: var(--math-font); }
 .det-lesson-math .det-equation + p:not(.det-equation), .det-algebra-steps + p { margin-top: 8px; }
 .det-algebra-steps { display: flex; gap: 4px 18px; flex-wrap: wrap; }
 .det-algebra-steps .det-equation { font-size: clamp(16px, 1.65vw, 22px); }
