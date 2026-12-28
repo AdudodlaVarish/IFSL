@@ -1,5 +1,4 @@
 body:has(#home:not([hidden])) { overflow: auto }
-body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
 
 #home {
   width: min(1160px, calc(100% - 2 * var(--pad)));
@@ -9,7 +8,7 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
 
 #home a { color: inherit; text-decoration: none }
 #home a:hover { color: var(--gold) }
-#home :is(a, button, input, canvas):focus-visible {
+:is(#home, #surface) :is(a, button, input, canvas):focus-visible {
   outline: 2px dashed var(--gold);
   outline-offset: 3px;
 }
@@ -66,8 +65,7 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
   line-height: 1.55;
 }
 
-#home .explore,
-.lesson-controls button {
+#home .explore, .preview-play {
   width: fit-content;
   min-height: 44px;
   gap: 8px;
@@ -80,60 +78,84 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
 
 #home .explore { padding-inline: 13px; border-color: var(--gold); background: var(--gold); color: var(--ink) }
 #home .explore:hover { border-color: #ffe29d; background: #ffe29d }
+#home .explore:active, .preview-play:active { box-shadow: none; transform: translate(2px, 3px) }
 .explore svg, .open-lesson svg { width: 18px; height: 18px }
 
-#stage {
-  position: relative;
+#det-preview {
   min-width: 0;
+  margin: 0;
   border: 1px solid var(--panel-line);
   border-radius: 14px;
+  background: var(--controls);
 }
 
-.stage-heading, .caption { display: flex; align-items: center }
-#stage:not(.open) :is(.stage-heading, .caption) { background: var(--controls) }
-.stage-heading {
-  min-height: 46px;
-  padding-inline: 16px;
+.preview-heading, .preview-readouts { display: flex; align-items: center }
+.preview-heading {
+  min-height: 60px;
+  padding: 6px 12px 6px 16px;
   justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--panel-line);
-  border-radius: 13px 13px 0 0;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.stage-heading span + span { color: var(--muted); font-size: 13px; font-weight: 400 }
+.preview-play { padding-inline: 10px; font-size: 13px }
+.preview-play:hover { color: var(--gold); border-color: var(--gold) }
+.preview-plot {
+  display: block;
+  width: 100%;
+  background: var(--background);
+  border-block: 1px solid var(--panel-line);
+}
+.preview-vector { stroke: var(--accent); stroke-width: 2.5; fill: none }
+.preview-dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2.5 }
+.preview-readouts { margin: 0; padding: 12px 16px; gap: 26px }
+.preview-readouts div { display: flex; align-items: baseline; gap: 8px }
+.preview-readouts dt { color: var(--muted); font-size: 13px }
+.preview-readouts dd { margin: 0; color: var(--gold); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums }
+.preview-readouts [data-preview-area] { color: var(--cyan) }
+[data-orientation="reversed"] .preview-readouts [data-preview-signed] { color: var(--coral) }
+[data-orientation="collapsed"] .preview-readouts [data-preview-signed] { color: var(--axes) }
+
+#surface {
+  position: fixed;
+  inset: 0;
+  background: var(--background);
+  font-family: var(--lesson-font);
+}
+
 #wave {
   --plot-line: color-mix(in srgb, var(--grid) 66%, transparent);
-  height: clamp(265px, 27vw, 365px);
+  height: calc(100% - 84px);
+  margin-top: 20px;
   background-image:
     linear-gradient(var(--plot-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--plot-line) 1px, transparent 1px);
   background-position: center;
   background-size: 32px 32px;
   cursor: grab;
-  touch-action: pan-y;
 }
-#home #wave:focus-visible { outline-offset: -3px }
+#surface #wave:focus-visible { outline-offset: -3px }
 #wave:active { cursor: grabbing }
 
 .caption {
-  min-height: 57px;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
   gap: 6px;
-  padding: 6px 9px 6px 16px;
-  border-top: 1px solid var(--panel-line);
-  border-radius: 0 0 13px 13px;
 }
 
 .formula {
-  margin-right: auto;
+  margin-right: 10px;
   color: var(--axes);
   font: 20px var(--math-font);
   white-space: nowrap;
 }
 
 .coefficient { color: var(--gold) }
-.caption button, #home #expand {
+.caption button {
   display: grid;
   place-items: center;
   width: 44px;
@@ -145,36 +167,14 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
 }
 
 .caption svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round }
-.caption button:hover, #home #expand:hover {
+.caption button:hover {
   border-color: var(--gold);
   background: var(--controls);
   color: var(--gold);
 }
 
-#stage:not(.open) :is(.detail, .back, #restore),
-#stage.open :is(.stage-heading, #expand) { display: none }
-
-#stage.open {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  border: 0;
-  border-radius: 0;
-  background: var(--background);
-}
-
-.open #wave { height: calc(100% - 84px); margin-top: 20px; touch-action: none }
-.open .caption {
-  position: absolute;
-  bottom: max(14px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0;
-  border: 0;
-}
-
-.open .formula { margin-right: 10px }
-.back { position: absolute; top: 22px; left: 4vw; min-height: 44px; gap: 10px }
+.back { position: absolute; top: 22px; left: 4vw; min-height: 44px; gap: 10px; color: var(--text); text-decoration: none }
+.back:hover { color: var(--gold) }
 .back svg { transform: rotate(180deg) }
 .detail {
   position: absolute;
@@ -187,6 +187,7 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
   background: var(--controls);
 }
 
+.detail h1 { margin: 0; font-size: 25px; letter-spacing: -.035em }
 .detail p, .detail label { color: var(--muted); font-size: 15px }
 .detail output { float: right; color: var(--gold) }
 .detail input { width: 100%; height: 44px; margin: 0; accent-color: var(--gold) }
@@ -204,29 +205,50 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
   letter-spacing: -.035em;
 }
 
-.lessons-heading, .lesson-controls, .open-lesson, .about-links {
+.lessons-heading, .open-lesson, .about-links {
   display: flex;
   align-items: center;
 }
 
 .lessons-heading { justify-content: space-between; gap: 12px }
-.lesson-controls { gap: 6px }
 .lesson-position {
-  min-width: 6ch;
-  margin-right: 6px;
   color: var(--cyan);
   font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  text-align: right;
 }
 
-.lesson-controls button { padding: 0 }
-.lesson-controls button[aria-disabled="true"] { cursor: default; color: var(--muted); opacity: .55 }
-.lesson-controls button[aria-disabled="false"]:hover { border-color: var(--gold); color: var(--gold) }
-.lesson-controls button[aria-disabled="false"]:active,
-#home .explore:active { box-shadow: none; transform: translate(2px, 3px) }
-.lesson-controls svg { width: 18px; height: 18px; stroke-width: 2 }
+.lesson-scroll {
+  --thumb-width: clamp(58px, 24vw, 148px);
+  --thumb-color: var(--cyan);
+  --thumb-grip: repeating-linear-gradient(90deg, transparent 0 2px, var(--ink) 2px 3px) center / 9px 5px no-repeat;
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin: 6px 0 0;
+  accent-color: var(--cyan);
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(var(--grid), var(--grid)) center / 100% 8px no-repeat;
+  cursor: grab;
+}
+.lesson-scroll:hover, .lesson-scroll:active { --thumb-color: var(--gold) }
+.lesson-scroll:active { cursor: grabbing }
+.lesson-scroll::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb-width);
+  height: 10px;
+  border-radius: 5px;
+  background: var(--thumb-grip) var(--thumb-color);
+}
+.lesson-scroll::-moz-range-thumb {
+  width: var(--thumb-width);
+  height: 10px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--thumb-grip) var(--thumb-color);
+}
 
 .collection {
   display: grid;
@@ -234,7 +256,7 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
   grid-auto-columns: 100%;
   gap: 12px;
   position: relative;
-  margin: 16px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -244,6 +266,7 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
 }
 
 .collection li { display: flex; min-width: 0; scroll-snap-align: start }
+.collection[data-scrubbing] { scroll-snap-type: none }
 .collection a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .6fr);
@@ -272,6 +295,8 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
 
 @media (prefers-reduced-motion: no-preference) {
   .collection { scroll-behavior: smooth }
+  .open-lesson svg { transition: transform 160ms ease-out }
+  .collection a:hover .open-lesson svg { transform: translateX(4px) }
 }
 
 @media (max-width: 740px) {
@@ -284,7 +309,6 @@ body:has(#home:not([hidden]) #stage.open) { overflow: hidden }
   .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 38px }
   .intro h1 { font-size: clamp(42px, 10vw, 60px) }
   .intro p { margin: 14px 0 16px }
-  #wave { height: clamp(220px, 62vw, 340px) }
   .formula { font-size: 18px }
   .back { top: max(8px, env(safe-area-inset-top)) }
   .detail { top: max(60px, 9%); left: 6vw }

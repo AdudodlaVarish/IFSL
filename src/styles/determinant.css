@@ -169,12 +169,12 @@
 [data-scene="explore"] :is(.det-lesson-prompt, .det-lesson-math, .det-lesson-nav) { display: none; }
 
 .det-grid-lines { stroke: var(--grid); stroke-width: 1; }
-.det-axes { stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.det-axis-label { fill: var(--axes); font: italic 700 16px "Trebuchet MS", sans-serif; }
-.det-reference { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 5; }
-.det-shape { fill: var(--gold); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }
-[data-orientation="reversed"] .det-shape { fill: var(--coral); }
-.det-corner { stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; }
+.det-axes, .preview-axes { stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.det-axis-label, .preview-axis-label { fill: var(--axes); font: italic 700 16px "Trebuchet MS", sans-serif; }
+.det-reference, .preview-reference { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.det-shape, .preview-shape { fill: var(--gold); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }
+[data-orientation="reversed"] :is(.det-shape, .preview-shape) { fill: var(--coral); }
+.det-corner, .preview-corner { stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; }
 .det-stripe-paper { fill: var(--text); }
 .det-stripe-ink { stroke: var(--ink); stroke-width: 5; }
 .det-guides > * { display: none; }
@@ -201,10 +201,10 @@
 [data-scene="formula"] .det-guide-height { stroke: var(--gold); stroke-width: 3; stroke-dasharray: none; stroke-linecap: round; }
 [data-scene="formula"] .det-height-label, .det-proof-foot { fill: var(--gold); }
 .det-proof-foot { stroke: var(--ink); stroke-width: 1.5; }
-.det-cyan { --accent: var(--cyan); }
-.det-coral { --accent: var(--coral); }
+.det-cyan, .preview-cyan { --accent: var(--cyan); }
+.det-coral, .preview-coral { --accent: var(--coral); }
 .det-arrow { fill: var(--accent); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
-.det-origin { fill: var(--text); stroke: var(--ink); stroke-width: 1.8; }
+.det-origin, .preview-origin { fill: var(--text); stroke: var(--ink); stroke-width: 1.8; }
 .det-handle { cursor: grab; touch-action: none; outline: none; }
 .det-handle[data-dragging] { cursor: grabbing; }
 .det-hit { fill: transparent; }

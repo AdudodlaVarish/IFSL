@@ -1,33 +1,62 @@
 export function startLessonCarousel(section: HTMLElement) {
   const collection = section.querySelector<HTMLElement>('#lesson-options')!
-  const controls = section.querySelector<HTMLElement>('.lesson-controls')!
-  const position = controls.querySelector<HTMLElement>('.lesson-position')!
-  const [previous, next] = controls.querySelectorAll<HTMLButtonElement>('button')
-  const slides = Array.from(collection.querySelectorAll('li'))
-  if (slides.length < 2) return
+  const slider = section.querySelector<HTMLInputElement>('.lesson-scroll')!
+  const position = section.querySelector<HTMLElement>('.lesson-position')!
+  const links = Array.from(collection.querySelectorAll<HTMLAnchorElement>('li a'))
+  const last = links.length - 1
+  if (last < 1) return
+  slider.max = String(last)
 
   let active = -1
+  const maxScroll = () => collection.scrollWidth - collection.clientWidth
+  const offset = (index: number) => (index / last) * maxScroll()
+
   function sync() {
-    const step = slides[1].offsetLeft - slides[0].offsetLeft
-    if (step <= 0) return
-    const index = Math.max(0, Math.min(slides.length - 1, Math.round(collection.scrollLeft / step)))
+    const distance = maxScroll()
+    if (distance <= 0) return
+    const progress = Math.max(0, Math.min(last, last * collection.scrollLeft / distance))
+    if (!collection.hasAttribute('data-scrubbing')) slider.value = String(progress)
+    const index = Math.round(progress)
     if (index === active) return
     active = index
-    previous.setAttribute('aria-disabled', String(active === 0))
-    next.setAttribute('aria-disabled', String(active === slides.length - 1))
-    position.textContent = `${active + 1} of ${slides.length}`
-    slides.forEach((slide, i) => { slide.querySelector('a')!.tabIndex = i === active ? 0 : -1 })
+    position.textContent = `${active + 1} of ${links.length}`
+    slider.setAttribute('aria-valuetext', `${links[active].querySelector('h3')!.textContent}, ${position.textContent}`)
+    links.forEach((link, i) => { link.tabIndex = i === active ? 0 : -1 })
   }
 
-  function move(step: number) {
-    const slide = slides[active + step]
-    if (slide) collection.scrollTo({ left: slide.offsetLeft })
+  function goTo(index: number) {
+    collection.scrollTo({ left: offset(Math.max(0, Math.min(last, index))) })
   }
 
-  previous.addEventListener('click', () => move(-1))
-  next.addEventListener('click', () => move(1))
+  slider.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) collection.dataset.scrubbing = ''
+  })
+  slider.addEventListener('input', () => {
+    if (collection.hasAttribute('data-scrubbing')) {
+      collection.scrollTo({ left: offset(slider.valueAsNumber), behavior: 'instant' })
+    } else goTo(Math.round(slider.valueAsNumber))
+  })
+  function endScrub(event: PointerEvent) {
+    if (!event.isPrimary || !collection.hasAttribute('data-scrubbing')) return
+    delete collection.dataset.scrubbing
+    goTo(Math.round(slider.valueAsNumber))
+  }
+  window.addEventListener('pointerup', endScrub)
+  window.addEventListener('pointercancel', endScrub)
+  slider.addEventListener('keydown', event => {
+    let index: number
+    switch (event.key) {
+      case 'ArrowRight': case 'ArrowUp': index = active + 1; break
+      case 'ArrowLeft': case 'ArrowDown': index = active - 1; break
+      case 'Home': index = 0; break
+      case 'End': index = last; break
+      default: return
+    }
+    event.preventDefault()
+    goTo(index)
+  })
   collection.addEventListener('scroll', sync, { passive: true })
   new ResizeObserver(sync).observe(collection)
   sync()
-  controls.hidden = false
+  slider.hidden = false
 }

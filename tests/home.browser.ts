@@ -1,17 +1,20 @@
 import { test, expect } from '@playwright/test'
 
-test('expand, adjust and return without replacing the surface', async ({page})=>{
-  await page.goto('/')
+test('the direct surface link keeps its settings when returning home', async ({page})=>{
+  await page.goto('/#surface')
   const original = await page.locator('#wave').elementHandle()
-  await page.click('#play')
-  await page.click('#expand')
-  await expect(page.locator('#stage')).toHaveClass('open')
   await page.locator('#amplitude').fill('-1.25')
   await expect(page.locator('#aValue')).toHaveText('-1.25')
   await page.keyboard.press('Escape')
   await expect(page.locator('.intro')).toBeVisible()
-  await expect(page.locator('#stage')).not.toHaveClass('open')
+  await expect(page.locator('#wave')).toBeHidden()
+  await page.evaluate(() => { location.hash = 'surface' })
+  await expect(page.locator('#aValue')).toHaveText('-1.25')
   expect(await original!.evaluate(canvas=>canvas===document.querySelector('#wave'))).toBe(true)
+})
+
+test('open the determinant lesson from home and return', async ({page}) => {
+  await page.goto('/')
   await page.click('.explore')
   await page.click('a[href="#determinant"]')
   await expect(page.locator('#det-value')).toHaveText('1.00')
@@ -22,7 +25,7 @@ test('expand, adjust and return without replacing the surface', async ({page})=>
 test('phone swipes scroll and reduced motion starts paused',async ({browser,baseURL})=>{
   const page=await browser.newPage({baseURL,viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
   await page.goto('/')
-  await expect(page.locator('#play')).toHaveAttribute('aria-label','Play motion')
+  await expect(page.getByRole('button', {name: 'Play determinant animation'})).toBeVisible()
   expect(await page.evaluate(()=>document.body.scrollWidth)).toBe(390)
   const session = await page.context().newCDPSession(page)
   await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:190,y:602}]})
@@ -44,25 +47,33 @@ test('open the surface directly and orbit with the keyboard',async ({page})=>{
   await expect.poll(async()=>before.equals(await wave.screenshot())).toBe(false)
 })
 
-test('lesson arrows slide between options and Tab reaches the current link', async ({page}) => {
+test('dragging the scrollbar and scrolling sideways both select the next lesson', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'})
   await page.goto('/#visualizations')
-  const previous = page.getByRole('button', {name: 'Previous lesson'})
-  const next = page.getByRole('button', {name: 'Next lesson'})
+  const scrollbar = page.getByRole('slider', {name: 'Scroll through lessons'})
   const options = page.locator('#lesson-options')
   const position = page.locator('.lesson-position')
   await expect(position).toHaveText('1 of 2')
-  await expect(previous).toBeDisabled()
-  await next.press('Enter')
-  await expect(position).toHaveText('2 of 2')
-  await expect(next).toBeDisabled()
-  await expect.poll(() => options.evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
-  await page.keyboard.press('Tab')
-  await expect(options.locator('a[href="#surface"]')).toBeFocused()
 
-  await previous.click()
+  const box = (await scrollbar.boundingBox())!
+  const y = box.y + box.height / 2
+  await page.mouse.move(box.x + 25, y)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width - 5, y, {steps: 10})
+  await page.mouse.up()
+  await expect(position).toHaveText('2 of 2')
+  await expect(scrollbar).toHaveAttribute('aria-valuetext', '3D Determinant, 2 of 2')
+  await scrollbar.press('Home')
   await expect(position).toHaveText('1 of 2')
   await expect.poll(() => options.evaluate(el => el.scrollLeft)).toBe(0)
+
+  await options.hover()
+  await page.mouse.wheel(1600, 0)
+  await expect(position).toHaveText('2 of 2')
+  await expect(scrollbar).toHaveValue('1')
+  await scrollbar.focus()
+  await page.keyboard.press('Tab')
+  await expect(options.locator('a[href="#determinant-3d"]')).toBeFocused()
 })
 
 test('a phone swipe reveals the next lesson without opening it', async ({browser, baseURL}) => {
@@ -79,7 +90,19 @@ test('a phone swipe reveals the next lesson without opening it', async ({browser
   await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []})
   await expect(page.locator('.lesson-position')).toHaveText('2 of 2')
   await expect(page).toHaveURL(/#visualizations$/)
-  await options.locator('a[href="#surface"]').click()
-  await expect(page.locator('#amplitude')).toBeVisible()
+  await options.locator('a[href="#determinant-3d"]').click()
+  await expect(page.locator('#det')).toHaveText('1.00')
   await page.close()
+})
+
+test('the determinant preview flips orientation and can be paused', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'})
+  await page.goto('/')
+  const preview = page.locator('#det-preview')
+  const initial = preview.locator('[data-preview-signed]')
+  await expect(initial).toHaveText('1.00')
+  await page.getByRole('button', {name: 'Play determinant animation'}).click()
+  await expect(preview).toHaveAttribute('data-orientation', 'reversed', {timeout: 7000})
+  await page.getByRole('button', {name: 'Pause determinant animation'}).click()
+  await expect(page.getByRole('button', {name: 'Play determinant animation'})).toBeVisible()
 })

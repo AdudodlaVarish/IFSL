@@ -33,44 +33,49 @@
     <section class="hero" aria-labelledby="home-title">
       <div class="intro">
         <h1 id="home-title">Intuition First.<br>Solve Later.</h1>
-        <p>Interactive experiments in linear algebra and multivariable calculus.</p>
+        <p>See how matrices change area, volume, and orientation.</p>
         <a class="explore" href="#visualizations">Browse lessons <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
       </div>
-      <div id="stage">
-        <a class="back" href="#home"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Home</a>
-        <div class="stage-heading"><span>Sine surface</span><span>Drag to rotate</span></div>
-        <canvas id="wave" tabindex="0" aria-label="Sine surface. Drag or use the arrow keys to rotate."></canvas>
-        <div class="caption">
-          <math class="formula">
-            <mi>z</mi><mo>=</mo><mi class="coefficient">a</mi><mspace width="0.17em"></mspace>
-            <mi>sin</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace>
-            <mi>cos</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo>
-          </math>
-          <button id="play" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg></button>
-          <a href="#surface" id="expand" aria-label="Expand surface"><svg viewBox="0 0 24 24"><path d="M5 11V5h6m2 14h6v-6M5 5l5 5m4 4 5 5"/></svg></a>
-          <button id="restore" aria-label="Reset surface"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
-        </div>
-        <div class="detail">
-          <h2>Sine surface</h2>
-          <p>The gold curve follows <em>y = 0</em>.</p>
-          <label for="amplitude">Amplitude <output id="aValue"></output></label>
-          <input type="range" id="amplitude" min="-2" max="2" value="1.5" step="0.01">
-        </div>
-      </div>
+      <figure id="det-preview" aria-labelledby="det-preview-title">
+        <figcaption class="preview-heading">
+          <span id="det-preview-title">Signed area</span>
+          <button type="button" class="preview-play" aria-label="Pause determinant animation" hidden>Pause</button>
+        </figcaption>
+        <svg class="preview-plot" viewBox="0 0 480 272" role="img" aria-label="A square flattens and flips as its coral vector crosses the horizontal axis.">
+          <defs>
+            <pattern id="preview-grid" x="192" y="136" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M0 24V0H24" fill="none" stroke="var(--grid)"/>
+            </pattern>
+            <pattern id="preview-stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+              <rect width="7" height="7" fill="var(--text)"/><path d="M0 0v7" stroke="var(--ink)" stroke-width="4"/>
+            </pattern>
+          </defs>
+          <rect width="480" height="272" fill="url(#preview-grid)"/>
+          <path class="preview-axes" d="M12 136h456M192 12v248"/>
+          <text class="preview-axis-label" x="460" y="129">x</text>
+          <text class="preview-axis-label" x="200" y="23">y</text>
+          <rect class="preview-reference" x="192" y="40" width="96" height="96"/>
+          <polygon class="preview-shape" points="192,136 288,136 288,40 192,40"/>
+          <polygon class="preview-corner" fill="url(#preview-stripes)" points="288,40 272,40 288,56"/>
+          <path class="preview-vector preview-cyan" d="M192 136H288"/>
+          <path class="preview-vector preview-coral" d="M192 136V40"/>
+          <circle class="preview-origin" cx="192" cy="136" r="4.5"/>
+          <circle class="preview-dot preview-cyan" cx="288" cy="136" r="8"/>
+          <circle class="preview-dot preview-coral" cx="192" cy="40" r="8"/>
+        </svg>
+        <dl class="preview-readouts">
+          <div><dt>Determinant</dt><dd data-preview-signed>1.00</dd></div>
+          <div><dt>Area</dt><dd data-preview-area>1.00</dd></div>
+        </dl>
+      </figure>
     </section>
     <section id="visualizations" aria-labelledby="lessons-title">
       <div class="lessons-heading">
         <h2 id="lessons-title">Lessons</h2>
-        <div class="lesson-controls" role="group" aria-label="Browse lessons" hidden>
-          <span class="lesson-position" role="status"></span>
-          <button type="button" aria-label="Previous lesson" aria-controls="lesson-options">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>
-          </button>
-          <button type="button" aria-label="Next lesson" aria-controls="lesson-options">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-          </button>
-        </div>
+        <span class="lesson-position" aria-hidden="true"></span>
       </div>
+      <input class="lesson-scroll" type="range" min="0" max="1" step="any" value="0"
+        aria-label="Scroll through lessons" aria-controls="lesson-options" hidden>
       <ul class="collection" id="lesson-options" role="list">
         <li><a href="#determinant">
           <div class="experiment">
@@ -90,40 +95,50 @@
             <circle cx="28" cy="94" r="4" fill="var(--text)" stroke="var(--background)" stroke-width="2"/>
           </svg>
         </a></li>
-        <li><a href="#surface">
+        <li><a href="#determinant-3d">
           <div class="experiment">
-            <small>Multivariable calculus</small>
-            <h3>Sine surface</h3>
-            <p>Change the amplitude and follow a cross-section through the surface.</p>
+            <small>Linear algebra</small>
+            <h3>3D Determinant</h3>
+            <p>Reshape a cube to see how a matrix changes volume and orientation.</p>
             <span class="open-lesson">Open experiment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
-          <svg class="preview" viewBox="0 0 140 124" fill="none" stroke="var(--coral)" stroke-width="2" aria-hidden="true">
-            <path transform="translate(0 0)" stroke="var(--cyan)" d="M4 39 Q31 86.9641701888935 58 39 T112 39"/>
-            <path transform="translate(2 4)" stroke="var(--cyan)" d="M4 39 Q31 68.7859201713916 58 39 T112 39"/>
-            <path transform="translate(4 8)" stroke="var(--cyan)" d="M4 39 Q31 45.4302183821524 58 39 T112 39"/>
-            <path transform="translate(6 12)" stroke="var(--cyan)" d="M4 39 Q31 20.95680240568093 58 39 T112 39"/>
-            <path transform="translate(8 16)" stroke="var(--cyan)" d="M4 39 Q31 -0.3803067246371796 58 39 T112 39"/>
-            <path transform="translate(10 20)" stroke="var(--cyan)" d="M4 39 Q31 -14.872247478426189 58 39 T112 39"/>
-            <path transform="translate(12 24)" stroke="var(--gold)" d="M4 39 Q31 -20 58 39 T112 39"/>
-            <path transform="translate(14 28)" stroke="var(--coral)" d="M4 39 Q31 -14.872247478426189 58 39 T112 39"/>
-            <path transform="translate(16 32)" stroke="var(--coral)" d="M4 39 Q31 -0.3803067246371796 58 39 T112 39"/>
-            <path transform="translate(18 36)" stroke="var(--coral)" d="M4 39 Q31 20.95680240568093 58 39 T112 39"/>
-            <path transform="translate(20 40)" stroke="var(--coral)" d="M4 39 Q31 45.4302183821524 58 39 T112 39"/>
-            <path transform="translate(22 44)" stroke="var(--coral)" d="M4 39 Q31 68.7859201713916 58 39 T112 39"/>
-            <path transform="translate(24 48)" stroke="var(--coral)" d="M4 39 Q31 86.9641701888935 58 39 T112 39"/>
+          <svg class="preview" viewBox="0 0 140 124" fill="none" stroke="var(--cyan)" stroke-linejoin="round" aria-hidden="true">
+            <path d="M68 9 121 36 72 64 19 37Z" fill="#5cd6f242"/>
+            <path d="M19 37v50l53 28V64Z" fill="#5cd6f21a"/>
+            <path d="M121 36v50l-49 29V64Z" fill="#5cd6f230"/>
+            <g stroke-width="3"><path stroke="var(--gold)" d="M68 60V9m-4 7 4-7 4 7"/><path d="M68 60 19 87l5-8m-5 8 10 1"/><path stroke="var(--coral)" d="m68 60 53 26-5-8m5 8-10 1"/></g>
           </svg>
         </a></li>
       </ul>
     </section>
     <section id="about">
       <h2>About IFSL</h2>
-      <p>Drag a vector, flip a square, or turn a surface to see how an equation changes the shape it describes.</p>
+      <p>Drag a vector, flip a square, or reshape a cube to see what each equation describes.</p>
       <div class="about-links">
         <a href="https://www.youtube.com/@IntutionFirstSL">YouTube</a>
         <a href="https://www.instagram.com/intuitionfirstsolvelater/">Instagram</a>
         <a href="#home">Back to top ↑</a>
       </div>
     </section>
+  </main>
+  <main id="surface" aria-label="Sine surface" hidden>
+    <a class="back" href="#home"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Home</a>
+    <canvas id="wave" tabindex="0" aria-label="Sine surface. Drag or use the arrow keys to rotate."></canvas>
+    <div class="caption">
+      <math class="formula">
+        <mi>z</mi><mo>=</mo><mi class="coefficient">a</mi><mspace width="0.17em"></mspace>
+        <mi>sin</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace>
+        <mi>cos</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo>
+      </math>
+      <button id="play" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg></button>
+      <button id="restore" aria-label="Reset surface"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+    </div>
+    <div class="detail">
+      <h1>Sine surface</h1>
+      <p>The gold curve follows <em>y = 0</em>.</p>
+      <label for="amplitude">Amplitude <output id="aValue"></output></label>
+      <input type="range" id="amplitude" min="-2" max="2" value="1.5" step="0.01">
+    </div>
   </main>
   <main id="determinant" aria-label="Determinant" data-scene="flip" hidden>
     <div class="det-mast-wrap">

@@ -11,6 +11,7 @@ import { Metrics } from './engine/performance/Metrics.js'
 import { AdaptiveQuality } from './engine/performance/AdaptiveQuality.js'
 import { PerformanceOverlay } from './ui/PerformanceOverlay.js'
 import { startLessonCarousel } from './ui/LessonCarousel.js'
+import { startDeterminantPreview } from './ui/DeterminantPreview.js'
 import { Viewport } from './engine/core/Viewport.js'
 import { RenderLoop } from './engine/core/RenderLoop.js'
 import { startPlayground } from './modules/linear-transformations/Playground.js'
@@ -90,28 +91,22 @@ function startDeterminant() {
 const home = document.getElementById('home')!
 const playground = document.getElementById('determinant')!
 const determinant = document.getElementById('determinant-3d')!
-const stage = document.getElementById('stage')!
+const surface = document.getElementById('surface')!
 const wave = document.getElementById('wave')!
 let ready = false
 let playgroundReady = false
-let showSurface: ReturnType<typeof startSurface> | undefined
+let surfaceReady = false
 function route() {
   const section = location.hash.slice(1)
   const flat = section === 'determinant'
   const lab = section === 'determinant-3d'
-  const expanded = section === 'surface'
-  const animate = home.hidden === false && !!showSurface && !lab && !flat &&
-    stage.classList.contains('open') !== expanded && !matchMedia('(prefers-reduced-motion: reduce)').matches
-  const before = wave.getBoundingClientRect()
-  home.hidden = lab || flat
+  const showSurface = section === 'surface'
+  home.hidden = lab || flat || showSurface
   playground.hidden = !flat
   determinant.hidden = !lab
-  stage.classList.toggle('open',expanded)
-  home.querySelectorAll<HTMLElement>('.intro,.mast,#visualizations,#about').forEach(el => {
-    el.inert = expanded
-  })
+  surface.hidden = !showSurface
   document.title = flat ? 'Determinant | IFSL' : lab ? '3D determinant | IFSL' :
-    expanded ? 'Sine surface | IFSL' : 'Intuition First, Solve Later'
+    showSurface ? 'Sine surface | IFSL' : 'Intuition First, Solve Later'
   if (flat) {
     if (!playgroundReady) startPlayground(playground)
     playgroundReady = true
@@ -122,22 +117,16 @@ function route() {
     ready = true
     return
   }
-  if (!showSurface) showSurface = startSurface()
-  showSurface(expanded)
-  if (expanded) wave.focus({preventScroll:true})
-  else if (section) document.getElementById(section)?.scrollIntoView()
-  if (animate && before.width) {
-    const after = wave.getBoundingClientRect()
-    const x = before.left-after.left+(before.width-after.width)/2
-    const y = before.top-after.top+(before.height-after.height)/2
-    const scale = Math.min(before.width/after.width,before.height/after.height)
-    wave.animate([{transform:'translate('+x+'px,'+y+'px) scale('+scale+')'},{transform:'none'}],
-      {duration:360,easing:'cubic-bezier(.2,.75,.25,1)'})
-  }
+  if (showSurface) {
+    if (!surfaceReady) startSurface()
+    surfaceReady = true
+    wave.focus({preventScroll:true})
+  } else if (section) document.getElementById(section)?.scrollIntoView()
 }
 window.addEventListener('hashchange',route)
 window.addEventListener('keydown',e=>{
   if (e.key==='Escape' && ['#surface', '#determinant', '#determinant-3d'].includes(location.hash)) location.hash='home'
 })
 startLessonCarousel(document.getElementById('visualizations')!)
+startDeterminantPreview(document.getElementById('det-preview')!)
 route()

@@ -13,7 +13,7 @@ export function startSurface() {
   let draw = surface(view.gl)
   let yaw = .56, pitch = .43, scale = 1, phase = 0
   let azimuth = yaw, elevation = pitch, zoom = scale
-  let active = false, open = false, playing = !reduce.matches
+  let active = false, playing = !reduce.matches
   let amplitude = 1.55, elapsed = 0, offset = 0
   function waveHeight() {
     return 1.55 + .38*Math.sin(phase)
@@ -30,7 +30,7 @@ export function startSurface() {
       offset *= Math.exp(-dt/420)
       amplitude = Math.min(2, waveHeight() + offset)
       elapsed += dt
-      if (open && elapsed > 100) sync()
+      if (elapsed > 100) sync()
     }
     draw(yaw,pitch,amplitude,scale)
     return playing || Math.abs(azimuth-yaw)+Math.abs(elevation-pitch)+Math.abs(zoom-scale)>.0001
@@ -81,7 +81,7 @@ export function startSurface() {
     const last = touches.get(e.pointerId)
     if (!last) return
     if (touches.size===1) orbit(e.clientX-last.clientX,e.clientY-last.clientY)
-    else if (open) touches.forEach(other => {
+    else touches.forEach(other => {
       if (other===last) return
       const d = Math.hypot(other.clientX-last.clientX,other.clientY-last.clientY)
       if (d>2) magnify(Math.hypot(other.clientX-e.clientX,other.clientY-e.clientY)/d)
@@ -92,7 +92,6 @@ export function startSurface() {
     touches.delete(e.pointerId)
   }
   canvas.onwheel = e => {
-    if (!open) return
     e.preventDefault()
     magnify(Math.exp(-e.deltaY*.001))
   }
@@ -118,9 +117,4 @@ export function startSurface() {
     resize()
   })
   motion(playing)
-  return (expanded:boolean) => {
-    open = expanded
-    sync()
-    resize()
-  }
 }
