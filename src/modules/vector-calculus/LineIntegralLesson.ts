@@ -70,8 +70,7 @@ const scenes = [
     notes: [
       [0, 'What happens on the way back?', '<p>Reversing a route reverses the sign of its work. On a counterclockwise lap the force helps on both vertical sides.</p>'],
       [7, 'This total is circulation', math(circulation) +
-        '<p>The circle on the integral sign means the path closes into a loop. Switch directions to see the circulation change sign.</p>'],
-      [13, 'From a lap to one point', '<p>For this field, a counterclockwise lap gives one unit of circulation per unit of area. Shrink the loop and that ratio stays at 1. Curl asks for this ratio in the limit at a point.</p>'],
+        '<p>The circle on the integral sign means the path closes into a loop. The same loop has opposite circulation when you reverse direction.</p>'],
     ],
   },
 ] as const
@@ -283,8 +282,11 @@ export function startLineIntegralLesson(root: HTMLElement) {
     }
     const snapshot = travel(useUpper ? upperTrack : activePath, useUpper ? second : first)
     const [dx, dy] = snapshot.segment.step
+    const orientation = scene().id === 'wind'
+      ? `scale(${dx < 0 ? -1 : 1} 1)`
+      : `rotate(${Math.atan2(-dy, dx) * 180 / Math.PI})`
     // The cart follows the prescribed track. The force only determines the work readout.
-    cart.setAttribute('transform', `translate(${pixel(snapshot.point).join(' ')}) rotate(${Math.atan2(-dy, dx) * 180 / Math.PI})`)
+    cart.setAttribute('transform', `translate(${pixel(snapshot.point).join(' ')}) ${orientation}`)
     drawTrace(first, second)
     drawVectors(snapshot, elapsed)
     const sign = Math.sign(snapshot.segment.work)

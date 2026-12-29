@@ -8,7 +8,7 @@ Append `#determinant`, `#determinant-3d`, `#line-integrals`, `#curl`, or `#surfa
 
 ### Line integrals in 2D
 
-Follow a cart through a force field. Compare work with, across, and against the force, then use the dot product to add the work along short pieces of a curve. Two routes with the same endpoints give different totals. Close them into a lap, drag the coral corner to resize it, or reverse it to compare signed circulation before continuing to curl. The timeline lets you pause and scrub any scene.
+Follow a cart through a force field. Compare work with, across, and against the force, then use the dot product to add the work along short pieces of a curve. Two routes with the same endpoints give different totals. Close them into a lap, drag the coral corner to resize it, or reverse it to compare signed circulation. The timeline lets you pause and scrub any scene. You can open the curl lesson from the last scene.
 
 The work and circulation examples draw on [OpenStax’s Line Integrals](https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals) and [Green’s Theorem](https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem).
 
