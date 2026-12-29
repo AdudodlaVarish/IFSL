@@ -4,7 +4,13 @@ The homepage previews how a determinant changes when a square flips. Drag the le
 
 ## Direct links for class
 
-Append `#determinant`, `#determinant-3d`, `#curl`, or `#surface` to the site URL to open an experiment directly. Press Escape to return home.
+Append `#determinant`, `#determinant-3d`, `#line-integrals`, `#curl`, or `#surface` to the site URL to open an experiment directly. Press Escape to return home.
+
+### Line integrals in 2D
+
+Follow a cart through a force field. Compare work with, across, and against the force, then use the dot product to add the work along short pieces of a curve. Two routes with the same endpoints give different totals. Close them into a lap, drag the coral corner to resize it, or reverse it to compare signed circulation before continuing to curl. The timeline lets you pause and scrub any scene.
+
+The work and circulation examples draw on [OpenStax’s Line Integrals](https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals) and [Green’s Theorem](https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem).
 
 ### Curl in 2D
 

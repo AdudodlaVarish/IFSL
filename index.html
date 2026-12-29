@@ -109,6 +109,24 @@
             <g stroke-width="3"><path stroke="var(--gold)" d="M68 60V9m-4 7 4-7 4 7"/><path d="M68 60 19 87l5-8m-5 8 10 1"/><path stroke="var(--coral)" d="m68 60 53 26-5-8m5 8-10 1"/></g>
           </svg>
         </a></li>
+        <li><a href="#line-integrals">
+          <div class="experiment">
+            <small>Vector calculus</small>
+            <h3>Line Integrals</h3>
+            <p>Follow a cart through a field of forces and add up the pushes along its route.</p>
+            <span class="open-lesson">Open walkthrough <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+          </div>
+          <svg class="preview" viewBox="0 0 140 124" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="132" height="116" rx="14" fill="var(--background)" stroke="var(--grid)"/>
+            <path d="M16 31h108M16 52h108M16 73h108M16 94h108M28 15v94M49 15v94M70 15v94M91 15v94M112 15v94" stroke="var(--grid)"/>
+            <path d="M23 90c28 0 20-55 49-55s19 46 47 46" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M30 47h17m-5-5 5 5-5 5m53 2h17m-5-5 5 5-5 5m-49 44h17m-5-5 5 5-5 5" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="56" y="24" width="29" height="17" rx="6" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M72 27h7l2 5h-9Z" fill="var(--ink)"/>
+            <circle cx="63" cy="41" r="4" fill="var(--ink)" stroke="var(--gold)" stroke-width="2"/>
+            <circle cx="78" cy="41" r="4" fill="var(--ink)" stroke="var(--gold)" stroke-width="2"/>
+          </svg>
+        </a></li>
         <li><a href="#curl">
           <div class="experiment">
             <small>Vector calculus</small>
@@ -467,6 +485,88 @@
         <button class="curl-play" type="button"></button>
         <button class="curl-next" type="button">Next →</button>
       </nav>
+    </div>
+  </main>
+  <main id="line-integrals" aria-label="Line Integrals" hidden>
+    <div class="det-mast-wrap">
+      <header class="det-mast">
+        <a class="brand det-home" href="#home" aria-label="Intuition First, Solve Later home">
+          <svg viewBox="0 0 60 30" aria-hidden="true"><use href="#monogram"/></svg>
+        </a>
+        <span>Vector calculus</span>
+        <h1>Line Integrals</h1>
+        <button class="li-restart" type="button">Restart</button>
+      </header>
+    </div>
+    <div class="li-workspace">
+      <section class="li-intro" aria-labelledby="line-beat">
+        <span class="li-count"></span>
+        <h2 id="line-beat" tabindex="-1" aria-live="polite"></h2>
+        <p class="li-prompt"></p>
+      </section>
+      <figure class="li-board" aria-label="A cart traveling through a vector field">
+        <svg class="li-plot" role="group" aria-label="Force arrows, the route, and a moving cart">
+          <defs>
+            <pattern id="li-grid" patternUnits="userSpaceOnUse"><path/></pattern>
+          </defs>
+          <g aria-hidden="true">
+            <rect width="100%" height="100%" fill="url(#li-grid)"/>
+            <path class="li-axes"/>
+            <path class="li-field"/>
+            <path class="li-area"/>
+            <path class="li-curve"/>
+            <path class="li-other-route"/>
+            <path class="li-route"/>
+            <path class="li-positive"/>
+            <path class="li-neutral"/>
+            <path class="li-negative"/>
+            <path class="li-nodes"/>
+            <path class="li-arrows"/>
+            <path class="li-piece"/>
+            <text class="li-axis-x">x</text>
+            <text class="li-axis-y">y</text>
+            <g class="li-endpoints">
+              <circle class="li-start" r="5"/>
+              <circle class="li-end" r="5"/>
+            </g>
+            <g class="li-vectors">
+              <path class="li-offset"/>
+              <path class="li-step"/>
+              <path class="li-component"/>
+              <path class="li-force"/>
+              <circle class="li-sample" r="3.5"/>
+            </g>
+            <g class="li-cart">
+              <path d="M-13 5v-7q0-3 3-3h2l3-6H6l6 6h3q3 0 3 3v7Z" class="li-cart-body"/>
+              <path d="m-5-5 2-4h7l4 4Z" class="li-cart-window"/>
+              <circle cx="-7" cy="6" r="4.5"/>
+              <circle cx="11" cy="6" r="4.5"/>
+            </g>
+          </g>
+          <g class="li-corner" role="group" tabindex="-1" hidden>
+            <circle class="li-corner-hit" r="22"/>
+            <circle class="li-corner-dot" r="8"/>
+            <path d="M-3 0h6m-3-3v6"/>
+          </g>
+        </svg>
+        <figcaption>
+          <span><i></i> Force</span><span><i></i> Route</span><span class="li-board-detail"></span>
+        </figcaption>
+      </figure>
+      <div class="li-controls">
+        <label class="li-time-label"><span>Timeline</span><input class="li-time" type="range" min="0" max="1000" value="0"></label>
+        <nav class="li-nav" aria-label="Line integral lesson controls">
+          <button class="li-back" type="button">← Back</button>
+          <button class="li-play" type="button"></button>
+          <button class="li-next" type="button">Next →</button>
+        </nav>
+      </div>
+      <aside class="li-math" aria-label="Work and equations">
+        <div class="li-work"><span class="li-work-label"></span><output aria-live="off"></output><span class="li-sign"></span></div>
+        <button class="li-reverse" type="button" aria-pressed="false" hidden>Reverse lap</button>
+        <div class="li-notes"></div>
+        <a class="li-continue" href="#curl" hidden>Continue to curl →</a>
+      </aside>
     </div>
   </main>
   <script type="module" src="/src/main.ts"></script>
