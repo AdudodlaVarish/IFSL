@@ -60,7 +60,7 @@
 .li-curve, .li-other-route { stroke-dasharray: 4 6; stroke-width: 2; opacity: .65; }
 #line-integrals[data-scene="sum"] .li-curve { stroke: var(--text); opacity: .46; }
 .li-positive, .li-neutral, .li-negative { fill: none; stroke-width: 5; }
-.li-positive, .li-force, .li-component { stroke: var(--cyan); }
+.li-positive, .li-force { stroke: var(--cyan); }
 .li-negative { stroke: var(--coral); }
 .li-neutral { stroke: #a6b6c9; }
 .li-arrows { fill: none; stroke: var(--gold); stroke-width: 1.8; }
@@ -74,7 +74,7 @@
 .li-cart circle { stroke: var(--gold); stroke-width: 1.5; fill: var(--ink); }
 .li-force, .li-step, .li-component, .li-offset { fill: none; stroke-width: 2.7; }
 .li-step { stroke: var(--gold); }
-.li-component { stroke-width: 4; }
+.li-component { stroke: var(--coral); stroke-width: 4.5; }
 .li-offset { stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 3 4; }
 .li-sample { fill: var(--cyan); stroke: var(--ink); visibility: hidden; }
 #line-integrals[data-scene="sum"] .li-sample { visibility: visible; }
@@ -99,6 +99,7 @@
 .li-board figcaption span { display: inline-flex; align-items: center; gap: 6px; }
 .li-board figcaption i { width: 8px; height: 8px; background: var(--cyan); border-radius: 50%; }
 .li-board figcaption span:nth-child(2) i { background: var(--gold); }
+.li-board figcaption .li-projection-key i { background: var(--coral); }
 .li-board-detail { margin-left: auto; }
 
 .li-math { grid-area: math; align-self: start; min-width: 0; max-height: 100%; overflow: auto; scrollbar-width: thin; }

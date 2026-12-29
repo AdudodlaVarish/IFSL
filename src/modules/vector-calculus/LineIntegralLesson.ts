@@ -8,6 +8,7 @@ const math = (body: string) => `<math display="block">${body}</math>`
 const force = '<mi mathvariant="bold" class="li-cyan">F</mi>'
 const position = '<mi mathvariant="bold">r</mi>'
 const step = '<mrow class="li-gold"><mo>Δ</mo><mi mathvariant="bold">r</mi></mrow>'
+const along = '<msub class="li-coral"><mi>F</mi><mo>∥</mo></msub>'
 const pathIntegral = `<msub><mo>∫</mo><mi>C</mi></msub>${force}<mo>·</mo><mi>d</mi>${position}`
 const circulation = `<msub><mo>∮</mo><mi>C</mi></msub>${force}<mo>·</mo><mi>d</mi>${position}`
 const scenes = [
@@ -30,10 +31,10 @@ const scenes = [
     title: 'Keep the push along the track',
     prompt: 'The wind points right, but the cart is moving diagonally. How much of that push helps it move?',
     notes: [
-      [0, 'Force meets direction', '<p>The blue arrow is the force. The gold arrow shows a step along the track.</p>'],
-      [3, 'Drop the force onto the track', '<p>The dashed guide leaves the part of the force that points along the step. The perpendicular part contributes zero work.</p>'],
-      [7, 'Work on one step', math(`<mi>W</mi><mo>=</mo>${force}<mo>·</mo>${step}`) +
-        '<p>The dot product multiplies the signed push along the track by the length of the step.</p>'],
+      [0, 'Force meets direction', '<p>The blue arrow is the force. The gold arrow marks a one-unit step along the track.</p>'],
+      [3, 'Project the force onto the step', '<p>The dashed guide drops the blue force onto the direction of travel. The <strong class="li-coral">coral arrow</strong> is the push along the step.</p>'],
+      [7, 'The projection gives work per unit', math(`<mi>W</mi><mo>=</mo>${force}<mo>·</mo>${step}<mo>=</mo>${along}<mo>×</mo><mrow class="li-gold"><mo>‖</mo>${step}<mo>‖</mo></mrow>`) +
+        '<p>The <strong class="li-coral">signed length of the coral arrow</strong> is the work for this one-unit step. For any step, multiply that signed length by the step’s length. A projection pointing against the step gives negative work.</p>'],
     ],
   },
   {
@@ -108,6 +109,7 @@ export function startLineIntegralLesson(root: HTMLElement) {
   const forceArrow = find('.li-force')
   const stepArrow = find('.li-step')
   const projection = find('.li-component')
+  const projectionKey = find('.li-projection-key')
   const guide = find('.li-offset')
   const sampleDot = find('.li-sample')
   const title = find('#line-beat')
@@ -174,7 +176,7 @@ export function startLineIntegralLesson(root: HTMLElement) {
     let directions = ''
     for (const route of secondary ? [lowerTrack, upperTrack] : [activePath]) {
       for (const leg of route.segments) {
-        if (scene().id === 'sum') break
+        if (scene().id === 'sum' || scene().id === 'project') break
         const [dx, dy] = leg.step
         const scale = Math.min(.23, 17 / (unit * Math.hypot(dx, dy)))
         directions += arrow(pixel(between(leg.start, leg.end, .68)), [dx * unit * scale, -dy * unit * scale])
@@ -241,13 +243,17 @@ export function startLineIntegralLesson(root: HTMLElement) {
     const direction: Point = [dx / length, dy / length]
     const forceScale = unit * .53
     forceArrow.setAttribute('d', arrow([x, y], [fx * forceScale, -fy * forceScale]))
-    const stepLength = (project ? 1.3 : .49) * unit
-    stepArrow.setAttribute('d', sample ? '' : arrow([x, y], [direction[0] * stepLength, -direction[1] * stepLength]))
+    const stepLength = (project ? 1 : .49) * unit
+    const separation = project ? 13 : 0
+    const stepOrigin: Point = [x - direction[1] * separation, y - direction[0] * separation]
+    stepArrow.setAttribute('d', sample ? '' : arrow(stepOrigin, [direction[0] * stepLength, -direction[1] * stepLength]))
     sampleDot.setAttribute('cx', String(x))
     sampleDot.setAttribute('cy', String(y))
     piece.setAttribute('d', sample && elapsed < 11 ? line(segment.start, segment.end) : '')
 
-    if (project && elapsed >= 3) {
+    const showProjection = project && elapsed >= 3
+    if (projectionKey.hidden === showProjection) projectionKey.hidden = !showProjection
+    if (showProjection) {
       const parallel = dot([fx, fy], direction) * forceScale
       const offset: Point = [direction[0] * parallel, -direction[1] * parallel]
       projection.setAttribute('d', arrow([x, y], offset))
