@@ -300,8 +300,10 @@ export function startCurlLesson(root: HTMLElement) {
       loopDirections.setAttribute('d', lapArrows)
       positiveFlow.setAttribute('d', withLap)
       negativeFlow.setAttribute('d', againstLap)
-      areaValue.textContent = number(area)
-      densityValue.textContent = number(measuredLoop.total / area)
+      const areaLabel = id === 'density' ? area.toFixed(2) : number(area)
+      if (areaValue.textContent !== areaLabel) areaValue.textContent = areaLabel
+      const densityLabel = number(measuredLoop.total / area)
+      if (densityValue.textContent !== densityLabel) densityValue.textContent = densityLabel
       loopStats.dataset.sign = measuredLoop.total < 0 ? 'negative' : 'positive'
       if (id === 'density') {
         const percent = Math.round(scale * 100)
@@ -318,7 +320,7 @@ export function startCurlLesson(root: HTMLElement) {
       lapMarker.setAttribute('cy', String(-snapshot.point[1] * unit))
       total = snapshot.total
     }
-    const label = id === 'lap' ? total.toFixed(2) : number(total)
+    const label = id === 'lap' || id === 'density' ? total.toFixed(2) : number(total)
     if (circulationValue.textContent !== label) circulationValue.textContent = label
     return scale
   }
