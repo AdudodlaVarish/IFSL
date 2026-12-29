@@ -53,7 +53,7 @@ test('dragging the scrollbar and scrolling sideways both select the next lesson'
   const scrollbar = page.getByRole('slider', {name: 'Scroll through lessons'})
   const options = page.locator('#lesson-options')
   const position = page.locator('.lesson-position')
-  await expect(position).toHaveText('1 of 2')
+  await expect(position).toHaveText('1 of 3')
 
   const box = (await scrollbar.boundingBox())!
   const y = box.y + box.height / 2
@@ -61,15 +61,15 @@ test('dragging the scrollbar and scrolling sideways both select the next lesson'
   await page.mouse.down()
   await page.mouse.move(box.x + box.width - 5, y, {steps: 10})
   await page.mouse.up()
-  await expect(position).toHaveText('2 of 2')
-  await expect(scrollbar).toHaveAttribute('aria-valuetext', '3D Determinant, 2 of 2')
+  await expect(position).toHaveText('3 of 3')
+  await expect(scrollbar).toHaveAttribute('aria-valuetext', 'Curl, 3 of 3')
   await scrollbar.press('Home')
-  await expect(position).toHaveText('1 of 2')
+  await expect(position).toHaveText('1 of 3')
   await expect.poll(() => options.evaluate(el => el.scrollLeft)).toBe(0)
 
   await options.hover()
-  await page.mouse.wheel(1600, 0)
-  await expect(position).toHaveText('2 of 2')
+  await page.mouse.wheel(await options.evaluate(el => el.clientWidth), 0)
+  await expect(position).toHaveText('2 of 3')
   await expect(scrollbar).toHaveValue('1')
   await scrollbar.focus()
   await page.keyboard.press('Tab')
@@ -88,7 +88,7 @@ test('a phone swipe reveals the next lesson without opening it', async ({browser
     await session.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: box.x + box.width * fraction, y}]})
   }
   await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []})
-  await expect(page.locator('.lesson-position')).toHaveText('2 of 2')
+  await expect(page.locator('.lesson-position')).toHaveText('2 of 3')
   await expect(page).toHaveURL(/#visualizations$/)
   await options.locator('a[href="#determinant-3d"]').click()
   await expect(page.locator('#det')).toHaveText('1.00')

@@ -15,6 +15,7 @@ import { startDeterminantPreview } from './ui/DeterminantPreview.js'
 import { Viewport } from './engine/core/Viewport.js'
 import { RenderLoop } from './engine/core/RenderLoop.js'
 import { startPlayground } from './modules/linear-transformations/Playground.js'
+import { startCurlLesson } from './modules/vector-calculus/CurlLesson.js'
 
 function startDeterminant() {
   const view = new Viewport(document.querySelector<HTMLCanvasElement>('#basis')!)
@@ -93,20 +94,29 @@ const playground = document.getElementById('determinant')!
 const determinant = document.getElementById('determinant-3d')!
 const surface = document.getElementById('surface')!
 const wave = document.getElementById('wave')!
+const curl = document.getElementById('curl')!
 let ready = false
 let playgroundReady = false
 let surfaceReady = false
+let wakeCurl: (() => void) | undefined
 function route() {
   const section = location.hash.slice(1)
   const flat = section === 'determinant'
   const lab = section === 'determinant-3d'
   const showSurface = section === 'surface'
-  home.hidden = lab || flat || showSurface
+  const showCurl = section === 'curl'
+  home.hidden = lab || flat || showSurface || showCurl
   playground.hidden = !flat
   determinant.hidden = !lab
   surface.hidden = !showSurface
+  curl.hidden = !showCurl
   document.title = flat ? 'Determinant | IFSL' : lab ? '3D determinant | IFSL' :
-    showSurface ? 'Sine surface | IFSL' : 'Intuition First, Solve Later'
+    showSurface ? 'Sine surface | IFSL' : showCurl ? 'Curl | IFSL' : 'Intuition First, Solve Later'
+  if (showCurl) {
+    wakeCurl ??= startCurlLesson(curl)
+    wakeCurl()
+    return
+  }
   if (flat) {
     if (!playgroundReady) startPlayground(playground)
     playgroundReady = true
@@ -125,7 +135,7 @@ function route() {
 }
 window.addEventListener('hashchange',route)
 window.addEventListener('keydown',e=>{
-  if (e.key==='Escape' && ['#surface', '#determinant', '#determinant-3d'].includes(location.hash)) location.hash='home'
+  if (e.key==='Escape' && ['#surface', '#determinant', '#determinant-3d', '#curl'].includes(location.hash)) location.hash='home'
 })
 startLessonCarousel(document.getElementById('visualizations')!)
 startDeterminantPreview(document.getElementById('det-preview')!)

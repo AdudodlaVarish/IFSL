@@ -2,6 +2,7 @@
 @import "./tokens.css";
 @import "./home.css";
 @import "./determinant.css";
+@import "./curl.css";
 
 body { margin: 0; overflow: hidden; }
 canvas { display: block; width: 100%; height: 100dvh; touch-action: none; }
