@@ -91,8 +91,8 @@
 .curl-q { stroke: var(--cyan); }
 .curl-p { stroke: var(--coral); }
 #curl[data-scene="explore"] .curl-q,
-#curl[data-scene="pairs"]:not([data-cue="2"]) .curl-q,
-#curl[data-scene="pairs"]:not([data-cue="0"], [data-cue="1"]) .curl-p { opacity: 1; }
+#curl[data-scene="pairs"]:not([data-cue="1"]) .curl-q,
+#curl[data-scene="pairs"]:not([data-cue="2"]) .curl-p { opacity: 1; }
 
 .curl-derivation { display: none; pointer-events: none; }
 #curl[data-scene="pairs"] .curl-derivation { display: inline; }
@@ -125,10 +125,9 @@
 .curl-lap-marker { fill: var(--gold); stroke: var(--ink); stroke-width: 2; }
 .curl-derivation path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .curl-q-edges, .curl-p-edges { stroke-width: 2; stroke-opacity: .48; }
-.curl-q-edges, .curl-positive-turn { stroke: var(--cyan); }
-.curl-p-edges, .curl-negative-turn { stroke: var(--coral); }
+.curl-q-edges { stroke: var(--cyan); }
+.curl-p-edges { stroke: var(--coral); }
 .curl-lap, .curl-sample-size path { stroke: var(--gold); stroke-width: 1.5; }
-.curl-positive-turn, .curl-negative-turn { stroke-width: 2; }
 .curl-derivation text {
   font: 700 13px var(--lesson-font);
   paint-order: stroke fill;
@@ -139,16 +138,13 @@
 .curl-q-labels { fill: var(--cyan); }
 .curl-p-labels { fill: var(--coral); }
 .curl-sample-size { fill: var(--gold); }
-.curl-sample-size, .curl-reference-square, .curl-lap, .curl-p-labels, .curl-p-edges,
-.curl-positive-turn, .curl-negative-turn { visibility: hidden; }
-#curl[data-scene="pairs"]:not([data-cue="0"]) .curl-lap,
-#curl[data-scene="pairs"]:is([data-cue="0"], [data-cue="1"]) .curl-positive-turn,
-#curl[data-scene="pairs"][data-cue="2"] :is(.curl-negative-turn, .curl-p-labels),
-#curl[data-scene="pairs"]:not([data-cue="0"], [data-cue="1"]) .curl-p-edges,
-#curl[data-scene="pairs"]:is([data-cue="3"], [data-cue="4"], [data-cue="5"]) .curl-sample-size,
+.curl-sample-size, .curl-reference-square, .curl-p-labels, .curl-q-labels { visibility: hidden; }
+#curl[data-scene="pairs"][data-cue="1"] .curl-p-labels,
+#curl[data-scene="pairs"][data-cue="2"] .curl-q-labels,
+#curl[data-scene="pairs"]:is([data-cue="0"], [data-cue="3"], [data-cue="4"], [data-cue="5"]) .curl-sample-size,
 #curl[data-scene="pairs"]:is([data-cue="4"], [data-cue="5"]) .curl-reference-square { visibility: visible; }
-#curl[data-scene="pairs"]:not([data-cue="0"], [data-cue="1"]) .curl-q-labels,
-#curl[data-scene="pairs"][data-cue="2"] .curl-q-edges { visibility: hidden; }
+#curl[data-scene="pairs"][data-cue="1"] .curl-q-edges,
+#curl[data-scene="pairs"][data-cue="2"] .curl-p-edges { visibility: hidden; }
 #curl[data-scene="pairs"]:is([data-cue="3"], [data-cue="4"], [data-cue="5"]) .curl-sample-square {
   fill: var(--gold);
   fill-opacity: .09;
@@ -187,7 +183,7 @@
 .curl-board figcaption span:nth-child(2) i { background: var(--gold); }
 .curl-board figcaption .curl-lap-key i { background: transparent; border: 1px solid var(--gold); border-radius: 2px; }
 .curl-board figcaption .curl-lap-key { display: none; }
-#curl:is([data-scene="lap"], [data-scene="density"], [data-scene="turn"]) .curl-board .curl-lap-key { display: inline-flex; }
+#curl:not([data-scene="explore"]) .curl-board .curl-lap-key { display: inline-flex; }
 #curl[data-scene="lap"] .curl-board .curl-wheel-key { display: none; }
 #curl-drag { margin-left: auto; color: var(--text); }
 
@@ -199,7 +195,7 @@
   overflow: auto;
   scrollbar-width: thin;
 }
-#curl[data-scene="pairs"] .curl-math { display: flex; flex-direction: column; }
+#curl[data-scene="pairs"] .curl-math { display: flex; flex-direction: column; container-type: inline-size; }
 #curl[data-scene="pairs"] .curl-reading { order: 1; }
 .curl-lap-stats {
   display: grid;
@@ -291,6 +287,9 @@
 .curl-note math { margin: 0; font: clamp(18px, 2.1vw, 25px) var(--math-font); }
 .curl-note h3 { margin: 0; font-size: 17px; }
 #curl[data-scene="pairs"] .curl-note { gap: 9px; padding: 12px; }
+#curl[data-scene="pairs"] .curl-note:is([data-cue="3"], [data-cue="4"]) math {
+  font-size: clamp(15px, 5.1cqi, 21px);
+}
 .curl-cyan { color: var(--cyan); }
 .curl-coral { color: var(--coral); }
 #curl .curl-nav { grid-area: nav; display: flex; align-items: center; justify-content: space-between; gap: 8px; }

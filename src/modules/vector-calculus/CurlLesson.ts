@@ -11,41 +11,55 @@ const math = (content: string) => `<math display="block">${content}</math>`
 const result = (value: string) => math(`${curl}<mo>=</mo>${value}`)
 const q = `<mrow class="curl-cyan">${derivative('Q', 'x')}</mrow>`
 const p = `<mrow class="curl-coral">${derivative('P', 'y')}</mrow>`
-const deltaQ = '<mrow class="curl-cyan"><mo>Δ</mo><mi>Q</mi></mrow>'
-const deltaP = '<mrow class="curl-coral"><mo>Δ</mo><mi>P</mi></mrow>'
-const edgeCirculation = `<mrow><mi>h</mi>${deltaQ}<mo>−</mo><mi>h</mi>${deltaP}</mrow>`
+const areaOfSquare = '<msup><mi>h</mi><mn>2</mn></msup>'
 const atSide = (component: string, side: string) => `<msub><mi>${component}</mi><mtext>${side}</mtext></msub>`
+const componentColor = (component: 'P' | 'Q', body: string) =>
+  `<mrow class="curl-${component === 'P' ? 'coral' : 'cyan'}">${body}</mrow>`
+const componentIntegral = (component: 'P' | 'Q') =>
+  componentColor(component, `<mi>${component}</mi><mi>d</mi><mi>${component === 'P' ? 'x' : 'y'}</mi>`)
+const edgeTerm = (component: 'P' | 'Q', side: string) =>
+  componentColor(component, `<mi>h</mi>${atSide(component, side)}`)
+const edgeApproximation = (component: 'P' | 'Q', side: string, sign = '') =>
+  math(`<msub><mo>∫</mo><mtext>${side}</mtext></msub>${componentIntegral(component)}<mo>≈</mo>${sign}${edgeTerm(component, side)}`)
+const edgeDifference = (component: 'P' | 'Q', end: string, start: string) =>
+  componentColor(component, `${atSide(component, end)}<mo>−</mo>${atSide(component, start)}`)
+const rightMinusLeft = edgeDifference('Q', 'right', 'left')
+const topMinusBottom = edgeDifference('P', 'top', 'bottom')
 const derivation = [
   {
     at: 0,
-    title: 'Project onto the edges',
-    note: '<p>Use the same dot products as in Line Integrals. On the left and right edges only the vertical component contributes.</p>' +
-      math(field('<mi class="curl-coral">P</mi><mo>,</mo><mi class="curl-cyan">Q</mi>')) +
-      '<p><em>P</em> is horizontal velocity. <em>Q</em> is vertical velocity.</p>',
+    title: 'Split the line integral',
+    note: math(`${circulation}<mo>=</mo><msub><mo>∮</mo><mi>C</mi></msub><mo>(</mo>${componentIntegral('P')}<mo>+</mo>${componentIntegral('Q')}<mo>)</mo>`) +
+      '<p>Each edge has length <em>h</em>. On a horizontal edge only the coral component <em>P</em> contributes. On a vertical edge only the cyan component <em>Q</em> contributes.</p>',
   },
   {
     at: 4.5,
-    title: 'Right minus left',
-    note: math(deltaQ + '<mo>=</mo>' + atSide('Q', 'right') + '<mo>−</mo>' + atSide('Q', 'left') + '<mo>=</mo><mn>2</mn>') +
-      '<p>For a counterclockwise lap, you go up on the right and down on the left. So count upward velocity on the right and subtract upward velocity on the left.</p>',
+    title: 'Bottom and top',
+    note: edgeApproximation('P', 'bottom') + edgeApproximation('P', 'top', '<mo>−</mo>') +
+      '<p>Use the midpoint value of <em>P</em>. The bottom edge goes right, so the step in <em>x</em> is <em>h</em>. The top goes left, so the step is −<em>h</em>.</p>',
   },
   {
     at: 11.5,
-    title: 'Bottom minus top',
-    note: math('<mo>−</mo>' + deltaP + '<mo>=</mo>' + atSide('P', 'bottom') + '<mo>−</mo>' + atSide('P', 'top') + '<mo>=</mo><mo>−</mo><mn>2</mn>') +
-      '<p>Counterclockwise means right along the bottom and left along the top. We measure Δ<em>P</em> from bottom to top, so the lap counts −Δ<em>P</em>. Here the coral arrows favor a clockwise turn.</p>',
+    title: 'Right and left',
+    note: edgeApproximation('Q', 'right') + edgeApproximation('Q', 'left', '<mo>−</mo>') +
+      '<p>Now use the midpoint value of <em>Q</em>. The lap goes up on the right and down on the left, giving steps of <em>h</em> and −<em>h</em> in <em>y</em>.</p>',
   },
   {
     at: 19.5,
-    title: 'Add up the circulation',
-    note: math(`${circulation}<mo>≈</mo>${edgeCirculation}`) +
-      '<p>Multiply each signed projection by the edge length <em>h</em> and add the four contributions. The midpoint arrows approximate the integral along each edge.</p>',
+    title: 'Add the four edges',
+    note: math(`<mtable columnalign="right center left" columnspacing=".3em" rowspacing=".2em">
+      <mtr><mtd>${circulation}</mtd><mtd><mo>≈</mo></mtd><mtd>${edgeTerm('P', 'bottom')}<mo>+</mo>${edgeTerm('Q', 'right')}</mtd></mtr>
+      <mtr><mtd></mtd><mtd></mtd><mtd><mo>−</mo>${edgeTerm('P', 'top')}<mo>−</mo>${edgeTerm('Q', 'left')}</mtd></mtr>
+      <mtr><mtd></mtd><mtd><mo>=</mo></mtd><mtd><mi>h</mi><mo>(</mo>${rightMinusLeft}<mo>)</mo></mtd></mtr>
+      <mtr><mtd></mtd><mtd></mtd><mtd><mo>+</mo><mi>h</mi><mo>(</mo>${edgeDifference('P', 'bottom', 'top')}<mo>)</mo></mtd></mtr>
+    </mtable>`) +
+      '<p>Add the bottom, right, top, and left terms in lap order. Then group by color to see each pair become a difference.</p>',
   },
   {
     at: 28.5,
     title: 'Divide by area and shrink',
-    note: math(`<mfrac>${edgeCirculation}<msup><mi>h</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac>${deltaQ}<mi>h</mi></mfrac><mo>−</mo><mfrac>${deltaP}<mi>h</mi></mfrac>`) +
-      '<p>Divide by the square’s area to get circulation density. Cancel one <em>h</em> in each term. As the box shrinks, the two rates become local to the axle.</p>',
+    note: math(`<mfrac>${circulation}${areaOfSquare}</mfrac><mo>≈</mo><mfrac>${rightMinusLeft}<mi>h</mi></mfrac><mo>−</mo><mfrac>${topMinusBottom}<mi>h</mi></mfrac>`) +
+      '<p>Dividing by <em>h</em>² leaves one <em>h</em> under each change. Writing the coral change from bottom to top puts a minus sign in front. Now shrink the square.</p>',
   },
   {
     at: 37,

@@ -110,7 +110,9 @@ test('derive planar curl from signed edge differences as the square shrinks', as
   const next = page.getByRole('button', { name: 'Next' })
   for (let i = 0; i < 3; i++) await next.click()
   const scrub = page.getByRole('slider', { name: 'Derivation' })
-  await expect(scrub).toHaveAttribute('aria-valuetext', 'Project onto the edges')
+  const equations = page.locator('.curl-note:not([hidden]) math')
+  await expect(scrub).toHaveAttribute('aria-valuetext', 'Split the line integral')
+  await expect(equations).toContainText('Pdx+Qdy')
   const square = page.locator('.curl-sample-square')
   await expect.poll(async () => Number(await square.getAttribute('width'))).toBeGreaterThan(0)
   const fullWidth = Number(await square.getAttribute('width'))
@@ -118,20 +120,31 @@ test('derive planar curl from signed edge differences as the square shrinks', as
   await expect(formula).toBeHidden()
 
   await scrub.press('ArrowRight')
-  await expect(scrub).toHaveAttribute('aria-valuetext', 'Right minus left')
-  await expect(page.locator('.curl-positive-turn')).toBeVisible()
+  await expect(scrub).toHaveAttribute('aria-valuetext', 'Bottom and top')
+  await expect(page.locator('.curl-p-labels')).toBeVisible()
+  await expect(equations).toHaveText(['∫bottomPdx≈hPbottom', '∫topPdx≈−hPtop'])
+  await scrub.press('ArrowRight')
+  await expect(scrub).toHaveAttribute('aria-valuetext', 'Right and left')
+  await expect(page.locator('.curl-q-labels')).toBeVisible()
   await expect(page.locator('.curl-q-labels text').first()).toHaveText('Q left = −1')
   await expect(page.locator('.curl-q-labels text').last()).toHaveText('Q right = 1')
+  await expect(equations).toHaveText(['∫rightQdy≈hQright', '∫leftQdy≈−hQleft'])
   await scrub.press('ArrowRight')
-  await expect(scrub).toHaveAttribute('aria-valuetext', 'Bottom minus top')
-  await expect(page.locator('.curl-negative-turn')).toBeVisible()
-  await scrub.press('ArrowRight')
+  await expect(scrub).toHaveAttribute('aria-valuetext', 'Add the four edges')
   await expect(page.locator('.curl-lap')).toBeVisible()
+  await expect(equations.locator('mtr')).toHaveText([
+    '∮CF·dr≈hPbottom+hQright',
+    '−hPtop−hQleft',
+    '=h(Qright−Qleft)',
+    '+h(Pbottom−Ptop)',
+  ])
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Play', exact: true }).click()
   await page.clock.runFor(12600)
   await expect(scrub).toHaveAttribute('aria-valuetext', 'Divide by area and shrink')
+  await expect(equations.locator('mfrac > .curl-cyan')).toHaveText('Qright−Qleft')
+  await expect(equations.locator('mfrac > .curl-coral')).toHaveText('Ptop−Pbottom')
   await page.getByRole('button', { name: 'Pause', exact: true }).click()
   await page.clock.runFor(100)
   const paused = Number(await square.getAttribute('width'))
