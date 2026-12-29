@@ -101,6 +101,6 @@ test.describe('the circulation loop on a phone', () => {
     await expect(reading).toHaveText('−5.25')
     await expect(page.locator('.li-board-detail')).toHaveText('Area 5.25 · Clockwise')
     await page.getByRole('link', { name: 'Open curl lesson' }).click()
-    await expect(page.getByRole('heading', { name: 'Flow without spin' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Follow the same lap' })).toBeVisible()
   })
 })

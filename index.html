@@ -427,6 +427,14 @@
             <text class="curl-axis-y">y</text>
           </g>
           <g class="curl-probe" role="group" aria-describedby="curl-drag" tabindex="-1">
+            <g class="curl-circulation" aria-hidden="true">
+              <rect class="curl-lap-reference"/>
+              <rect class="curl-lap-box"/>
+              <path class="curl-lap-directions"/>
+              <path class="curl-along-lap"/>
+              <path class="curl-against-lap"/>
+              <circle class="curl-lap-marker" r="6"/>
+            </g>
             <g class="curl-derivation" aria-hidden="true">
               <rect class="curl-reference-square"/>
               <rect class="curl-sample-square"/>
@@ -468,9 +476,22 @@
             </g>
           </g>
         </svg>
-        <figcaption><span><i></i> Flow</span><span><i></i> Paddle wheel</span><span id="curl-drag" hidden>Drag the wheel or use arrow keys.</span></figcaption>
+        <figcaption>
+          <span><i></i> Flow</span><span class="curl-wheel-key"><i></i> Paddle wheel</span>
+          <span class="curl-lap-key"><i></i> Counterclockwise lap</span>
+          <span id="curl-drag" hidden>Drag the wheel or use arrow keys.</span>
+        </figcaption>
       </figure>
       <aside class="curl-math" aria-label="How to read the flow">
+        <dl class="curl-lap-stats" aria-label="Loop measurements" hidden>
+          <div><dt>Circulation</dt><dd data-circulation></dd></div>
+          <div><dt>Area</dt><dd data-loop-area></dd></div>
+          <div class="curl-density-stat"><dt>Density</dt><dd data-density></dd></div>
+        </dl>
+        <label class="curl-derivation-control curl-size-control" hidden>
+          <span>Loop size</span>
+          <input class="curl-size" type="range" min="25" max="100" value="100">
+        </label>
         <label class="curl-derivation-control" hidden>
           <span>Derivation</span>
           <input class="curl-derivation-step" type="range" min="0" value="0">
@@ -479,6 +500,7 @@
         <div class="curl-equations"></div>
         <button class="curl-reverse" type="button" aria-pressed="false" hidden>Reverse flow</button>
         <button class="curl-reveal" type="button" hidden>Show equations</button>
+        <a class="curl-prerequisite" href="#line-integrals" hidden>Review Line Integrals →</a>
       </aside>
       <nav class="curl-nav" aria-label="Curl lesson controls">
         <button class="curl-prev" type="button">← Back</button>

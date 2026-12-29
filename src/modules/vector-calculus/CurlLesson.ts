@@ -1,8 +1,10 @@
 import { RenderLoop } from '../../engine/core/RenderLoop.js'
+import { between, lower, track, travel, upper, type Point, type Track } from './LineIntegralPath.js'
 
 const derivative = (component: string, direction: string) =>
   `<mfrac><mrow><mo>∂</mo><mi>${component}</mi></mrow><mrow><mo>∂</mo><mi>${direction}</mi></mrow></mfrac>`
 const curl = '<mrow><mi mathvariant="normal">curl</mi><mspace width=".24em"/><mi mathvariant="bold">F</mi></mrow>'
+const circulation = '<mrow><msub><mo>∮</mo><mi>C</mi></msub><mi mathvariant="bold">F</mi><mo>·</mo><mi>d</mi><mi mathvariant="bold">r</mi></mrow>'
 const field = (components: string) =>
   `<mi mathvariant="bold">F</mi><mo>=</mo><mo>(</mo>${components}<mo>)</mo>`
 const math = (content: string) => `<math display="block">${content}</math>`
@@ -11,12 +13,13 @@ const q = `<mrow class="curl-cyan">${derivative('Q', 'x')}</mrow>`
 const p = `<mrow class="curl-coral">${derivative('P', 'y')}</mrow>`
 const deltaQ = '<mrow class="curl-cyan"><mo>Δ</mo><mi>Q</mi></mrow>'
 const deltaP = '<mrow class="curl-coral"><mo>Δ</mo><mi>P</mi></mrow>'
+const edgeCirculation = `<mrow><mi>h</mi>${deltaQ}<mo>−</mo><mi>h</mi>${deltaP}</mrow>`
 const atSide = (component: string, side: string) => `<msub><mi>${component}</mi><mtext>${side}</mtext></msub>`
 const derivation = [
   {
     at: 0,
-    title: 'Start with the side paddles',
-    note: '<p>Along the side edges, only the vertical arrows count. Up on the right and down on the left both favor a counterclockwise turn.</p>' +
+    title: 'Project onto the edges',
+    note: '<p>Use the same dot products as in Line Integrals. On the left and right edges only the vertical component contributes.</p>' +
       math(field('<mi class="curl-coral">P</mi><mo>,</mo><mi class="curl-cyan">Q</mi>')) +
       '<p><em>P</em> is horizontal velocity. <em>Q</em> is vertical velocity.</p>',
   },
@@ -34,71 +37,81 @@ const derivation = [
   },
   {
     at: 19.5,
-    title: 'Measure the turn around the square',
-    note: math(`<mfrac><mrow><mi>h</mi>${deltaQ}<mo>−</mo><mi>h</mi>${deltaP}</mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac>`) +
-      '<p>Use each midpoint arrow to estimate flow along its edge. Multiply by the edge length <em>h</em>, add the signed contributions around the gold loop, and divide by the area <em>h</em>².</p>',
+    title: 'Add up the circulation',
+    note: math(`${circulation}<mo>≈</mo>${edgeCirculation}`) +
+      '<p>Multiply each signed projection by the edge length <em>h</em> and add the four contributions. The midpoint arrows approximate the integral along each edge.</p>',
   },
   {
     at: 28.5,
-    title: 'Zoom in on the axle',
-    note: math(`<mfrac>${deltaQ}<mi>h</mi></mfrac><mo>−</mo><mfrac>${deltaP}<mi>h</mi></mfrac>`) +
-      '<p>Cancel one factor of <em>h</em>. Now each fraction is a change in velocity per grid unit. Bring the samples together to measure those rates right at the axle.</p>',
+    title: 'Divide by area and shrink',
+    note: math(`<mfrac>${edgeCirculation}<msup><mi>h</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac>${deltaQ}<mi>h</mi></mfrac><mo>−</mo><mfrac>${deltaP}<mi>h</mi></mfrac>`) +
+      '<p>Divide by the square’s area to get circulation density. Cancel one <em>h</em> in each term. As the box shrinks, the two rates become local to the axle.</p>',
   },
   {
     at: 37,
     title: 'Read off the two partial derivatives',
     note: result(q + '<mo>−</mo>' + p) +
-      '<p>As the square shrinks to the point, the sideways rate of <em>Q</em> and the upward rate of <em>P</em> become partial derivatives.</p>' +
+      '<p>In the limit, the sideways rate of <em>Q</em> and the upward rate of <em>P</em> become partial derivatives. Their signed difference is the circulation density at the axle.</p>' +
       '<p>Here <em>Q = x</em> and <em>P = y</em>, so the two rates cancel.</p>',
   },
 ] as const
 const shrinkAt = derivation[4].at
 const formulaAt = derivation[5].at
+const lapStarts = 1
+const lapEnds = 9
+const loopShrinkStarts = 3.5
+const loopHalvedAt = 10.5
+const referenceLap = [...lower, upper[1], lower[0]]
+const referenceArea = (lower[2][0] - lower[0][0]) * (lower[2][1] - lower[0][1])
 
 const scenes = [
   {
-    id: 'drift',
-    title: 'Flow without spin',
-    prompt: 'White specks move with the water. Watch the gold paddle wheel on its fixed axle.',
-    duration: 8,
-    flow: [1.5, 0, 0, 0],
+    id: 'lap',
+    title: 'Follow the same lap',
+    prompt: 'Pick up where Line Integrals left off. Follow the gold dot counterclockwise around the same loop.',
+    duration: 14,
+    flow: [0, 1, 0],
     notes: [
-      [0, '<p>Each blue arrow shows the water’s velocity at one spot. All the arrows are equal, so the water pushes equally on both sides of the wheel.</p>'],
-      [1, result('<mn>0</mn>') + '<p>Curl measures the tendency to spin at a point.</p>'],
+      [0, '<p>The side arrows show the flow projected along the route. The running total adds up those signed contributions.</p>'],
+      [1, '<p>Both vertical legs go with the flow. The horizontal legs contribute zero.</p>'],
+      [2, math(`${circulation}<mo>=</mo><mn>8</mn>`) + '<p>One full lap gives 8 units of circulation around an area of 8.</p>'],
     ],
-    reveals: [2.6],
+    reveals: [3, lapEnds],
+  },
+  {
+    id: 'density',
+    title: 'Smaller loop, same density',
+    prompt: 'Shrink the loop around the axle. Compare the circulation you lose with the area you lose.',
+    duration: 19,
+    flow: [0, 1, 0],
+    notes: [
+      [0, '<p>Divide circulation by area to get <strong>circulation density</strong>, the circulation per square unit inside the loop.</p>' +
+        math(`<mfrac>${circulation}<mi>A</mi></mfrac>`)],
+      [1, math('<mfrac><mn>8</mn><mn>8</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>2</mn></mfrac><mo>=</mo><mn>1</mn>') +
+        '<p>Halving both sides cuts circulation and area to one quarter. The density stays at 1.</p>'],
+      [2, result(`<munder><mi>lim</mi><mrow><mi>A</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac>${circulation}<mi>A</mi></mfrac>`) +
+        '<p>Keep the lap counterclockwise and shrink it onto the axle. The limit of its circulation density is curl at that point.</p>'],
+    ],
+    reveals: [loopHalvedAt, 13.5],
   },
   {
     id: 'turn',
     title: 'Spin has a sign',
-    prompt: 'Follow the arrows around the wheel. One side goes up while the other goes down.',
-    duration: 10,
-    flow: [0, -1, 1, 0],
+    prompt: 'Keep the gold lap counterclockwise. Reverse the flow to see what happens to the circulation and the wheel.',
+    duration: 13,
+    flow: [-1, 1, 0],
     notes: [
-      [0, '<p>A little wheel turns with the flow around its axle. Reverse the flow to try the other direction.</p>'],
-      [1, '<p><strong class="curl-cyan">+</strong> Counterclockwise<br><strong class="curl-coral">−</strong> Clockwise</p>'],
+      [0, '<p>When flow helps the gold lap, circulation is positive. When it pushes against the lap, circulation is negative.</p>'],
+      [1, '<p>With the same area, reversing circulation reverses the density. Positive curl turns the wheel counterclockwise, and negative curl turns it clockwise.</p>'],
     ],
     reveals: [2],
   },
   {
-    id: 'shear',
-    title: 'Straight flow can spin',
-    prompt: 'Look at the cyan arrows. Water lifts the right side of the wheel and pulls the left side down.',
-    duration: 12,
-    flow: [0, 0, 1, 0],
-    notes: [
-      [0, '<p>The paths are straight. The difference across the wheel is what turns it.</p>'],
-      [1, math(field('<mn>0</mn><mo>,</mo><mi>x</mi>')) + '<p>Move one grid unit right and the vertical velocity increases by 1. That increase across the wheel is what makes it turn.</p>'],
-      [2, result('<mn>1</mn>')],
-    ],
-    reveals: [3.5, 7.5],
-  },
-  {
     id: 'pairs',
     title: 'Build the curl formula',
-    prompt: 'Compare the flow on opposite edges of a square. Then shrink it to find the spin at the axle.',
+    prompt: 'Use the four sides of a square to write circulation density in terms of the field’s components.',
     duration: 48,
-    flow: [0, 1, 1, 0],
+    flow: [1, 1, 0],
     notes: derivation.map(({ title, note }, index) => [index, `<h3>${title}</h3>${note}`] as const),
     reveals: derivation.slice(1).map(({ at }) => at),
   },
@@ -107,17 +120,16 @@ const scenes = [
     title: 'Find where spin reverses',
     prompt: 'Drag the wheel across the grid. Where does it stop? What happens if you move only up or down?',
     duration: Infinity,
-    flow: [0, 0, 0, 1],
+    flow: [0, 0, 1],
     notes: [
       [0, math(field('<mn>0</mn><mo>,</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac>')) +
-        '<p>Water goes up faster farther from the middle. Compare the two sides wherever you put the wheel.</p>' +
+        '<p>Water goes up faster farther from the middle. Move the axle to see how the local circulation density changes.</p>' +
         result(q + '<mo>−</mo><mn>0</mn><mo>=</mo><mi>x</mi>')],
     ],
     reveals: [],
   },
 ] as const
 
-type Point = readonly [number, number]
 const tau = 2 * Math.PI
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 const number = (value: number) => String(+value.toFixed(2)).replace('-', '−')
@@ -142,9 +154,21 @@ export function startCurlLesson(root: HTMLElement) {
   const rim = find('.curl-rim')
   const vertical = find('.curl-q')
   const horizontal = find('.curl-p')
-  const derivationControl = find('.curl-derivation-control')
   const derivationStep = find<HTMLInputElement>('.curl-derivation-step')
+  const derivationControl = derivationStep.parentElement!
   derivationStep.max = String(derivation.length - 1)
+  const loopSizeInput = find<HTMLInputElement>('.curl-size')
+  const loopSizeControl = find('.curl-size-control')
+  const loopStats = find('.curl-lap-stats')
+  const loopBox = find('.curl-lap-box')
+  const loopReference = find('.curl-lap-reference')
+  const loopDirections = find('.curl-lap-directions')
+  const positiveFlow = find('.curl-along-lap')
+  const negativeFlow = find('.curl-against-lap')
+  const lapMarker = find('.curl-lap-marker')
+  const circulationValue = find('[data-circulation]')
+  const areaValue = find('[data-loop-area]')
+  const densityValue = find('[data-density]')
   const referenceSquare = find('.curl-reference-square')
   const sampleSquare = find('.curl-sample-square')
   const qEdges = find('.curl-q-edges')
@@ -184,19 +208,23 @@ export function startCurlLesson(root: HTMLElement) {
   let drag: { id: number, offset: Point } | undefined
   let width = 0, height = 0, unit = 1, radius = 1
   let sampleRadius = 0
+  let manualScale: number | undefined
+  let measuredScale = 0
+  let measuredLoop: Track | undefined
   let shown = -1
   const scene = () => scenes[index]
   const state = () => checkpoints[index]
+  const hasLap = () => scene().id === 'lap' || scene().id === 'density' || scene().id === 'turn'
   const center = (): Point => scene().id === 'explore' ? position : [0, 0]
   const spin = (x: number) => {
-    const [, py, qx, qxx] = scene().flow
+    const [py, qx, qxx] = scene().flow
     return (qx + qxx * x - py) * (scene().id === 'turn' ? sign : 1)
   }
 
   function velocity(x: number, y: number): Point {
-    const [drift, py, qx, qxx] = scene().flow
+    const [py, qx, qxx] = scene().flow
     const s = scene().id === 'turn' ? sign : 1
-    return [s * (drift + py * y), s * (qx * x + qxx * x * x / 2)]
+    return [s * py * y, s * (qx * x + qxx * x * x / 2)]
   }
 
   function drawField() {
@@ -229,16 +257,70 @@ export function startCurlLesson(root: HTMLElement) {
     const [x, y] = center()
     probe.setAttribute('transform', `translate(${width / 2 + unit * x} ${height / 2 - unit * y})`)
     rim.setAttribute('r', String(radius * unit))
-    if (scene().id !== 'pairs') {
-      const scale = scene().id === 'explore' ? Math.min(unit * .58, 36) : Math.min(unit, 75)
-      drawSampleArrows(x, y, radius, scale)
-    }
+    if (scene().id === 'explore') drawSampleArrows(x, y, radius, Math.min(unit * .58, 36))
 
     const curlHere = spin(x)
     value.textContent = number(curlHere)
     direction.textContent = curlHere > 0 ? 'Counterclockwise' : curlHere < 0 ? 'Clockwise' : 'No spin'
     reading.dataset.sign = curlHere > 0 ? 'positive' : curlHere < 0 ? 'negative' : 'zero'
     probe.setAttribute('aria-label', `Paddle wheel at (${number(x)}, ${number(y)}). Curl ${number(curlHere)}. ${direction.textContent}.`)
+  }
+
+  function drawCirculation(elapsed: number) {
+    const id = scene().id
+    const shrinking = clamp((elapsed - loopShrinkStarts) / (loopHalvedAt - loopShrinkStarts), 0, 1)
+    const eased = shrinking * shrinking * (3 - 2 * shrinking)
+    const scale = id === 'lap' ? 1 : id === 'turn' ? .5 : manualScale ?? (1 - eased / 2)
+    const area = referenceArea * scale * scale
+    if (!measuredLoop || measuredScale !== scale) {
+      measuredScale = scale
+      measuredLoop = track(referenceLap.map(([x, y]): Point => [x * scale, y * scale]), ([x, y]) => velocity(x, y))
+      for (const [box, size] of [[loopReference, 1], [loopBox, scale]] as const) {
+        box.setAttribute('x', String(-2 * unit * size))
+        box.setAttribute('y', String(-unit * size))
+        box.setAttribute('width', String(4 * unit * size))
+        box.setAttribute('height', String(2 * unit * size))
+      }
+      loopReference.toggleAttribute('hidden', id !== 'density' || scale > .99)
+      let lapArrows = '', withLap = '', againstLap = ''
+      for (const edge of measuredLoop.segments) {
+        const [dx, dy] = edge.step
+        const length = Math.hypot(dx, dy)
+        const [x, y] = between(edge.start, edge.end, .62)
+        const alongX = dx / length, alongY = -dy / length
+        lapArrows += arrow(x * unit - alongY * 9, -y * unit + alongX * 9,
+          alongX * 15, alongY * 15)
+        // Signed midpoint projection is exact on these edges for the linear fields shown.
+        const projection = edge.work / length * unit * .44
+        const projectedArrow = arrow(edge.sample[0] * unit, -edge.sample[1] * unit,
+          projection * alongX, projection * alongY)
+        if (edge.work > 0) withLap += projectedArrow
+        if (edge.work < 0) againstLap += projectedArrow
+      }
+      loopDirections.setAttribute('d', lapArrows)
+      positiveFlow.setAttribute('d', withLap)
+      negativeFlow.setAttribute('d', againstLap)
+      areaValue.textContent = number(area)
+      densityValue.textContent = number(measuredLoop.total / area)
+      loopStats.dataset.sign = measuredLoop.total < 0 ? 'negative' : 'positive'
+      if (id === 'density') {
+        const percent = Math.round(scale * 100)
+        loopSizeInput.value = String(percent)
+        loopSizeInput.setAttribute('aria-valuetext', `${percent}% of starting size`)
+      }
+    }
+    let total = measuredLoop.total
+    if (id === 'lap') {
+      const preview = reduced.matches && elapsed === 0 && !playing
+      const fraction = preview ? 1 : clamp((elapsed - lapStarts) / (lapEnds - lapStarts), 0, 1)
+      const snapshot = travel(measuredLoop, fraction)
+      lapMarker.setAttribute('cx', String(snapshot.point[0] * unit))
+      lapMarker.setAttribute('cy', String(-snapshot.point[1] * unit))
+      total = snapshot.total
+    }
+    const label = number(total)
+    if (circulationValue.textContent !== label) circulationValue.textContent = label
+    return scale
   }
 
   function drawDerivation(elapsed: number) {
@@ -301,6 +383,7 @@ export function startCurlLesson(root: HTMLElement) {
     unit = clamp(Math.min(width / 7, height / 4.5), 36, 74)
     radius = Math.max(.68, 42 / unit)
     sampleRadius = 0
+    measuredLoop = undefined
     grid.setAttribute('width', String(unit))
     grid.setAttribute('height', String(unit))
     grid.setAttribute('x', String(width / 2))
@@ -323,20 +406,21 @@ export function startCurlLesson(root: HTMLElement) {
     const { elapsed, showEquations } = state()
     const cues = scene().reveals
     const deriving = scene().id === 'pairs'
-    const showAll = !deriving && (reduced.matches || showEquations)
+    const comparing = scene().id === 'density'
+    const showAll = !deriving && (showEquations || (reduced.matches && !comparing))
     const stage = showAll ? cues.length : cues.filter(time => time <= elapsed).length
     const hideReveal = deriving || playing || stage >= cues.length
     if (reveal.hidden !== hideReveal) reveal.hidden = hideReveal
     if (stage === shown) return
     shown = stage
     root.dataset.cue = String(stage)
-    reading.hidden = stage < cues.length
+    reading.hidden = hasLap() || stage < cues.length
     if (deriving) {
       derivationStep.value = String(stage)
       derivationStep.setAttribute('aria-valuetext', derivation[stage].title)
     }
     for (const note of equations.querySelectorAll<HTMLElement>('[data-cue]')) {
-      note.hidden = deriving ? Number(note.dataset.cue) !== stage : Number(note.dataset.cue) > stage
+      note.hidden = deriving || comparing ? Number(note.dataset.cue) !== stage : Number(note.dataset.cue) > stage
     }
   }
 
@@ -358,6 +442,9 @@ export function startCurlLesson(root: HTMLElement) {
     next.disabled = index === scenes.length - 1
     reverse.hidden = scene().id !== 'turn'
     derivationControl.hidden = scene().id !== 'pairs'
+    loopSizeControl.hidden = scene().id !== 'density'
+    loopStats.hidden = !hasLap()
+    find('.curl-prerequisite').hidden = scene().id !== 'lap'
     dragHint.hidden = scene().id !== 'explore'
     probe.setAttribute('tabindex', dragHint.hidden ? '-1' : '0')
     equations.innerHTML = scene().notes.map(([cue, note]) => `<div class="curl-note" data-cue="${cue}">${note}</div>`).join('')
@@ -374,14 +461,14 @@ export function startCurlLesson(root: HTMLElement) {
       const y = particle.y * height / unit
       let u = x, v = y
       switch (scene().id) {
-        case 'drift': u += 1.5 * t; break
+        case 'lap':
+        case 'density': v += x * t; break
         case 'turn': {
           const angle = -state().angle
           u = x * Math.cos(angle) - y * Math.sin(angle)
           v = y * Math.cos(angle) + x * Math.sin(angle)
           break
         }
-        case 'shear': v += x * t; break
         case 'pairs':
           u = x * Math.cosh(t) + y * Math.sinh(t)
           v = y * Math.cosh(t) + x * Math.sinh(t)
@@ -411,6 +498,7 @@ export function startCurlLesson(root: HTMLElement) {
     updateNotes()
     progress.value = (index + Math.min(1, state().elapsed / scene().duration)) / (scenes.length - 1)
     let wheelScale = clamp(unit / 60, 1, 1.23)
+    if (hasLap()) wheelScale = Math.min(.96, drawCirculation(state().elapsed) * unit / 34)
     if (scene().id === 'pairs') {
       drawDerivation(state().elapsed)
       wheelScale = Math.min(.94, sampleRadius / 36)
@@ -440,11 +528,18 @@ export function startCurlLesson(root: HTMLElement) {
     playing = false
     updatePlay()
   })
+  loopSizeInput.addEventListener('input', () => {
+    manualScale = loopSizeInput.valueAsNumber / 100
+    if (manualScale <= .5) state().elapsed = Math.max(state().elapsed, loopHalvedAt)
+    playing = false
+    updatePlay()
+  })
   back.addEventListener('click', () => navigate(index - 1))
   next.addEventListener('click', () => navigate(index + 1))
   reverse.addEventListener('click', () => {
     sign = -sign
     reverse.setAttribute('aria-pressed', String(sign < 0))
+    measuredLoop = undefined
     drawField()
     drawProbe()
     loop.request()
@@ -458,6 +553,7 @@ export function startCurlLesson(root: HTMLElement) {
     for (const checkpoint of checkpoints) Object.assign(checkpoint, { elapsed: 0, angle: 0, showEquations: false })
     position = [1.5, 0]
     sign = 1
+    manualScale = undefined
     reverse.setAttribute('aria-pressed', 'false')
     navigate(0)
   })
