@@ -159,28 +159,13 @@
       </div>
       <section class="det-lesson-prompt" aria-labelledby="det-beat">
         <div class="det-progress">
-          <span class="det-progress-count">1 of 6</span>
-          <progress class="det-timeline" value="0" max="5" aria-hidden="true"></progress>
+          <span class="det-progress-count">1 of 5</span>
+          <progress class="det-timeline" value="0" max="4" aria-hidden="true"></progress>
         </div>
         <h2 id="det-beat" tabindex="-1" aria-live="polite">Flatten it. Flip it.</h2>
         <p id="det-prompt">Follow coral through the horizontal axis.</p>
       </section>
       <div class="det-playfield" aria-hidden="true"></div>
-      <svg class="det-volume-diagram" viewBox="0 0 420 332" role="img" aria-label="A transformed unit cube with three colored basis vectors at a common corner">
-        <g class="det-volume-faces">
-          <polygon class="det-volume-side-coral" points="205,269 80,214 105,90 230,145"/>
-          <polygon class="det-volume-side-cyan" points="205,269 349,224 374,100 230,145"/>
-          <polygon class="det-volume-top" points="230,145 374,100 249,45 105,90"/>
-        </g>
-        <path class="det-volume-hidden-edges" d="M80 214 224 169 349 224M224 169 249 45"/>
-        <path class="det-volume-vector det-cyan" d="M205 269 341 226m-11-2 11 2-8 8"/>
-        <path class="det-volume-vector det-coral" d="M205 269 88 218m7 9-7-9 11-1"/>
-        <path class="det-volume-vector det-gold" d="M205 269 228 153m-8 9 8-9 4 11"/>
-        <circle class="det-volume-origin" cx="205" cy="269" r="4.5"/>
-        <text class="det-volume-label det-cyan" x="359" y="237">u</text>
-        <text class="det-volume-label det-coral" x="63" y="220">v</text>
-        <text class="det-volume-label det-gold" x="206" y="137">w</text>
-      </svg>
       <div class="det-zoom" role="group" aria-label="Grid zoom">
         <button type="button" aria-label="Zoom out" title="Zoom out">−</button>
         <button type="button" aria-label="Zoom in" title="Zoom in">+</button>
@@ -201,8 +186,8 @@
               <path class="det-guide-tip" d="M0 0 8 4 0 8Z"/>
             </marker>
           </defs>
-          <rect width="100%" height="100%" fill="url(#det-grid)" aria-hidden="true"/>
-          <g class="det-plane" aria-hidden="true">
+          <g aria-hidden="true">
+            <rect width="100%" height="100%" fill="url(#det-grid)"/>
             <path class="det-axes" fill="none"/>
             <text class="det-axis-label det-axis-x" text-anchor="end">x</text>
             <text class="det-axis-label det-axis-y">y</text>
@@ -304,10 +289,6 @@
             <button type="button" class="det-guide-button" aria-pressed="false">Show guide</button>
             <p class="det-challenge-status" role="status"></p>
           </div>
-        </div>
-        <div data-math="volume" hidden>
-          <p class="det-equation"><math><mi>det</mi><mspace width="0.167em"></mspace><mi>A</mi><mo>=</mo><mtext>signed volume</mtext></math></p>
-          <p>The three arrows show where a 3×3 matrix sends the unit cube’s edges.</p>
         </div>
         <div class="det-lesson-matrix" data-reveal="1" hidden>
           <math display="block">

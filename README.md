@@ -16,7 +16,7 @@ The vertex shader evaluates the surface and its normals on a fixed mesh. The fra
 
 Drag the colored dots on the grid to reshape the unit square. The readouts show the signed determinant and the unsigned area. The striped corner marks the same corner as the shape moves. Focus a dot and use the arrow keys to move it, or choose **Reset** to restore the current beat’s starting shape.
 
-The walkthrough animates a flip, shear, signed perpendicular height, and the formula `ad − bc` on the same grid. In the formula step, the coral vector slides into an equal-area rectangle as the equations appear. Playback stops at the challenge. Choose **Next** to see how signed area extends to signed volume in 3D. Pause or grab a dot to explore the current example, then choose **Play** to continue. **Free play** unlocks both dots, and **Lesson** returns to the current example. The **−** and **+** buttons and the mouse wheel zoom the grid. The walkthrough starts paused when reduced motion is enabled.
+The walkthrough animates a flip, shear, signed perpendicular height, and the formula `ad − bc` on the same grid. In the formula step, the coral vector slides into an equal-area rectangle as the equations appear. The walkthrough stops at the final challenge. Pause or grab a dot to explore the current example, then choose **Play** to continue. **Free play** unlocks both dots, and **Lesson** returns to the current example. The **−** and **+** buttons and the mouse wheel zoom the grid. The walkthrough starts paused when reduced motion is enabled.
 
 ### 3D determinant playground
 

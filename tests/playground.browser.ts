@@ -84,17 +84,6 @@ test('the walkthrough plays through the examples and hands over at the challenge
   await expect(page.getByRole('heading', { name: 'Keep it at 1' })).toBeVisible()
   await expect(value).toHaveText('1.00')
 
-  const next = page.getByRole('button', { name: 'Next' })
-  await next.click()
-  await expect(page.getByRole('heading', { name: 'From area to volume' })).toBeVisible()
-  await expect(page.getByRole('img', { name: /transformed unit cube/ })).toBeVisible()
-  await expect(page.locator('[data-math="volume"] .det-equation')).toContainText('signed volume')
-  await expect(page.locator('#det-area')).toBeHidden()
-  await page.getByRole('button', { name: 'Back' }).click()
-  await expect(page.getByRole('heading', { name: 'Keep it at 1' })).toBeVisible()
-  await expect(value).toHaveText('1.00')
-  await next.click()
-
   await replay.click()
   await expect(pause).toBeVisible()
   const start = await center(coral)

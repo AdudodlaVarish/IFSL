@@ -70,24 +70,6 @@
   z-index: -1;
 }
 .det-playfield { grid-area: field; min-width: 0; min-height: 0; pointer-events: none; }
-.det-volume-diagram {
-  display: none;
-  grid-area: field;
-  place-self: center;
-  width: min(100%, 585px);
-  height: 100%;
-  min-height: 0;
-}
-[data-scene="volume"] .det-volume-diagram { display: block; }
-[data-scene="volume"] :is(.det-plane, .det-handle, .det-zoom, .det-reset, .det-results) { display: none; }
-.det-volume-faces { stroke: color-mix(in srgb, var(--gold) 58%, var(--axes)); stroke-width: 2; stroke-linejoin: round; }
-.det-volume-side-coral { fill: color-mix(in srgb, var(--coral) 24%, var(--controls)); }
-.det-volume-side-cyan { fill: color-mix(in srgb, var(--cyan) 24%, var(--controls)); }
-.det-volume-top { fill: color-mix(in srgb, var(--gold) 44%, var(--controls)); }
-.det-volume-hidden-edges { fill: none; stroke: var(--axes); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .36; }
-.det-volume-diagram .det-gold { --accent: var(--gold); }
-.det-volume-vector { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.det-volume-label { fill: var(--accent); font: italic 700 19px Georgia, serif; }
 .det-zoom { grid-area: field; display: flex; justify-self: start; align-self: end; gap: 5px; }
 #determinant .det-zoom button {
   padding: 0;
@@ -222,7 +204,7 @@
 .det-cyan, .preview-cyan { --accent: var(--cyan); }
 .det-coral, .preview-coral { --accent: var(--coral); }
 .det-arrow { fill: var(--accent); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
-.det-origin, .det-volume-origin, .preview-origin { fill: var(--text); stroke: var(--ink); stroke-width: 1.8; }
+.det-origin, .preview-origin { fill: var(--text); stroke: var(--ink); stroke-width: 1.8; }
 .det-handle { cursor: grab; touch-action: none; outline: none; }
 .det-handle[data-dragging] { cursor: grabbing; }
 .det-hit { fill: transparent; }

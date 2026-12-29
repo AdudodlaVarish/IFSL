@@ -12,8 +12,6 @@ const beats = [
   { scene: 'challenge', title: 'Keep it at 1',
     prompt: 'Move coral and keep the determinant at 1.',
     start: challengeStart },
-  { scene: 'volume', title: 'From area to volume',
-    prompt: 'A third vector gives the shape depth.', start: challengeStart },
 ] as const
 
 export type Scene = typeof beats[number]['scene'] | 'explore'
@@ -50,7 +48,7 @@ export function startLesson(root: HTMLElement, shape: Shape, changed: () => void
   const prompt = root.querySelector('#det-prompt')!
   const progress = root.querySelector('.det-progress-count')!
   const timeline = root.querySelector<HTMLProgressElement>('.det-timeline')!
-  timeline.max = beats.length - 1
+  timeline.max = animatedBeats
   const playback = root.querySelector<HTMLButtonElement>('.det-playback')!
   const playbackLabel = playback.querySelector('span')!
   const playbackIcon = playback.querySelector('path')!
@@ -58,7 +56,6 @@ export function startLesson(root: HTMLElement, shape: Shape, changed: () => void
   const back = root.querySelector<HTMLButtonElement>('.det-prev')!
   const next = root.querySelector<HTMLButtonElement>('.det-next')!
   const nextLabel = next.querySelector('span')!
-  const plot = root.querySelector('.det-plot')!
   const cyanDot = root.querySelector('.det-handle.det-cyan')!
   const explanation = root.querySelector('.det-lesson-math')!
   const panels = root.querySelectorAll<HTMLElement>('[data-math]')
@@ -95,14 +92,14 @@ export function startLesson(root: HTMLElement, shape: Shape, changed: () => void
 
   function locked() {
     const current = scene()
-    return current === 'flip' || current === 'shear' || current === 'challenge' || current === 'volume'
+    return current === 'flip' || current === 'shear' || current === 'challenge'
   }
 
   function showPlayback() {
     const active = playing || demonstrating
-    playbackLabel.textContent = active ? 'Pause' : step >= animatedBeats ? 'Replay' : 'Play'
+    playbackLabel.textContent = active ? 'Pause' : step === animatedBeats ? 'Replay' : 'Play'
     playbackIcon.setAttribute('d', active ? 'M9 5v14m6-14v14' : 'M8 5l11 7-11 7Z')
-    timeline.value = step < animatedBeats ? step + elapsed / duration(step) : step
+    timeline.value = step < animatedBeats ? step + elapsed / duration(step) : animatedBeats
   }
 
   function pause() {
@@ -164,7 +161,6 @@ export function startLesson(root: HTMLElement, shape: Shape, changed: () => void
     mode.textContent = exploring ? 'Lesson' : 'Free play'
     back.disabled = step === 0
     nextLabel.textContent = step === beats.length - 1 ? 'Free play' : 'Next'
-    plot.setAttribute('aria-hidden', String(current === 'volume'))
     cyanDot.setAttribute('aria-disabled', String(locked()))
     cyanDot.setAttribute('tabindex', locked() ? '-1' : '0')
     panels.forEach(panel => { panel.hidden = panel.dataset.math !== current })
@@ -222,7 +218,7 @@ export function startLesson(root: HTMLElement, shape: Shape, changed: () => void
     if (playing || demonstrating) {
       pause()
     } else {
-      if (step >= animatedBeats) {
+      if (step === animatedBeats) {
         step = 0
         elapsed = 0
         solved = false
