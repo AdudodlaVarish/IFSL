@@ -209,7 +209,7 @@ export function startPlayground(root: HTMLElement) {
   zoomOut.onclick = () => zoomBy(1 / 1.2)
   zoomIn.onclick = () => zoomBy(1.2)
   plot.addEventListener('wheel', event => {
-    if (event.ctrlKey || event.metaKey || !event.deltaY) return
+    if (lesson.scene() === 'volume' || event.ctrlKey || event.metaKey || !event.deltaY) return
     event.preventDefault()
     const step = event.deltaMode === 0 ? event.deltaY / 160 : Math.sign(event.deltaY)
     zoomBy(Math.exp(-Math.max(-1, Math.min(1, step)) * .18))
