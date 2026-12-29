@@ -318,7 +318,7 @@ export function startCurlLesson(root: HTMLElement) {
       lapMarker.setAttribute('cy', String(-snapshot.point[1] * unit))
       total = snapshot.total
     }
-    const label = number(total)
+    const label = id === 'lap' ? total.toFixed(2) : number(total)
     if (circulationValue.textContent !== label) circulationValue.textContent = label
     return scale
   }
