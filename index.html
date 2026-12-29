@@ -409,6 +409,28 @@
             <text class="curl-axis-y">y</text>
           </g>
           <g class="curl-probe" role="group" aria-describedby="curl-drag" tabindex="-1">
+            <g class="curl-derivation" aria-hidden="true">
+              <rect class="curl-reference-square"/>
+              <rect class="curl-sample-square"/>
+              <path class="curl-q-edges"/>
+              <path class="curl-p-edges"/>
+              <path class="curl-lap"/>
+              <g class="curl-sample-size">
+                <path/>
+                <text text-anchor="middle"></text>
+                <text class="curl-side-length"></text>
+              </g>
+              <g class="curl-q-labels">
+                <text text-anchor="end">Q left</text>
+                <text>Q right</text>
+              </g>
+              <g class="curl-p-labels">
+                <text text-anchor="middle">P top</text>
+                <text text-anchor="middle">P bottom</text>
+              </g>
+              <path class="curl-positive-turn" d="M33 0A33 33 0 0 0 0-33m7-4-7 4 7 4"/>
+              <path class="curl-negative-turn" d="M33 0A33 33 0 0 0 0-33m7-4-7 4 7 4" transform="scale(-1 1)"/>
+            </g>
             <g class="curl-samples" aria-hidden="true">
               <circle class="curl-rim" r="44"/>
               <path class="curl-q"/>
@@ -431,6 +453,10 @@
         <figcaption><span><i></i> Flow</span><span><i></i> Paddle wheel</span><span id="curl-drag" hidden>Drag the wheel or use arrow keys.</span></figcaption>
       </figure>
       <aside class="curl-math" aria-label="How to read the flow">
+        <label class="curl-derivation-control" hidden>
+          <span>Derivation</span>
+          <input class="curl-derivation-step" type="range" min="0" value="0">
+        </label>
         <div class="curl-reading" hidden><strong>Curl here</strong><output class="curl-value"></output><span class="curl-direction"></span></div>
         <div class="curl-equations"></div>
         <button class="curl-reverse" type="button" aria-pressed="false" hidden>Reverse flow</button>

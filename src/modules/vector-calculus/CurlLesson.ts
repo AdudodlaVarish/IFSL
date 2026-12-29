@@ -9,6 +9,52 @@ const math = (content: string) => `<math display="block">${content}</math>`
 const result = (value: string) => math(`${curl}<mo>=</mo>${value}`)
 const q = `<mrow class="curl-cyan">${derivative('Q', 'x')}</mrow>`
 const p = `<mrow class="curl-coral">${derivative('P', 'y')}</mrow>`
+const deltaQ = '<mrow class="curl-cyan"><mo>Δ</mo><mi>Q</mi></mrow>'
+const deltaP = '<mrow class="curl-coral"><mo>Δ</mo><mi>P</mi></mrow>'
+const atSide = (component: string, side: string) => `<msub><mi>${component}</mi><mtext>${side}</mtext></msub>`
+const derivation = [
+  {
+    at: 0,
+    title: 'Start with the side paddles',
+    note: '<p>Along the side edges, only the vertical arrows count. Up on the right and down on the left both favor a counterclockwise turn.</p>' +
+      math(field('<mi class="curl-coral">P</mi><mo>,</mo><mi class="curl-cyan">Q</mi>')) +
+      '<p><em>P</em> is horizontal velocity. <em>Q</em> is vertical velocity.</p>',
+  },
+  {
+    at: 4.5,
+    title: 'Right minus left',
+    note: math(deltaQ + '<mo>=</mo>' + atSide('Q', 'right') + '<mo>−</mo>' + atSide('Q', 'left') + '<mo>=</mo><mn>2</mn>') +
+      '<p>For a counterclockwise lap, you go up on the right and down on the left. So count upward velocity on the right and subtract upward velocity on the left.</p>',
+  },
+  {
+    at: 11.5,
+    title: 'Bottom minus top',
+    note: math('<mo>−</mo>' + deltaP + '<mo>=</mo>' + atSide('P', 'bottom') + '<mo>−</mo>' + atSide('P', 'top') + '<mo>=</mo><mo>−</mo><mn>2</mn>') +
+      '<p>Counterclockwise means right along the bottom and left along the top. We measure Δ<em>P</em> from bottom to top, so the lap counts −Δ<em>P</em>. Here the coral arrows favor a clockwise turn.</p>',
+  },
+  {
+    at: 19.5,
+    title: 'Measure the turn around the square',
+    note: math(`<mfrac><mrow><mi>h</mi>${deltaQ}<mo>−</mo><mi>h</mi>${deltaP}</mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac>`) +
+      '<p>Use each midpoint arrow to estimate flow along its edge. Multiply by the edge length <em>h</em>, add the signed contributions around the gold loop, and divide by the area <em>h</em>².</p>',
+  },
+  {
+    at: 28.5,
+    title: 'Zoom in on the axle',
+    note: math(`<mfrac>${deltaQ}<mi>h</mi></mfrac><mo>−</mo><mfrac>${deltaP}<mi>h</mi></mfrac>`) +
+      '<p>Cancel one factor of <em>h</em>. Now each fraction is a change in velocity per grid unit. Bring the samples together to measure those rates right at the axle.</p>',
+  },
+  {
+    at: 37,
+    title: 'Read off the two partial derivatives',
+    note: result(q + '<mo>−</mo>' + p) +
+      '<p>As the square shrinks to the point, the sideways rate of <em>Q</em> and the upward rate of <em>P</em> become partial derivatives.</p>' +
+      '<p>Here <em>Q = x</em> and <em>P = y</em>, so the two rates cancel.</p>',
+  },
+] as const
+const shrinkAt = derivation[4].at
+const formulaAt = derivation[5].at
+
 const scenes = [
   {
     id: 'drift',
@@ -42,28 +88,19 @@ const scenes = [
     flow: [0, 0, 1, 0],
     notes: [
       [0, '<p>The paths are straight. The difference across the wheel is what turns it.</p>'],
-      [1, math(field('<mn>0</mn><mo>,</mo><mi>x</mi>')) + '<p>Each grid step right adds 1 to the vertical velocity. Negative values mean downward flow.</p>'],
+      [1, math(field('<mn>0</mn><mo>,</mo><mi>x</mi>')) + '<p>Move one grid unit right and the vertical velocity increases by 1. That increase across the wheel is what makes it turn.</p>'],
       [2, result('<mn>1</mn>')],
     ],
     reveals: [3.5, 7.5],
   },
   {
     id: 'pairs',
-    title: 'Read the arrows in pairs',
-    prompt: 'The two colored pairs pull the wheel in opposite directions. See what happens when their pulls match.',
-    duration: 24,
+    title: 'Build the curl formula',
+    prompt: 'Compare the flow on opposite edges of a square. Then shrink it to find the spin at the axle.',
+    duration: 48,
     flow: [0, 1, 1, 0],
-    notes: [
-      [0, math(field('<mi class="curl-coral">P</mi><mo>,</mo><mi class="curl-cyan">Q</mi>')) +
-        '<p>Horizontal velocity <em>P = y</em>. Vertical velocity <em>Q = x</em>.</p>'],
-      [1, math(q + '<mo>=</mo><mn>1</mn>') +
-        '<p>Vertical velocity increases to the right, turning the wheel counterclockwise.</p>'],
-      [2, math(p + '<mo>=</mo><mn>1</mn>') +
-        '<p>Horizontal velocity increases toward the top, turning it clockwise. Subtract this term.</p>'],
-      [3, result(q + '<mo>−</mo>' + p + '<mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn>') +
-        '<p>The two turns cancel.</p>'],
-    ],
-    reveals: [3, 8.5, 15.5],
+    notes: derivation.map(({ title, note }, index) => [index, `<h3>${title}</h3>${note}`] as const),
+    reveals: derivation.slice(1).map(({ at }) => at),
   },
   {
     id: 'explore',
@@ -105,6 +142,19 @@ export function startCurlLesson(root: HTMLElement) {
   const rim = find('.curl-rim')
   const vertical = find('.curl-q')
   const horizontal = find('.curl-p')
+  const derivationControl = find('.curl-derivation-control')
+  const derivationStep = find<HTMLInputElement>('.curl-derivation-step')
+  derivationStep.max = String(derivation.length - 1)
+  const referenceSquare = find('.curl-reference-square')
+  const sampleSquare = find('.curl-sample-square')
+  const qEdges = find('.curl-q-edges')
+  const pEdges = find('.curl-p-edges')
+  const lap = find('.curl-lap')
+  const sampleSize = find('.curl-sample-size path')
+  const sampleWidthLabel = find('.curl-sample-size text')
+  const sampleHeightLabel = find('.curl-side-length')
+  const [leftLabel, rightLabel] = root.querySelectorAll('.curl-q-labels text')
+  const [topLabel, bottomLabel] = root.querySelectorAll('.curl-p-labels text')
   const count = find('.curl-progress span')
   const progress = find<HTMLProgressElement>('progress')
   const title = find('#curl-beat')
@@ -133,6 +183,7 @@ export function startCurlLesson(root: HTMLElement) {
   let position: Point = [1.5, 0]
   let drag: { id: number, offset: Point } | undefined
   let width = 0, height = 0, unit = 1, radius = 1
+  let sampleRadius = 0
   let shown = -1
   const scene = () => scenes[index]
   const state = () => checkpoints[index]
@@ -166,22 +217,72 @@ export function startCurlLesson(root: HTMLElement) {
     arrows.setAttribute('d', path)
   }
 
+  function drawSampleArrows(x: number, y: number, distance: number, scale: number) {
+    const r = distance * unit
+    vertical.setAttribute('d', arrow(-r, 0, 0, -velocity(x - distance, y)[1] * scale) +
+      arrow(r, 0, 0, -velocity(x + distance, y)[1] * scale))
+    horizontal.setAttribute('d', arrow(0, -r, velocity(x, y + distance)[0] * scale, 0) +
+      arrow(0, r, velocity(x, y - distance)[0] * scale, 0))
+  }
+
   function drawProbe() {
     const [x, y] = center()
     probe.setAttribute('transform', `translate(${width / 2 + unit * x} ${height / 2 - unit * y})`)
     rim.setAttribute('r', String(radius * unit))
-    const r = radius * unit
-    const pairScale = scene().id === 'explore' ? Math.min(unit * .58, 36) : Math.min(unit, 75)
-    vertical.setAttribute('d', arrow(-r, 0, 0, -velocity(x - radius, y)[1] * pairScale) +
-      arrow(r, 0, 0, -velocity(x + radius, y)[1] * pairScale))
-    horizontal.setAttribute('d', arrow(0, -r, velocity(x, y + radius)[0] * pairScale, 0) +
-      arrow(0, r, velocity(x, y - radius)[0] * pairScale, 0))
+    if (scene().id !== 'pairs') {
+      const scale = scene().id === 'explore' ? Math.min(unit * .58, 36) : Math.min(unit, 75)
+      drawSampleArrows(x, y, radius, scale)
+    }
 
     const curlHere = spin(x)
     value.textContent = number(curlHere)
     direction.textContent = curlHere > 0 ? 'Counterclockwise' : curlHere < 0 ? 'Clockwise' : 'No spin'
     reading.dataset.sign = curlHere > 0 ? 'positive' : curlHere < 0 ? 'negative' : 'zero'
     probe.setAttribute('aria-label', `Paddle wheel at (${number(x)}, ${number(y)}). Curl ${number(curlHere)}. ${direction.textContent}.`)
+  }
+
+  function drawDerivation(elapsed: number) {
+    const shrink = reduced.matches ? Number(elapsed >= shrinkAt) : clamp((elapsed - shrinkAt) / 6, 0, 1)
+    const eased = shrink * shrink * (3 - 2 * shrink)
+    const halfSide = 1 - .67 * eased
+    const r = halfSide * unit
+    if (r === sampleRadius) return
+    sampleRadius = r
+    drawSampleArrows(0, 0, halfSide, unit * .64)
+    for (const [square, halfWidth] of [[referenceSquare, unit], [sampleSquare, r]] as const) {
+      square.setAttribute('x', String(-halfWidth))
+      square.setAttribute('y', String(-halfWidth))
+      square.setAttribute('width', String(2 * halfWidth))
+      square.setAttribute('height', String(2 * halfWidth))
+    }
+    qEdges.setAttribute('d', `M${-r} ${-r}v${2 * r}M${r} ${-r}v${2 * r}`)
+    pEdges.setAttribute('d', `M${-r} ${-r}h${2 * r}M${-r} ${r}h${2 * r}`)
+    const start = r * .75
+    const length = r * .5
+    const edge = r + 8
+    lap.setAttribute('d', arrow(start, -edge, -length, 0) + arrow(-edge, -start, 0, length) +
+      arrow(-start, edge, length, 0) + arrow(edge, start, 0, -length))
+
+    const bracket = r + 21
+    sampleSize.setAttribute('d', `M${-r} ${bracket - 4}v8m0-4h${2 * r}m0-4v8` +
+      `M${bracket - 4} ${-r}h8m-4 0v${2 * r}m-4 0h8`)
+    sampleWidthLabel.setAttribute('y', String(bracket + 16))
+    sampleWidthLabel.textContent = `h = ${number(2 * halfSide)}`
+    sampleHeightLabel.setAttribute('x', String(bracket + 7))
+    sampleHeightLabel.setAttribute('y', '5')
+    sampleHeightLabel.textContent = 'h'
+    leftLabel.setAttribute('x', String(-r - 10))
+    leftLabel.setAttribute('y', '-8')
+    rightLabel.setAttribute('x', String(r + 10))
+    rightLabel.setAttribute('y', '15')
+    topLabel.setAttribute('y', String(-r - 12))
+    bottomLabel.setAttribute('y', String(r + 19))
+    if (!shrink) {
+      leftLabel.textContent = `Q left = ${number(velocity(-halfSide, 0)[1])}`
+      rightLabel.textContent = `Q right = ${number(velocity(halfSide, 0)[1])}`
+      topLabel.textContent = `P top = ${number(velocity(0, halfSide)[0])}`
+      bottomLabel.textContent = `P bottom = ${number(velocity(0, -halfSide)[0])}`
+    }
   }
 
   function move(x: number, y: number) {
@@ -199,6 +300,7 @@ export function startCurlLesson(root: HTMLElement) {
     height = box.height
     unit = clamp(Math.min(width / 7, height / 4.5), 36, 74)
     radius = Math.max(.68, 42 / unit)
+    sampleRadius = 0
     grid.setAttribute('width', String(unit))
     grid.setAttribute('height', String(unit))
     grid.setAttribute('x', String(width / 2))
@@ -220,15 +322,21 @@ export function startCurlLesson(root: HTMLElement) {
   function updateNotes() {
     const { elapsed, showEquations } = state()
     const cues = scene().reveals
-    const stage = reduced.matches || showEquations ? cues.length : cues.filter(time => time <= elapsed).length
-    const hideReveal = playing || stage >= cues.length
+    const deriving = scene().id === 'pairs'
+    const showAll = !deriving && (reduced.matches || showEquations)
+    const stage = showAll ? cues.length : cues.filter(time => time <= elapsed).length
+    const hideReveal = deriving || playing || stage >= cues.length
     if (reveal.hidden !== hideReveal) reveal.hidden = hideReveal
     if (stage === shown) return
     shown = stage
     root.dataset.cue = String(stage)
     reading.hidden = stage < cues.length
+    if (deriving) {
+      derivationStep.value = String(stage)
+      derivationStep.setAttribute('aria-valuetext', derivation[stage].title)
+    }
     for (const note of equations.querySelectorAll<HTMLElement>('[data-cue]')) {
-      note.hidden = Number(note.dataset.cue) > stage
+      note.hidden = deriving ? Number(note.dataset.cue) !== stage : Number(note.dataset.cue) > stage
     }
   }
 
@@ -249,6 +357,7 @@ export function startCurlLesson(root: HTMLElement) {
     back.disabled = index === 0
     next.disabled = index === scenes.length - 1
     reverse.hidden = scene().id !== 'turn'
+    derivationControl.hidden = scene().id !== 'pairs'
     dragHint.hidden = scene().id !== 'explore'
     probe.setAttribute('tabindex', dragHint.hidden ? '-1' : '0')
     equations.innerHTML = scene().notes.map(([cue, note]) => `<div class="curl-note" data-cue="${cue}">${note}</div>`).join('')
@@ -301,7 +410,12 @@ export function startCurlLesson(root: HTMLElement) {
     }
     updateNotes()
     progress.value = (index + Math.min(1, state().elapsed / scene().duration)) / (scenes.length - 1)
-    wheel.setAttribute('transform', `rotate(${(state().angle * 180 / Math.PI + 16).toFixed(2)}) scale(${clamp(unit / 60, 1, 1.23)})`)
+    let wheelScale = clamp(unit / 60, 1, 1.23)
+    if (scene().id === 'pairs') {
+      drawDerivation(state().elapsed)
+      wheelScale = Math.min(.94, sampleRadius / 36)
+    }
+    wheel.setAttribute('transform', `rotate(${(state().angle * 180 / Math.PI + 16).toFixed(2)}) scale(${wheelScale})`)
     drawParticles(state().elapsed)
     return playing
   })
@@ -318,6 +432,12 @@ export function startCurlLesson(root: HTMLElement) {
 
   play.addEventListener('click', () => {
     playing = !playing
+    updatePlay()
+  })
+  derivationStep.addEventListener('input', () => {
+    const step = derivationStep.valueAsNumber
+    state().elapsed = step === 4 ? (shrinkAt + formulaAt) / 2 : derivation[step].at
+    playing = false
     updatePlay()
   })
   back.addEventListener('click', () => navigate(index - 1))

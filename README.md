@@ -8,7 +8,7 @@ Append `#determinant`, `#determinant-3d`, `#curl`, or `#surface` to the site URL
 
 ### Curl in 2D
 
-Play through uniform flow, rotation, and straight shear flow with a paddle wheel on a fixed axle. The last two scenes compare the two terms of planar curl and let you drag the wheel to measure curl at different points. Use the arrow keys to move a focused wheel. Play and Pause control the animation, and Back and Next keep your place in each unfinished scene. The walkthrough starts paused when reduced motion is enabled.
+Play through uniform flow, rotation, and straight shear flow with a paddle wheel on a fixed axle. In the fourth scene, follow the flow around a square and shrink it to derive the two terms of planar curl. Use the Derivation slider to revisit the comparisons. In the final scene, drag the wheel or use the arrow keys to measure curl at different points. Play and Pause control the animation, and Back and Next keep your place in each unfinished scene. The walkthrough starts paused when reduced motion is enabled.
 
 The lesson draws on [OpenStax’s Divergence and Curl](https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl) and [MIT OpenCourseWare’s Two Dimensional Curl](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/03ff53bca18dc4b2ea725a9be4215517_MIT18_02SC_notes_33.pdf).
 
