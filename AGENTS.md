@@ -4,7 +4,7 @@ IFSL stands for Intuition First, Solve Later. It teaches mathematics through sho
 
 ## Product principles
 
-- **Make it fast.** Opening a lesson, playing it, dragging, and scrubbing should feel immediate and smooth on desktop and phones. Treat stutter, flicker, shifting readouts, and jumps on resume as bugs. See the [performance targets in the README](README.md#performance-targets).
+- **Make it fast.** Opening a lesson, playing it, dragging, and scrubbing should feel immediate and smooth on desktop and phones. Treat stutter, flicker, shifting readouts, and jumps on resume as bugs. See the [performance targets](#performance-targets).
 - **Make it easy.** Lessons are available immediately with no signup. Keep controls obvious, responsive, and easy to discover. Give the grid and the main interaction as much space as possible.
 - **Make it worth playing with.** Aim for the pleasure of figuring something out for yourself. Let learners predict, try, and see the result quickly. A short experiment or challenge should let them use the insight they just gained.
 
@@ -34,11 +34,25 @@ IFSL stands for Intuition First, Solve Later. It teaches mathematics through sho
 | Line Integrals | Follow a cart with, across, and against a force. Highlight the signed projection along the step, which gives work per unit distance. Multiply by step length, add the short contributions along a curve, and compare routes. End at circulation with an optional link to Curl. |
 | Curl | Assume Line Integrals as the prerequisite and start with its counterclockwise lap. Shrink the loop to compare circulation with area. Reverse the flow while keeping the lap direction fixed. In the derivation, split the line integral into its components, show the four signed edge contributions, then group opposite edges and take the limit. |
 
+- Line Integrals references include [OpenStax’s Line Integrals](https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals) and [Green’s Theorem](https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem).
+- Curl references include [OpenStax’s Divergence and Curl](https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl) and [MIT OpenCourseWare’s Two Dimensional Curl](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/03ff53bca18dc4b2ea725a9be4215517_MIT18_02SC_notes_33.pdf).
+
 ## Development and repository workflow
 
 - This is a Vite and TypeScript site. `index.html` holds the lesson shells and carousel cards, `src/main.ts` handles hash routes, and lesson logic lives under `src/modules`. Reuse the existing SVG, MathML, shared styles, and render loop.
 - Keep per-frame work light. Update animated values only when needed, and let the render loop sleep when a lesson is paused or hidden. Check animated numbers and diagram layout at both desktop and phone widths.
-- Use Node.js 24 and npm. Start the local preview with `npm run dev` and share the direct lesson URL when handing back a UI change. See the [README](README.md) for routes and setup.
+- Use Node.js 24 and npm. Start the local preview with `npm run dev` and share the direct lesson URL when handing back a UI change. See the [README](README.md) for setup.
 - Run `npm run build` and `npm test` for code changes. Use the relevant Playwright browser tests through `npm run e2e` for interaction changes. The browser suite uses installed Chrome. When changing playback, verify pause, scene navigation, and resume. When changing math or layout, verify the displayed values and that the equations fit.
 
 For each user prompt that changes the repository, push the current branch once after the work is complete. Include all commits for that prompt in the same push.
+
+## Performance targets
+
+| Test | Target |
+| --- | --- |
+| iPhone 11 and Galaxy A52 | 60 fps, 16.67 ms per frame |
+| Compatible high-refresh displays | 120 fps, 8.33 ms per frame |
+| Cold start | Interactive in under one second on the agreed test network |
+| Initial JavaScript | Under 100 KB compressed |
+
+Physical device and cold-load validation are pending. Record the browser, device, display mode, network profile, and cache state. Test playback, scrubbing, and repeated drags separately.

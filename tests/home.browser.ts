@@ -1,16 +1,10 @@
 import { test, expect } from '@playwright/test'
 
-test('the direct surface link keeps its settings when returning home', async ({page})=>{
+test('old surface links open the lesson list', async ({ page }) => {
   await page.goto('/#surface')
-  const original = await page.locator('#wave').elementHandle()
-  await page.locator('#amplitude').fill('-1.25')
-  await expect(page.locator('#aValue')).toHaveText('-1.25')
-  await page.keyboard.press('Escape')
-  await expect(page.locator('.intro')).toBeVisible()
-  await expect(page.locator('#wave')).toBeHidden()
-  await page.evaluate(() => { location.hash = 'surface' })
-  await expect(page.locator('#aValue')).toHaveText('-1.25')
-  expect(await original!.evaluate(canvas=>canvas===document.querySelector('#wave'))).toBe(true)
+  await expect(page).toHaveURL(/#visualizations$/)
+  await expect(page.getByRole('heading', { name: 'Lessons' })).toBeInViewport()
+  await expect(page.locator('canvas')).toHaveCount(0)
 })
 
 test('open the determinant lesson from home and return', async ({page}) => {
@@ -41,16 +35,6 @@ test('phone swipes scroll and reduced motion starts paused',async ({browser,base
   await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(80)
   await page.close()
-})
-
-test('open the surface directly and orbit with the keyboard',async ({page})=>{
-  await page.emulateMedia({reducedMotion:'reduce'})
-  await page.goto('/#surface')
-  await expect(page.locator('#amplitude')).toBeVisible()
-  const wave = page.locator('#wave')
-  const before = await wave.screenshot()
-  await wave.press('ArrowRight')
-  await expect.poll(async()=>before.equals(await wave.screenshot())).toBe(false)
 })
 
 test('dragging the scrollbar and scrolling sideways both select the next lesson', async ({page}) => {
