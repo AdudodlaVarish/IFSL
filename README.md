@@ -4,7 +4,7 @@ The homepage previews how a determinant changes when a square flips. Drag the le
 
 ## Direct links for class
 
-Append `#determinant`, `#determinant-3d`, `#line-integrals`, `#curl`, or `#surface` to the site URL to open an experiment directly. Press Escape to return home.
+Append `#determinant`, `#line-integrals`, `#curl`, or `#surface` to the site URL to open an experiment directly. Press Escape to return home.
 
 ### Line integrals in 2D
 
@@ -30,34 +30,9 @@ Drag the colored dots on the grid to reshape the unit square. The readouts show 
 
 The walkthrough animates a flip, shear, signed perpendicular height, and the formula `ad − bc` on the same grid. In the formula step, the coral vector slides into an equal-area rectangle as the equations appear. The walkthrough stops at the final challenge. Pause or grab a dot to explore the current example, then choose **Play** to continue. **Free play** unlocks both dots, and **Lesson** returns to the current example. The **−** and **+** buttons and the mouse wheel zoom the grid. The walkthrough starts paused when reduced motion is enabled.
 
-### 3D determinant playground
-
-Open `#determinant-3d` to return to the cube experiment.
-
-Explore how a linear map changes the volume and orientation of a unit cube. The cyan, coral, and gold arrows are the three columns of the matrix.
-
-## Try it in class
-
-1. Choose **Shear**. Move **Transform** from 0% to 100%. Which dimensions change? Why does the volume stay at one?
-2. Choose **Reflection**. Pause at 50%. The cube collapses into a plane. Continue to 100% and compare the determinant with the volume.
-3. Drag the gold tip. Open **Matrix** to read its coordinates in the third column. Lock the drag to Z and try to double the volume.
-
-The editor contains the target matrix $A$. At slider position $t$, the displayed map is $B=(1-t)I+tA$. The readouts give $\det B$ and $|\det B|$. Even when the target is a rotation, intermediate maps can change volume.
-
-Dragging a tip adopts the current shape as the new endpoint. A tap preserves the old one. Scrub to 0% to return to the unit cube. **Reset** restores the camera, identity matrix, and free dragging.
-
-| Action | Pointer | Touch |
-| --- | --- | --- |
-| Orbit | Drag empty space | One finger |
-| Pan | Right drag | Two fingers |
-| Zoom | Wheel | Pinch |
-| Reshape | Drag a tip | Drag a tip |
-
-If two tips overlap, orbit first or edit the corresponding column directly.
-
 ## Development
 
-Use Node.js 24 and npm. The sine surface and cube need WebGL 2. The Playwright configuration uses installed Chrome.
+Use Node.js 24 and npm. The sine surface needs WebGL 2. The Playwright configuration uses installed Chrome.
 
 ```sh
 npm install
@@ -70,10 +45,6 @@ npm run build
 ## Rendering
 
 - The 2D determinant playground draws in SVG. The walkthrough updates the points and equations on animation frames while the grid is visible. While paused, the renderer wakes for pointer, keyboard, and layout updates.
-- TypeScript owns the column-major matrix, orthographic camera and pointer state. Picking projects three tips into CSS pixels and maps displacement back onto the view plane or a selected axis.
-- WebGL 2 draws the fading grid, instanced cube faces, and instanced arrows and axes in three draw calls. The dashed outline marks the reference cube.
-- The frame scheduler sleeps when motion settles. Slider motion updates GPU data independently of the numeric readouts. Sustained slow frames lower the pixel ratio cap from 2 to 1.5 and then 1.
-- The **FPS** button reports the last active sample of animation frame intervals, including the peak. It does not measure GPU execution time.
 
 ## Performance targets
 

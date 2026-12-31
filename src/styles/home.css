@@ -14,8 +14,6 @@ body:has(#home:not([hidden])) { overflow: auto }
 }
 
 .brand { display: flex; align-items: center; min-height: 44px; pointer-events: auto }
-.brand svg { width: 166px; height: 44px }
-.brand use[href="#monogram"] { display: none }
 #home .home-brand {
   padding-inline: 10px;
   border: 1px solid var(--panel-line);
@@ -24,7 +22,6 @@ body:has(#home:not([hidden])) { overflow: auto }
 }
 #home .home-brand:hover { border-color: var(--gold) }
 .home-brand svg { width: 46px; height: 25px }
-.home-brand use[href="#monogram"] { display: inline }
 
 .mast, .links, .links a, .explore, .back {
   display: flex;
@@ -301,11 +298,6 @@ body:has(#home:not([hidden])) { overflow: auto }
 
 @media (max-width: 740px) {
   .mast { min-height: calc(60px + env(safe-area-inset-top)) }
-  .brand svg { width: 56px; height: 28px }
-  .home-brand svg { width: 46px; height: 25px }
-  .brand use[href="#wordmark"] { display: none }
-  .brand use[href="#monogram"] { display: inline }
-
   .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 38px }
   .intro h1 { font-size: clamp(42px, 10vw, 60px) }
   .intro p { margin: 14px 0 16px }

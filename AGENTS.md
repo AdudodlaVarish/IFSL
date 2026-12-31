@@ -10,7 +10,7 @@ IFSL stands for Intuition First, Solve Later. It teaches mathematics through sho
 
 ## Lesson design
 
-- Start new lessons in 2D. Use the simplest example that exposes the idea. Keep the 2D determinant walkthrough centered on signed area. The existing 3D determinant experiment is a separate lesson.
+- Start new lessons in 2D. Use the simplest example that exposes the idea. Keep the determinant walkthrough centered on signed area.
 - Research new mathematical topics before building the lesson. Check the definitions, signs, units, and example values against reliable sources. Record useful references with the lesson documentation.
 - Build from a concrete observation to a comparison, then to the general idea and its formula. When a prerequisite exists, reuse a familiar example and link back to the prerequisite where useful. Let learners choose when to open another lesson.
 - Let the visual demonstrate each mathematical operation. Rotate a copy when introducing a perpendicular, slide a vector along its guide when showing a shear, and draw the projection when explaining the dot product. Introduce symbols after the learner can point to what they represent.

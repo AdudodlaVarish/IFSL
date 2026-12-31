@@ -8,13 +8,6 @@
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="wordmark" viewBox="0 0 180 46">
-      <path d="M22 2h136" stroke="var(--gold)" stroke-width="2"/>
-      <g font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">
-        <text x="90" y="26" font-size="23" textLength="178" lengthAdjust="spacingAndGlyphs" fill="var(--text)">INTUITION FIRST</text>
-        <text x="90" y="45" font-size="16" textLength="111" lengthAdjust="spacingAndGlyphs" fill="var(--cyan)">SOLVE LATER</text>
-      </g>
-    </symbol>
     <symbol id="monogram" viewBox="0 0 60 30">
       <path d="M5 2h50" stroke="var(--gold)" stroke-width="2"/>
       <text x="30" y="28" font-family="Arial, sans-serif" font-weight="700" font-size="27" text-anchor="middle" fill="var(--text)">IF<tspan fill="var(--cyan)">SL</tspan></text>
@@ -33,7 +26,7 @@
     <section class="hero" aria-labelledby="home-title">
       <div class="intro">
         <h1 id="home-title">Intuition First.<br>Solve Later.</h1>
-        <p>See how matrices change area, volume, and orientation.</p>
+        <p>See how matrices change area and orientation.</p>
         <a class="explore" href="#visualizations">Browse lessons <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
       </div>
       <figure id="det-preview" aria-labelledby="det-preview-title">
@@ -95,20 +88,6 @@
             <circle cx="28" cy="94" r="4" fill="var(--text)" stroke="var(--background)" stroke-width="2"/>
           </svg>
         </a></li>
-        <li><a href="#determinant-3d">
-          <div class="experiment">
-            <small>Linear algebra</small>
-            <h3>3D Determinant</h3>
-            <p>Reshape a cube to see how a matrix changes volume and orientation.</p>
-            <span class="open-lesson">Open experiment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-          </div>
-          <svg class="preview" viewBox="0 0 140 124" fill="none" stroke="var(--cyan)" stroke-linejoin="round" aria-hidden="true">
-            <path d="M68 9 121 36 72 64 19 37Z" fill="#5cd6f242"/>
-            <path d="M19 37v50l53 28V64Z" fill="#5cd6f21a"/>
-            <path d="M121 36v50l-49 29V64Z" fill="#5cd6f230"/>
-            <g stroke-width="3"><path stroke="var(--gold)" d="M68 60V9m-4 7 4-7 4 7"/><path d="M68 60 19 87l5-8m-5 8 10 1"/><path stroke="var(--coral)" d="m68 60 53 26-5-8m5 8-10 1"/></g>
-          </svg>
-        </a></li>
         <li><a href="#line-integrals">
           <div class="experiment">
             <small>Vector calculus</small>
@@ -147,7 +126,7 @@
     </section>
     <section id="about">
       <h2>About IFSL</h2>
-      <p>Flip a square, reshape a cube, or drop a paddle wheel into a flow to see what each equation describes.</p>
+      <p>Flip a square, push a cart, or drop a paddle wheel into a flow to see what each equation describes.</p>
       <div class="about-links">
         <a href="https://www.youtube.com/@IntutionFirstSL">YouTube</a>
         <a href="https://www.instagram.com/intuitionfirstsolvelater/">Instagram</a>
@@ -351,48 +330,6 @@
       </nav>
     </div>
   </main>
-  <div id="determinant-3d" hidden>
-  <canvas id="basis" aria-label="Drag a vector tip to reshape the cube. Drag empty space to orbit."></canvas>
-  <header>
-    <a class="brand" href="#home" aria-label="Intuition First, Solve Later home">
-      <svg aria-hidden="true"><use href="#wordmark"/><use href="#monogram"/></svg>
-    </a>
-    <span>Linear Algebra</span>
-  </header>
-  <nav>
-    <button id="reset" title="Reset camera and matrix" aria-label="Reset camera and matrix"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
-    <button id="full" title="Fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
-  </nav>
-  <section id="summary">
-    <h1>Determinant</h1>
-    <div class="stats">
-      <div><span>det(A)</span><b id="det"></b></div>
-      <div><span>Volume</span><b id="vol"></b></div>
-    </div>
-    <small id="orientation"></small>
-  </section>
-  <aside id="controls">
-    <section id="editor" hidden>
-      <div class="row"><strong>Target matrix</strong><button id="close" aria-label="Close matrix">×</button></div>
-      <div id="cells"></div>
-      <div class="row"><span>Drag axis</span><div id="locks">
-        <button aria-pressed="true">Free</button><button>X</button><button>Y</button><button>Z</button>
-      </div></div>
-    </section>
-    <div id="hint">Drag a vector tip to reshape · Drag the grid to orbit</div>
-    <div class="dock">
-      <button id="toggle" aria-expanded="false" aria-controls="dockbody" aria-label="Toggle controls"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div id="dockbody">
-        <div class="row">
-          <label class="select">Preset<select id="presets" aria-label="Transformation preset"></select></label>
-          <button id="matrix" aria-expanded="false" aria-controls="editor"><svg viewBox="0 0 24 24"><path d="M7 4H4v16h3M17 4h3v16h-3M9 9h.5m5 0h.5M9 15h.5m5 0h.5"/></svg>Matrix</button>
-        </div>
-        <div class="row scrub"><label for="amount">Transform</label><input id="amount" type="range" min="0" max="100" value="100"><output for="amount" id="pct">100%</output></div>
-      </div>
-    </div>
-  </aside>
-  <button id="fps" aria-label="Show frame timing" aria-pressed="false">FPS</button>
-  </div>
   <main id="curl" aria-label="Curl" hidden>
     <div class="det-mast-wrap">
       <header class="det-mast">

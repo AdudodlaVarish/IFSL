@@ -22,6 +22,12 @@ test('open the determinant lesson from home and return', async ({page}) => {
   await expect(page.locator('#home .brand')).toBeVisible()
 })
 
+test('old 3D determinant links open the signed area lesson', async ({ page }) => {
+  await page.goto('/#determinant-3d')
+  await expect(page).toHaveURL(/#determinant$/)
+  await expect(page.locator('#det-value')).toHaveText('1.00')
+})
+
 test('phone swipes scroll and reduced motion starts paused',async ({browser,baseURL})=>{
   const page=await browser.newPage({baseURL,viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
   await page.goto('/')
@@ -53,7 +59,7 @@ test('dragging the scrollbar and scrolling sideways both select the next lesson'
   const scrollbar = page.getByRole('slider', {name: 'Scroll through lessons'})
   const options = page.locator('#lesson-options')
   const position = page.locator('.lesson-position')
-  await expect(position).toHaveText('1 of 4')
+  await expect(position).toHaveText('1 of 3')
 
   const box = (await scrollbar.boundingBox())!
   const y = box.y + box.height / 2
@@ -61,19 +67,19 @@ test('dragging the scrollbar and scrolling sideways both select the next lesson'
   await page.mouse.down()
   await page.mouse.move(box.x + box.width - 5, y, {steps: 10})
   await page.mouse.up()
-  await expect(position).toHaveText('4 of 4')
-  await expect(scrollbar).toHaveAttribute('aria-valuetext', 'Curl, 4 of 4')
+  await expect(position).toHaveText('3 of 3')
+  await expect(scrollbar).toHaveAttribute('aria-valuetext', 'Curl, 3 of 3')
   await scrollbar.press('Home')
-  await expect(position).toHaveText('1 of 4')
+  await expect(position).toHaveText('1 of 3')
   await expect.poll(() => options.evaluate(el => el.scrollLeft)).toBe(0)
 
   await options.hover()
   await page.mouse.wheel(await options.evaluate(el => el.clientWidth), 0)
-  await expect(position).toHaveText('2 of 4')
+  await expect(position).toHaveText('2 of 3')
   await expect(scrollbar).toHaveValue('1')
   await scrollbar.focus()
   await page.keyboard.press('Tab')
-  await expect(options.locator('a[href="#determinant-3d"]')).toBeFocused()
+  await expect(options.locator('a[href="#line-integrals"]')).toBeFocused()
 })
 
 test('a phone swipe reveals the next lesson without opening it', async ({browser, baseURL}) => {
@@ -88,10 +94,10 @@ test('a phone swipe reveals the next lesson without opening it', async ({browser
     await session.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: box.x + box.width * fraction, y}]})
   }
   await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []})
-  await expect(page.locator('.lesson-position')).toHaveText('2 of 4')
+  await expect(page.locator('.lesson-position')).toHaveText('2 of 3')
   await expect(page).toHaveURL(/#visualizations$/)
-  await options.locator('a[href="#determinant-3d"]').click()
-  await expect(page.locator('#det')).toHaveText('1.00')
+  await options.locator('a[href="#line-integrals"]').click()
+  await expect(page).toHaveTitle('Line Integrals | IFSL')
   await page.close()
 })
 

@@ -27,7 +27,6 @@
   background: var(--controls);
 }
 .det-home svg { width: 46px; height: 25px; }
-.det-home use[href="#monogram"] { display: inline; }
 .det-home:focus-visible, #determinant button:focus-visible { outline: 2px dashed var(--gold); outline-offset: 4px; }
 .det-tools {
   grid-area: prompt;
