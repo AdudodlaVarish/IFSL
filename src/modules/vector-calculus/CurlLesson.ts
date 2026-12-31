@@ -1,5 +1,6 @@
 import { RenderLoop } from '../../engine/core/RenderLoop.js'
-import { between, lower, track, travel, upper, type Point, type Track } from './LineIntegralPath.js'
+import { between, type Point } from '../../engine/math/Vector2.js'
+import { lower, track, travel, upper, type Track } from './LineIntegralPath.js'
 
 const derivative = (component: string, direction: string) =>
   `<mfrac><mrow><mo>∂</mo><mi>${component}</mi></mrow><mrow><mo>∂</mo><mi>${direction}</mi></mrow></mfrac>`

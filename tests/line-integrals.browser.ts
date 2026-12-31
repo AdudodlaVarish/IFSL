@@ -5,9 +5,9 @@ test('the line integral walkthrough maps direction to signed work and refines th
   await page.goto('/#visualizations')
   const carousel = page.getByRole('slider', { name: 'Scroll through lessons' })
   await carousel.press('End')
-  await expect(carousel).toHaveAttribute('aria-valuetext', 'Curl, 3 of 3')
+  await expect(carousel).toHaveAttribute('aria-valuetext', 'Curl, 4 of 4')
   await carousel.press('ArrowLeft')
-  await expect(carousel).toHaveAttribute('aria-valuetext', 'Line Integrals, 2 of 3')
+  await expect(carousel).toHaveAttribute('aria-valuetext', 'Line Integrals, 3 of 4')
   await page.getByRole('link', { name: /vector calculus line integrals/i }).click()
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
 

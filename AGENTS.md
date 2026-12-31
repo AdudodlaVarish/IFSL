@@ -30,10 +30,12 @@ IFSL stands for Intuition First, Solve Later. It teaches mathematics through sho
 
 | Lesson | Teaching throughline |
 | --- | --- |
+| Dot Product | Drop the perpendicular to see the signed projection, rotate through 90°, then stretch the reference vector. Compare the geometric formula with the two coordinate products and finish by making the dot product zero. |
 | Determinant | Signed area, flattening and flipping, then shear and perpendicular height. Show the rotated cyan copy and the coral vector sliding into an equal-area rectangle before the formula. |
 | Line Integrals | Follow a cart with, across, and against a force. Highlight the signed projection along the step, which gives work per unit distance. Multiply by step length, add the short contributions along a curve, and compare routes. End at circulation with an optional link to Curl. |
 | Curl | Assume Line Integrals as the prerequisite and start with its counterclockwise lap. Shrink the loop to compare circulation with area. Reverse the flow while keeping the lap direction fixed. In the derivation, split the line integral into its components, show the four signed edge contributions, then group opposite edges and take the limit. |
 
+- Dot Product references include [OpenStax’s The Dot Product](https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product) and the [College of Charleston’s signed projection notes](https://lemesurierb.people.charleston.edu/math221-study-guide/chapter2-section3-the-dot-product.html).
 - Line Integrals references include [OpenStax’s Line Integrals](https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals) and [Green’s Theorem](https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem).
 - Curl references include [OpenStax’s Divergence and Curl](https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl) and [MIT OpenCourseWare’s Two Dimensional Curl](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/03ff53bca18dc4b2ea725a9be4215517_MIT18_02SC_notes_33.pdf).
 

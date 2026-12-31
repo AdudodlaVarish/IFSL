@@ -3,7 +3,9 @@
 @import "./home.css";
 @import "./determinant.css";
 @import "./curl.css";
+@import "./lesson.css";
 @import "./line-integrals.css";
+@import "./dot-product.css";
 
 body { margin: 0; overflow: hidden; }
 button { font: inherit; color: inherit; cursor: pointer; min-width: 44px; min-height: 44px; }

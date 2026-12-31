@@ -1,7 +1,7 @@
 import { RenderLoop } from '../../engine/core/RenderLoop.js'
+import { between, dot, subtract, type Point } from '../../engine/math/Vector2.js'
 import {
-  between, curve, dot, finish, lower, shear, start, subtract, track, travel, upper, wind,
-  type Point, type Track,
+  curve, finish, lower, shear, start, track, travel, upper, wind, type Track,
 } from './LineIntegralPath.js'
 
 const math = (body: string) => `<math display="block">${body}</math>`

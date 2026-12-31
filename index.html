@@ -70,6 +70,25 @@
       <input class="lesson-scroll" type="range" min="0" max="1" step="any" value="0"
         aria-label="Scroll through lessons" aria-controls="lesson-options" hidden>
       <ul class="collection" id="lesson-options" role="list">
+        <li><a href="#dot-product">
+          <div class="experiment">
+            <small>Linear algebra</small>
+            <h3>Dot Product</h3>
+            <p>Drop an arrow onto another to see how much they point the same way.</p>
+            <span class="open-lesson">Open walkthrough <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+          </div>
+          <svg class="preview" viewBox="0 0 140 124" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="132" height="116" rx="14" fill="var(--background)" stroke="var(--grid)"/>
+            <path d="M16 31h108M16 52h108M16 73h108M16 94h108M28 15v94M49 15v94M70 15v94M91 15v94M112 15v94" stroke="var(--grid)"/>
+            <g stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M28 94h83m-8-7 8 7-8 7" stroke="var(--cyan)"/>
+              <path d="m28 94 58-58m-10 2 10-2-2 10" stroke="var(--coral)"/>
+              <path d="M86 40v54m0-9h9v9" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 4"/>
+              <path d="M28 94h58m-7-6 7 6-7 6" stroke="var(--gold)"/>
+            </g>
+            <circle cx="28" cy="94" r="4" fill="var(--text)"/>
+          </svg>
+        </a></li>
         <li><a href="#determinant">
           <div class="experiment">
             <small>Linear algebra</small>
@@ -133,6 +152,87 @@
         <a href="#home">Back to top ↑</a>
       </div>
     </section>
+  </main>
+  <main id="dot-product" class="lesson-screen" aria-labelledby="dot-title" hidden>
+    <div class="det-mast-wrap">
+      <header class="det-mast">
+        <a class="brand det-home" href="#home" aria-label="Intuition First, Solve Later home">
+          <svg viewBox="0 0 60 30" aria-hidden="true"><use href="#monogram"/></svg>
+        </a>
+        <span>Linear algebra</span>
+        <h1 id="dot-title">Dot Product</h1>
+        <button class="lesson-restart" type="button">Restart</button>
+      </header>
+    </div>
+    <div class="lesson-workspace">
+      <section class="lesson-intro lesson-panel" aria-labelledby="dot-beat">
+        <span class="lesson-count"></span>
+        <h2 id="dot-beat" tabindex="-1" aria-live="polite"></h2>
+        <p class="dot-prompt"></p>
+      </section>
+      <figure class="lesson-board dot-board" aria-label="Two vectors and their orthogonal projection">
+        <svg class="dot-plot" role="img" aria-label="Vector diagram. The signed projection, angle, and dot product are shown beside the grid.">
+          <defs>
+            <pattern id="dot-grid" patternUnits="userSpaceOnUse"><path/></pattern>
+            <marker id="dot-u-tip" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M0 0 11 6 0 12Z" fill="var(--cyan)"/>
+            </marker>
+            <marker id="dot-v-tip" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M0 0 11 6 0 12Z" fill="var(--coral)"/>
+            </marker>
+            <marker id="dot-p-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M0 0 10 5 0 10Z" fill="var(--gold)"/>
+            </marker>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#dot-grid)"/>
+          <path class="dot-axes"/>
+          <text class="dot-axis-x">x</text>
+          <text class="dot-axis-y">y</text>
+          <path class="dot-sweep" hidden/>
+          <path class="dot-angle"/>
+          <path class="dot-u-components"/>
+          <path class="dot-v-components"/>
+          <path class="dot-guide"/>
+          <path class="dot-right-angle"/>
+          <path class="dot-u" marker-end="url(#dot-u-tip)"/>
+          <path class="dot-v" marker-end="url(#dot-v-tip)"/>
+          <path class="dot-projection" marker-end="url(#dot-p-tip)"/>
+          <circle class="dot-origin" r="3"/>
+          <circle class="dot-foot" r="3.5"/>
+          <text class="dot-theta">θ</text>
+          <text class="dot-u-label">u</text>
+          <text class="dot-v-label">v</text>
+          <circle class="dot-handle" r="22" hidden/>
+          <circle class="dot-handle-ring" r="13" hidden/>
+        </svg>
+        <figcaption>
+          <span class="dot-cyan"><i></i> Direction <b>u</b></span>
+          <span class="dot-coral"><i></i> Vector <b>v</b></span>
+          <span class="dot-gold dot-key" hidden><i></i> Projection</span>
+        </figcaption>
+      </figure>
+      <div class="lesson-controls">
+        <label class="lesson-range lesson-panel">
+          <span class="dot-range-label">Timeline</span>
+          <input class="dot-range" type="range" min="0" max="1000" value="0">
+        </label>
+        <nav class="lesson-nav" aria-label="Dot product lesson controls">
+          <button class="dot-back" type="button">← Back</button>
+          <button class="lesson-play" type="button">Play</button>
+          <button class="dot-next" type="button">Next →</button>
+        </nav>
+      </div>
+      <aside class="lesson-sidebar" aria-label="Dot product measurements and equations">
+        <dl class="dot-readings lesson-panel">
+          <div><dt>Angle</dt><dd data-dot-angle></dd></div>
+          <div class="dot-gold" data-dot-projection-row hidden><dt>Projection</dt><dd data-dot-projection></dd></div>
+          <div data-dot-result-row hidden><dt>Dot product</dt><dd data-dot-result></dd></div>
+        </dl>
+        <div class="dot-notes lesson-panel"></div>
+        <p class="dot-feedback" role="status" hidden></p>
+        <a class="dot-continue" href="#line-integrals" hidden>Use the dot product in Line Integrals →</a>
+      </aside>
+    </div>
   </main>
   <main id="determinant" aria-label="Determinant" data-scene="flip" hidden>
     <div class="det-mast-wrap">
@@ -425,7 +525,7 @@
       </nav>
     </div>
   </main>
-  <main id="line-integrals" aria-label="Line Integrals" hidden>
+  <main id="line-integrals" class="lesson-screen" aria-label="Line Integrals" hidden>
     <div class="det-mast-wrap">
       <header class="det-mast">
         <a class="brand det-home" href="#home" aria-label="Intuition First, Solve Later home">
@@ -433,16 +533,16 @@
         </a>
         <span>Vector calculus</span>
         <h1>Line Integrals</h1>
-        <button class="li-restart" type="button">Restart</button>
+        <button class="lesson-restart li-restart" type="button">Restart</button>
       </header>
     </div>
-    <div class="li-workspace">
-      <section class="li-intro" aria-labelledby="line-beat">
-        <span class="li-count"></span>
+    <div class="lesson-workspace">
+      <section class="lesson-intro lesson-panel" aria-labelledby="line-beat">
+        <span class="lesson-count li-count"></span>
         <h2 id="line-beat" tabindex="-1" aria-live="polite"></h2>
         <p class="li-prompt"></p>
       </section>
-      <figure class="li-board" aria-label="A cart traveling through a vector field">
+      <figure class="lesson-board li-board" aria-label="A cart traveling through a vector field">
         <svg class="li-plot" role="group" aria-label="Force arrows, the route, and a moving cart">
           <defs>
             <pattern id="li-grid" patternUnits="userSpaceOnUse"><path/></pattern>
@@ -492,18 +592,18 @@
           <span class="li-projection-key" hidden><i></i> Projected force</span><span class="li-board-detail"></span>
         </figcaption>
       </figure>
-      <div class="li-controls">
-        <label class="li-time-label"><span>Timeline</span><input class="li-time" type="range" min="0" max="1000" value="0"></label>
-        <nav class="li-nav" aria-label="Line integral lesson controls">
+      <div class="lesson-controls">
+        <label class="lesson-range lesson-panel"><span>Timeline</span><input class="li-time" type="range" min="0" max="1000" value="0"></label>
+        <nav class="lesson-nav" aria-label="Line integral lesson controls">
           <button class="li-back" type="button">← Back</button>
-          <button class="li-play" type="button"></button>
+          <button class="lesson-play li-play" type="button"></button>
           <button class="li-next" type="button">Next →</button>
         </nav>
       </div>
-      <aside class="li-math" aria-label="Work and equations">
-        <div class="li-work"><span class="li-work-label"></span><output aria-live="off"></output><span class="li-sign"></span></div>
+      <aside class="lesson-sidebar" aria-label="Work and equations">
+        <div class="li-work lesson-panel"><span class="li-work-label"></span><output aria-live="off"></output><span class="li-sign"></span></div>
         <button class="li-reverse" type="button" aria-pressed="false" hidden>Reverse lap</button>
-        <div class="li-notes"></div>
+        <div class="li-notes lesson-panel"></div>
         <a class="li-continue" href="#curl" hidden>Open curl lesson →</a>
       </aside>
     </div>

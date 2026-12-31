@@ -11,7 +11,7 @@ async function center(locator: Locator) {
 async function expectFullGrid(page: Page) {
   const layout = await page.locator('.det-plot').evaluate(plot => {
     const bounds = plot.getBoundingClientRect()
-    const mast = document.querySelector('.det-mast')!.getBoundingClientRect()
+    const mast = plot.closest('#determinant')!.querySelector('.det-mast')!.getBoundingClientRect()
     return { left: bounds.left, right: bounds.right - innerWidth,
       top: bounds.top - mast.bottom, bottom: bounds.bottom - innerHeight }
   })

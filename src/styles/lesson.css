@@ -1,0 +1,102 @@
+.lesson-screen {
+  --line: var(--panel-line);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  overflow: auto;
+  background: var(--background);
+  font-family: var(--lesson-font);
+}
+.lesson-screen h1 { margin: 0; color: var(--text); font-size: 18px; }
+.lesson-restart { margin-left: auto; }
+.lesson-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(295px, 34vw, 420px);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "board intro" "board math" "board controls";
+  gap: 12px 18px;
+  width: min(100%, 1360px);
+  margin-inline: auto;
+  padding: clamp(12px, 2.2vw, 30px) clamp(12px, 3vw, 38px) max(14px, env(safe-area-inset-bottom));
+}
+.lesson-panel {
+  padding: 11px 14px;
+  background: var(--controls);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.lesson-intro { grid-area: intro; }
+.lesson-count { color: var(--cyan); font-size: 13px; font-weight: 700; }
+.lesson-intro h2 {
+  margin: 5px 0 7px;
+  font-size: clamp(21px, 2.6vw, 31px);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.lesson-intro h2:focus { outline: none; }
+.lesson-intro p { margin: 0; color: var(--muted); line-height: 1.43; }
+.lesson-board {
+  grid-area: board;
+  display: grid;
+  grid-template-rows: minmax(220px, 1fr) auto;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.lesson-board figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 13px;
+  min-height: 22px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--controls);
+  color: var(--muted);
+  font-size: 13px;
+}
+.lesson-board figcaption span { display: inline-flex; align-items: center; gap: 6px; }
+.lesson-sidebar { grid-area: math; align-self: start; min-width: 0; max-height: 100%; overflow: auto; scrollbar-width: thin; }
+.lesson-controls { grid-area: controls; display: grid; gap: 8px; }
+.lesson-range {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.lesson-range input { flex: 1; min-width: 0; min-height: 44px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+.lesson-screen :is(a, button, input):focus-visible { outline: 2px dashed var(--gold); outline-offset: 2px; }
+.lesson-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lesson-screen button {
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--controls);
+  font-weight: 700;
+}
+.lesson-screen button:disabled { opacity: .46; cursor: default; }
+.lesson-screen button:not(:disabled):hover { border-color: var(--gold); }
+.lesson-screen .lesson-play { min-width: 88px; border-color: var(--gold); background: var(--gold); color: var(--ink); }
+
+@media (max-width: 780px) {
+  .lesson-screen { grid-template-rows: auto auto; }
+  .lesson-screen .det-mast { min-height: 58px; }
+  .lesson-screen .det-mast > span { display: none; }
+  .lesson-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "intro" "board" "controls" "math";
+    align-content: start;
+    gap: 9px;
+  }
+  .lesson-board { grid-template-rows: clamp(220px, 34dvh, 385px) auto; }
+  .lesson-sidebar { overflow: visible; }
+  .lesson-controls { position: sticky; top: 0; z-index: 1; background: var(--background); }
+}
+@media (max-height: 620px) and (min-width: 781px) {
+  .lesson-workspace { grid-template-rows: auto minmax(165px, 1fr) auto; }
+}
