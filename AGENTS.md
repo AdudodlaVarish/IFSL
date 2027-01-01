@@ -30,7 +30,7 @@ IFSL stands for Intuition First, Solve Later. It teaches mathematics through sho
 
 | Lesson | Teaching throughline |
 | --- | --- |
-| Dot Product | Drop the perpendicular to see the signed projection, rotate through 90°, then stretch the reference vector. Compare the geometric formula with the two coordinate products and finish by making the dot product zero. |
+| Dot Product | Start with a diagonal pull on a cart. Separate the projection arrow from its signed length and use a right triangle to connect both to cosine. Motivate the dot product with work, compute it from coordinates, then use it to recover both projections. Give learners time to read the final dialogue in each step before they choose Next. |
 | Determinant | Signed area, flattening and flipping, then shear and perpendicular height. Show the rotated cyan copy and the coral vector sliding into an equal-area rectangle before the formula. |
 | Line Integrals | Follow a cart with, across, and against a force. Highlight the signed projection along the step, which gives work per unit distance. Multiply by step length, add the short contributions along a curve, and compare routes. End at circulation with an optional link to Curl. |
 | Curl | Assume Line Integrals as the prerequisite and start with its counterclockwise lap. Shrink the loop to compare circulation with area. Reverse the flow while keeping the lap direction fixed. In the derivation, split the line integral into its components, show the four signed edge contributions, then group opposite edges and take the limit. |
